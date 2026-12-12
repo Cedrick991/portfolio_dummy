@@ -129,7 +129,7 @@ const experienceData: Project[] = [
       tech.django, tech.websockets, tech.opencv, tech.ocr, tech.groq,
       tech.render, tech.rabbitmq, tech.kubernetes
     ],
-    links: { repo: 'https://github.com/Cedrick991/CedLMS-Learning-Management-System-NodeJs' },
+    links: {},
     description: [
       "Architected and deployed a comprehensive learning management system with zero hosting budget, securing it against vulnerabilities through manual penetration testing.",
       "Engineered an automated exam grading pipeline that processes poorly-lit handwritten scans using OpenCV, extracts text via OCR, and interprets answers contextually using the Groq API. Additionally, built a provider-agnostic AI chatbot that allows students to plug in their own local or cloud AI models for tailored educational assistance.",
@@ -143,7 +143,7 @@ const experienceData: Project[] = [
     year: '2026',
     category: ['Mobile'],
     tech: [tech.reactNative, tech.expo, tech.typescript, tech.osm, tech.pi, tech.mediamtx],
-    links: { repo: 'https://github.com/Cedrick991/drone_viewApp' },
+    links: {},
     description: [
       "Built an Android flight HUD designed specifically for emergency responders operating in disaster zones with zero cellular connectivity.",
       "Engineered an offline OpenStreetMap tile downloading system to maintain spatial awareness. Integrated local telemetry, live camera feeds, and thermal imaging directly from the drone's Raspberry Pi hotspot over MediaMTX, allowing operators to easily switch views without internet reliance."
@@ -156,7 +156,7 @@ const experienceData: Project[] = [
     year: '2026',
     category: ['Embedded', 'Hardware'],
     tech: [tech.esp32, tech.freertos, tech.cpp, tech.mpu],
-    links: { repo: 'https://github.com/Cedrick991/esp32_flightcontoller' },
+    links: {},
     description: [
       "Wrote custom quadcopter flight controller firmware from scratch on an ESP32, integrating its own Betaflight interface.",
       "Utilized FreeRTOS to assign time-critical control loops (IMU reading, PID) to core 1, while isolating the web server on core 0, preventing network lag from crashing the drone. Diagnosed and resolved severe hardware brownouts under motor load by optimizing the power path."
@@ -182,7 +182,7 @@ const experienceData: Project[] = [
     year: '2026',
     category: ['Desktop', 'AI'],
     tech: [tech.tauri, tech.rust, tech.react, tech.llama],
-    links: { repo: 'https://github.com/Cedrick991/ced_Ai' },
+    links: {},
     description: [
       "Developed a modular, locally-hosted desktop AI assistant using Tauri 2 and React 19, powered by a high-performance Rust backend.",
       "Structured the application as a multi-crate Rust workspace to cleanly separate the orchestrator, model-router, and tooling. Solved complex Windows compilation issues with llama-cpp-sys to successfully enable offline model inference directly on the user's machine."
@@ -221,7 +221,7 @@ const experienceData: Project[] = [
     year: '2026',
     category: ['Embedded', 'AI'],
     tech: [tech.ml, tech.cpp],
-    links: { repo: 'https://github.com/Cedrick991/smartTrash' },
+    links: {},
     description: [
       "Created an automated waste sorting system capable of distinguishing between plastic and paper without relying on cloud APIs.",
       "Trained and deployed a local machine learning model to edge hardware, allowing the bin to accurately sort waste completely offline."
@@ -234,7 +234,7 @@ const experienceData: Project[] = [
     year: '2025',
     category: ['Embedded', 'Hardware'],
     tech: [tech.esp32, tech.cpp],
-    links: { repo: 'https://github.com/Cedrick991/Diligan_Automated_Water_Plants' },
+    links: {},
     description: [
       "Developed a dynamic IoT irrigation system using an ESP32 that replaces inefficient timer-based watering.",
       "Implemented continuous soil moisture monitoring to activate water pumps only when environmental thresholds are crossed, saving water and improving plant health."

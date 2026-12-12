@@ -62,7 +62,7 @@ const projects: Project[] = [
   {
     title: 'Ced AI',
     description: 'A desktop application exploring practical AI integration, built with Tauri and React.',
-    url: 'https://github.com/Cedrick991/ced_Ai',
+    url: '',
     demoUrl: '',
     techStack: [
       { label: 'Languages', items: [t('Rust', 'rust')] },

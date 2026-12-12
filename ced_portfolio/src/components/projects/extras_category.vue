@@ -20,6 +20,9 @@ const getIcon = (file: string): string => {
   return found ? (found as string) : ''
 }
 
+const requestSource = (title: string): string =>
+  `mailto:unidacedrick80@gmail.com?subject=${encodeURIComponent(`Source request: ${title}`)}`
+
 const languages: LanguageGroup[] = [
   {
     name: 'JavaScript',
@@ -33,8 +36,8 @@ const languages: LanguageGroup[] = [
     name: 'TypeScript',
     img: getIcon('typescript'),
     proofs: [
-      { title: 'Retailer Manager', url: 'https://github.com/Cedrick991/RetailerManager' },
-      { title: 'CedLMS', url: 'https://github.com/Cedrick991/CedLMS-Learning-Management-System-NodeJs' },
+      { title: 'Retailer Manager', url: '' },
+      { title: 'CedLMS', url: '' },
       { title: 'AtinaGift', url: 'https://github.com/Cedrick991/AtinaGift_Proj'},
     ]
   },
@@ -69,14 +72,14 @@ const languages: LanguageGroup[] = [
     img: getIcon('java'),
     proofs: [
       { title: 'Java and JavaFX', url: 'https://github.com/Cedrick991/java-fundamentals' },
-      { title: 'Drone View App', url: 'https://github.com/Cedrick991/drone_viewApp' },
+      { title: 'Drone View App', url: '' },
     ]
   },
   {
     name: 'Kotlin',
     img: getIcon('kotlin'),
     proofs: [
-      { title: 'Drone View App', url: 'https://github.com/Cedrick991/drone_viewApp' },
+      { title: 'Drone View App', url: '' },
     ]
   },
   {
@@ -131,13 +134,13 @@ const languages: LanguageGroup[] = [
           <a
             v-for="proof in lang.proofs"
             :key="proof.title"
-            :href="proof.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center justify-between gap-3 py-2.5 border-t border-gray-100 first:border-t-0 text-gray-500 hover:text-black transition-colors duration-200"
+            :href="proof.url || requestSource(proof.title)"
+            :target="proof.url ? '_blank' : undefined"
+            :rel="proof.url ? 'noopener noreferrer' : undefined"
+            class="group flex items-center justify-between gap-3 min-h-[44px] py-2.5 border-t border-gray-100 first:border-t-0 text-gray-500 hover:text-black transition-colors duration-200"
           >
             <span class="text-[13px]">
-              {{ proof.title }}
+              {{ proof.title }}<span v-if="!proof.url" class="text-gray-500"> (source on request)</span>
             </span>
             <svg class="w-3.5 h-3.5 text-gray-300 group-hover:text-black transform group-hover:translate-x-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>

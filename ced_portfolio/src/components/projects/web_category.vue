@@ -44,7 +44,7 @@ const projects: Project[] = [
   {
     title: 'CedLMS',
     description: 'A learning management system connecting students and teachers through courses, assignments, and live sessions, with real-time chat and notifications.',
-    url: 'https://github.com/Cedrick991/CedLMS-Learning-Management-System-NodeJs',
+    url: '',
     demoUrl: '',
     techStack: [
       { label: 'Frontend', items: [t('React', 'react_logo'), t('TypeScript', 'typescript'), t('Vite', 'vite'), t('CSS3', 'css')] },
@@ -60,7 +60,7 @@ const projects: Project[] = [
   {
     title: 'Retailer Manager',
     description: 'Inventory and sales management for local businesses, with clear stock tracking and practical daily workflows.',
-    url: 'https://github.com/Cedrick991/RetailerManager',
+    url: '',
     demoUrl: '',
     techStack: [
       { label: 'Frontend', items: [t('React', 'react_logo'), t('TypeScript', 'typescript'), t('Vite', 'vite')] },
@@ -74,7 +74,7 @@ const projects: Project[] = [
   {
     title: 'CedDrive Personal Cloud',
     description: 'A self-hosted personal cloud storage app, modeled on Google Drive, for uploading, organizing, and sharing files.',
-    url: 'https://github.com/Cedrick991/CedDrive-PersonalCLoud-',
+    url: '',
     demoUrl: '',
     techStack: [
       { label: 'Frontend', items: [t('React', 'react_logo'), t('TypeScript', 'typescript')] },
