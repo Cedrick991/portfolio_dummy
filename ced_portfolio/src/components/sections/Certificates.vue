@@ -3,10 +3,10 @@ import lineFollowerCert from '../../assets/certificates/line_follower.png'
 
 interface Certificate {
   title: string
-  issuer: string
-  date: string
-  description: string
-  image: string
+  issuer?: string
+  date?: string
+  description?: string
+  image?: string
 }
 
 const certificates: Certificate[] = [
@@ -16,6 +16,20 @@ const certificates: Certificate[] = [
     date: 'August 2026',
     description: 'Secured the championship title by designing, programming, and calibrating a custom autonomous robot utilizing advanced PID control loops and Kalman filtering for high-speed track navigation.',
     image: lineFollowerCert
+  },
+  {
+    title: '1st Place, Line Follower',
+    issuer: 'SPUP Regional Convention'
+  },
+  {
+    title: '2nd Place, Logic and Circuit Design',
+    issuer: 'Regional Convention'
+  },
+  {
+    title: 'Machine Learning Certificate'
+  },
+  {
+    title: 'AI Literacy Certificate'
   }
 ]
 </script>
@@ -34,7 +48,7 @@ const certificates: Certificate[] = [
         :key="cert.title"
         class="group flex flex-col border border-gray-200 bg-white hover:border-black transition-colors duration-300"
       >
-        <div class="h-56 w-full bg-gray-50 border-b border-gray-200 overflow-hidden relative flex items-center justify-center p-4">
+        <div v-if="cert.image" class="h-56 w-full bg-gray-50 border-b border-gray-200 overflow-hidden relative flex items-center justify-center p-4">
           <img
             :src="cert.image"
             :alt="cert.title"
@@ -43,7 +57,7 @@ const certificates: Certificate[] = [
         </div>
 
         <div class="flex flex-col p-6 md:p-8 flex-grow">
-          <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2 block">
+          <span v-if="cert.date" class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 block">
             {{ cert.date }}
           </span>
           
@@ -51,11 +65,11 @@ const certificates: Certificate[] = [
             {{ cert.title }}
           </h3>
           
-          <span class="text-[10px] font-bold tracking-widest uppercase text-black mb-4 block">
+          <span v-if="cert.issuer" class="text-[10px] font-bold tracking-widest uppercase text-black mb-4 block">
             {{ cert.issuer }}
           </span>
           
-          <p class="text-[13px] text-gray-500 leading-relaxed mt-auto">
+          <p v-if="cert.description" class="text-[13px] text-gray-500 leading-relaxed mt-auto">
             {{ cert.description }}
           </p>
         </div>
