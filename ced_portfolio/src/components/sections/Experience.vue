@@ -77,6 +77,16 @@ interface Project {
 
 const experienceData: Project[] = [
   {
+    id: 'pulse',
+    title: 'Pulse',
+    category: ['Web'],
+    tech: [tech.reactNative, tech.expo],
+    links: {},
+    description: [
+      "Thesis project, in progress: a real-time web app for monitoring your electricity bill using the CAGELCO tariff. The source is private and available on request."
+    ]
+  },
+  {
     id: 'cedlms',
     title: 'CedLMS',
     role: 'Full-Stack Developer, DevOps & AI Engineer',
