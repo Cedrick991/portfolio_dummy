@@ -30,6 +30,10 @@ const certificates: Certificate[] = [
     issuer: 'Regional Convention'
   },
   {
+    title: 'Silver Medal, Breadboarding',
+    issuer: 'Regional Breadboarding Competition'
+  },
+  {
     title: 'Machine Learning Using Python',
     issuer: 'Simplilearn SkillUP',
     date: '20 October 2026',
