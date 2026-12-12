@@ -129,7 +129,7 @@ const experienceData: Project[] = [
     tech: [tech.arduino, tech.cpp, tech.pcb, tech.cad],
     links: { repo: 'https://github.com/Cedrick991/line_follower_code' },
     description: [
-      "Led the mechanical, electrical, and software design of a high-speed autonomous robot, ultimately winning the Champion title at the ITE Convention robotics competition.",
+      "Led the mechanical, electrical, and software design of a high-speed autonomous robot, ultimately winning the Champion title at the IT Convention Robotics Competition.",
       "Transitioned from a fragile breadboard prototype to a custom-designed PCB and 3D-printed chassis. Programmed an advanced PID control loop smoothed by a Kalman filter, allowing the robot to navigate tight corners at maximum speed without derailing."
     ]
   },
