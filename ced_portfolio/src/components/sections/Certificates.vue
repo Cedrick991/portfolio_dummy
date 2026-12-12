@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import lineFollowerCert from '../../assets/certificates/line_follower.png'
+import machineLearningFile from '../../assets/certificates/Machine_Learning_Using_Python.pdf?url'
+import genAiLiteracyFile from '../../assets/certificates/Generative_AI_Literacy.pdf?url'
+import cyberSecurityFile from '../../assets/certificates/Cyber_Security_Webinar.pdf?url'
 
 interface Certificate {
   title: string
@@ -7,6 +10,7 @@ interface Certificate {
   date?: string
   description?: string
   image?: string
+  file?: string
 }
 
 const certificates: Certificate[] = [
@@ -26,10 +30,25 @@ const certificates: Certificate[] = [
     issuer: 'Regional Convention'
   },
   {
-    title: 'Machine Learning Certificate'
+    title: 'Machine Learning Using Python',
+    issuer: 'Simplilearn SkillUP',
+    date: '20 October 2026',
+    description: 'Certificate of completion for the online course.',
+    file: machineLearningFile
   },
   {
-    title: 'AI Literacy Certificate'
+    title: 'Generative AI Literacy',
+    issuer: 'Simplilearn SkillUP',
+    date: '19 October 2026',
+    description: 'Certificate of accomplishment for passing the assessment.',
+    file: genAiLiteracyFile
+  },
+  {
+    title: 'Cyber Security Webinar',
+    issuer: 'CSU Carig Campus, College of Information and Computing Sciences',
+    date: 'April 2026',
+    description: 'Certificate of participation. Theme: Stay Secure in a Digital World.',
+    file: cyberSecurityFile
   }
 ]
 </script>
@@ -72,6 +91,19 @@ const certificates: Certificate[] = [
           <p v-if="cert.description" class="text-[13px] text-gray-500 leading-relaxed mt-auto">
             {{ cert.description }}
           </p>
+
+          <a
+            v-if="cert.file"
+            :href="cert.file"
+            target="_blank"
+            rel="noopener"
+            class="mt-6 inline-flex items-center justify-between min-h-[44px] px-4 border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-gray-700 hover:bg-black hover:text-white hover:border-black transition-colors duration-300 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          >
+            <span>View certificate<span class="sr-only">: {{ cert.title }}, opens in a new tab</span></span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
