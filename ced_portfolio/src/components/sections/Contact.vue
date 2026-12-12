@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import myCV from '../../assets/cv/CEDRICK_UNIDA_RESUME.docx?url'
+import myCV from '../../assets/cv/Unida_John_Cedrick_Resume_AI.pdf?url'
 
 interface ContactItem {
   label: string
@@ -58,9 +58,15 @@ const contactItems: ContactItem[] = [
       >Send an email</a>
       <a
         :href="myCV"
-        download
+        download="Unida_John_Cedrick_Resume_AI.pdf"
         class="inline-flex items-center justify-center min-h-[44px] px-6 border border-black bg-white text-[11px] font-bold tracking-widest uppercase text-black hover:bg-black hover:text-white transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
       >Download CV</a>
+      <a
+        :href="myCV"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 border border-gray-300 bg-white text-[11px] font-bold tracking-widest uppercase text-black hover:border-black transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+      >View CV<span class="sr-only"> in a new tab</span></a>
     </div>
   </section>
 </template>
