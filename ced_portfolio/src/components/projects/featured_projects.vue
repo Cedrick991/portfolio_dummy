@@ -29,8 +29,8 @@ const requestSource = (title: string): string =>
 const featured: FeaturedProject[] = [
   {
     title: 'Agency Harness',
-    outcome: 'A multi-agent AI office app with a Rust core.',
-    tech: [t('Rust', 'rust')],
+    outcome: 'A multi-agent AI office app: a CEO agent, worker agents and shared memory, with heavy work in a Rust core.',
+    tech: [t('Rust', 'rust'), t('Python', 'python')],
     linkLabel: 'Source on request',
     href: requestSource('Agency Harness')
   },

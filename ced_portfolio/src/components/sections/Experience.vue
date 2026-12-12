@@ -78,6 +78,17 @@ interface Project {
 
 const experienceData: Project[] = [
   {
+    id: 'agency-harness',
+    title: 'Agency Harness',
+    category: ['Desktop', 'AI'],
+    tech: [tech.rust, tech.python],
+    links: {},
+    description: [
+      "A desktop multi-agent AI office app: a CEO agent, worker agents, shared memory, MCP/ACP managers and a jobs workbench.",
+      "Heavy work is moved to a Rust core (PyO3) with Python as glue. The source is private and available on request."
+    ]
+  },
+  {
     id: 'simmer',
     title: 'Simmer',
     category: ['Desktop'],

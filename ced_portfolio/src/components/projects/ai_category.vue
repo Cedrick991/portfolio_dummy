@@ -34,11 +34,11 @@ const requestSource = (title: string): string =>
 const projects: Project[] = [
   {
     title: 'Agency Harness',
-    description: 'A multi-agent AI office app with a Rust core. Source available on request.',
+    description: 'A desktop multi-agent AI office app with a CEO agent, worker agents, shared memory, MCP/ACP managers and a jobs workbench. Heavy work runs in a Rust core (PyO3) with Python as glue. Source available on request.',
     url: '',
     demoUrl: '',
     techStack: [
-      { label: 'Languages', items: [t('Rust', 'rust')] },
+      { label: 'Languages', items: [t('Rust', 'rust'), t('Python', 'python')] },
     ]
   },
   {
