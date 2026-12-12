@@ -90,7 +90,7 @@ const projects: Project[] = [
             :key="group.label"
             class="flex items-start gap-3"
           >
-            <span class="text-[8px] font-bold tracking-wide uppercase text-gray-400 w-20 shrink-0 pt-1">
+            <span class="text-[8px] font-bold tracking-wide uppercase text-gray-500 w-20 shrink-0 pt-1">
               {{ group.label }}
             </span>
 

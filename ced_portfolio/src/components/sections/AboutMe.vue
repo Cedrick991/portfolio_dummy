@@ -168,9 +168,9 @@ const milestones: Milestone[] = [
           
           <div class="absolute inset-0 bg-grid-pattern opacity-10 group-hover:opacity-15 transition-opacity duration-500"></div>
 
-          <div v-if="!pfpImage" class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 group-hover:text-black transition-colors duration-500">
-            <span class="absolute top-2 left-3 text-[7px] font-mono tracking-widest text-gray-300 group-hover:text-gray-400 select-none">CED_01 // PFP</span>
-            <span class="absolute bottom-2 right-3 text-[7px] font-mono tracking-widest text-gray-300 group-hover:text-gray-400 select-none">[45° 110]</span>
+          <div v-if="!pfpImage" class="absolute inset-0 flex flex-col items-center justify-center text-gray-500 group-hover:text-black transition-colors duration-500">
+            <span class="absolute top-2 left-3 text-[7px] font-mono tracking-widest text-gray-300 group-hover:text-gray-500 select-none">CED_01 // PFP</span>
+            <span class="absolute bottom-2 right-3 text-[7px] font-mono tracking-widest text-gray-300 group-hover:text-gray-500 select-none">[45° 110]</span>
 
             <svg class="w-20 h-20 md:w-24 md:h-24 opacity-60 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.25">
               <circle cx="50" cy="40" r="18" stroke-dasharray="2 3" class="opacity-40" />
@@ -205,7 +205,7 @@ const milestones: Milestone[] = [
       </div>
 
       <div class="flex flex-col gap-4 flex-grow max-w-2xl">
-        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400 block">Background</span>
+        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500 block">Background</span>
         <h3 class="text-4xl font-serif text-black">About Me</h3>
         <p class="text-[15px] leading-relaxed text-gray-500">
           I've been building things since I was a kid, teaching myself Python, JavaScript, and C++ before I ever took a class, and taking apart electronics just to see how they worked. That grew into a formal path through C, C++, Java, and full-stack web development in Computer Engineering, then into real production work on CedLMS: hosting, security testing, and AI integration under real constraints. I also build games and interactive 3D demos, in styles from stark minimalism to retro pixel art. I move quickly across software and hardware, and I pick up new tools fast.
@@ -217,14 +217,14 @@ const milestones: Milestone[] = [
     <ol class="relative flex flex-col gap-8 border-l border-gray-200 pl-6">
       <li v-for="milestone in milestones" :key="milestone.title" class="relative">
         <span class="absolute -left-[1.65rem] top-1.5 h-2.5 w-2.5 rounded-full bg-black" aria-hidden="true"></span>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">{{ milestone.period }}</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ milestone.period }}</span>
         <h3 class="mt-1 font-serif text-lg text-black">{{ milestone.title }}</h3>
         <p class="mt-1 max-w-2xl text-[14px] leading-relaxed text-gray-500">{{ milestone.description }}</p>
       </li>
     </ol>
 
     <div class="flex flex-col gap-4">
-      <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400 block">How I Build</span>
+      <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500 block">How I Build</span>
       <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-gray-200">
         <div
           v-for="principle in principles"

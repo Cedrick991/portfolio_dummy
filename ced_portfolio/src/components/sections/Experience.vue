@@ -248,7 +248,7 @@ const coreSkills = computed<Tech[]>(() => {
 
     <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-gray-300 pb-8 mb-4 gap-8">
       <div class="max-w-xl">
-        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-3 block">Engineering Log</span>
+        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-3 block">Engineering Log</span>
         <h2 class="text-4xl font-serif text-black">Experience</h2>
       </div>
 
@@ -258,7 +258,7 @@ const coreSkills = computed<Tech[]>(() => {
           :key="cat"
           @click="activeCategory = cat"
           :aria-pressed="activeCategory === cat"
-          class="px-4 py-2 text-[11px] font-bold uppercase tracking-widest border transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          class="px-4 min-h-[44px] text-[11px] font-bold uppercase tracking-widest border transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           :class="activeCategory === cat
             ? 'bg-black text-white border-black'
             : 'bg-transparent text-gray-500 border-gray-200 hover:border-black hover:text-black'"
@@ -302,7 +302,7 @@ const coreSkills = computed<Tech[]>(() => {
           
           <div class="mb-4">
             <h3 class="text-2xl md:text-3xl font-serif text-black leading-tight">{{ project.title }}</h3>
-            <span v-if="project.role" class="text-sm font-bold uppercase tracking-widest text-gray-400 mt-2 block">{{ project.role }}</span>
+            <span v-if="project.role" class="text-sm font-bold uppercase tracking-widest text-gray-500 mt-2 block">{{ project.role }}</span>
           </div>
 
           <div v-if="project.description" class="flex flex-col gap-3 mb-6 max-w-3xl">

@@ -38,7 +38,7 @@ const certificates: Certificate[] = [
   <section class="animate-fade-in w-full flex flex-col">
     
     <div class="flex flex-col border-b border-gray-300 pb-8 mb-12">
-      <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-3 block">Milestones</span>
+      <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-3 block">Milestones</span>
       <h2 class="text-4xl font-serif text-black">Certificates & Awards</h2>
     </div>
 
