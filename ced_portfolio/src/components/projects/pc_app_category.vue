@@ -28,7 +28,19 @@ const t = (name: string, file?: string): TechItem => {
   return { name, img: foundImage ? (foundImage as string) : '' }
 }
 
+const requestSource = (title: string): string =>
+  `mailto:unidacedrick80@gmail.com?subject=${encodeURIComponent(`Source request: ${title}`)}`
+
 const projects: Project[] = [
+  {
+    title: 'Agency Harness',
+    description: 'A multi-agent AI office app with a Rust core. Source available on request.',
+    url: '',
+    demoUrl: '',
+    techStack: [
+      { label: 'Languages', items: [t('Rust', 'rust')] },
+    ]
+  },
   {
     title: 'Rustotics',
     description: 'An Arduino IDE-like desktop application where you write logic using Rust.',
@@ -78,7 +90,7 @@ const projects: Project[] = [
             :key="group.label"
             class="flex items-start gap-3"
           >
-            <span class="text-[8px] font-bold tracking-wide uppercase text-gray-400 w-20 shrink-0 pt-1">
+            <span class="text-[8px] font-bold tracking-wide uppercase text-gray-500 w-20 shrink-0 pt-1">
               {{ group.label }}
             </span>
 
@@ -116,13 +128,13 @@ const projects: Project[] = [
             </svg>
           </a>
           <a
-            :href="project.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center px-4 py-3 bg-white border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-gray-600 hover:bg-black hover:text-white hover:border-black transition-all duration-300 rounded-sm"
+            :href="project.url || requestSource(project.title)"
+            :target="project.url ? '_blank' : undefined"
+            :rel="project.url ? 'noopener noreferrer' : undefined"
+            class="group flex items-center min-h-[44px] px-4 py-3 bg-white border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-gray-600 hover:bg-black hover:text-white hover:border-black transition-all duration-300 rounded-sm"
             :class="project.demoUrl ? '' : 'flex-1 justify-between'"
           >
-            <span>{{ project.demoUrl ? 'Code' : 'View Repository' }}</span>
+            <span>{{ !project.url ? 'Source on Request' : project.demoUrl ? 'Code' : 'View Repository' }}</span>
             <svg v-if="!project.demoUrl" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
             </svg>

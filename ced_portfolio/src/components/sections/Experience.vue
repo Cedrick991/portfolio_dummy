@@ -77,6 +77,16 @@ interface Project {
 
 const experienceData: Project[] = [
   {
+    id: 'pulse',
+    title: 'Pulse',
+    category: ['Web'],
+    tech: [tech.reactNative, tech.expo],
+    links: {},
+    description: [
+      "Thesis project, in progress: a real-time web app for monitoring your electricity bill using the CAGELCO tariff. The source is private and available on request."
+    ]
+  },
+  {
     id: 'cedlms',
     title: 'CedLMS',
     role: 'Full-Stack Developer, DevOps & AI Engineer',
@@ -129,7 +139,7 @@ const experienceData: Project[] = [
     tech: [tech.arduino, tech.cpp, tech.pcb, tech.cad],
     links: { repo: 'https://github.com/Cedrick991/line_follower_code' },
     description: [
-      "Led the mechanical, electrical, and software design of a high-speed autonomous robot, ultimately winning the Champion title at the ITE Convention robotics competition.",
+      "Led the mechanical, electrical, and software design of a high-speed autonomous robot, ultimately winning the Champion title at the IT Convention Robotics Competition.",
       "Transitioned from a fragile breadboard prototype to a custom-designed PCB and 3D-printed chassis. Programmed an advanced PID control loop smoothed by a Kalman filter, allowing the robot to navigate tight corners at maximum speed without derailing."
     ]
   },
@@ -248,7 +258,7 @@ const coreSkills = computed<Tech[]>(() => {
 
     <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-gray-300 pb-8 mb-4 gap-8">
       <div class="max-w-xl">
-        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-3 block">Engineering Log</span>
+        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-3 block">Engineering Log</span>
         <h2 class="text-4xl font-serif text-black">Experience</h2>
       </div>
 
@@ -258,7 +268,7 @@ const coreSkills = computed<Tech[]>(() => {
           :key="cat"
           @click="activeCategory = cat"
           :aria-pressed="activeCategory === cat"
-          class="px-4 py-2 text-[11px] font-bold uppercase tracking-widest border transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          class="px-4 min-h-[44px] text-[11px] font-bold uppercase tracking-widest border transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           :class="activeCategory === cat
             ? 'bg-black text-white border-black'
             : 'bg-transparent text-gray-500 border-gray-200 hover:border-black hover:text-black'"
@@ -302,7 +312,7 @@ const coreSkills = computed<Tech[]>(() => {
           
           <div class="mb-4">
             <h3 class="text-2xl md:text-3xl font-serif text-black leading-tight">{{ project.title }}</h3>
-            <span v-if="project.role" class="text-sm font-bold uppercase tracking-widest text-gray-400 mt-2 block">{{ project.role }}</span>
+            <span v-if="project.role" class="text-sm font-bold uppercase tracking-widest text-gray-500 mt-2 block">{{ project.role }}</span>
           </div>
 
           <div v-if="project.description" class="flex flex-col gap-3 mb-6 max-w-3xl">
@@ -346,7 +356,7 @@ const coreSkills = computed<Tech[]>(() => {
               :href="project.links.repo"
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
+              class="group flex items-center gap-2 min-h-[44px] text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
             >
               View Repository
               <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -356,7 +366,7 @@ const coreSkills = computed<Tech[]>(() => {
               :href="project.links.demo"
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
+              class="group flex items-center gap-2 min-h-[44px] text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
             >
               Live Demo
               <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>

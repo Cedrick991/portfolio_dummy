@@ -1,42 +1,31 @@
-# ced_portfolio
+# Ced Portfolio
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal portfolio of John Cedrick F. Unida, a Computer Engineering student building AI agents, full-stack apps and robots. It is a single scrolling page: About, Projects, Tech stack, Experience, Education, Certificates and Contact.
 
-## Recommended IDE Setup
+Live: https://portfolioced.vercel.app
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Stack
 
-## Recommended Browser Setup
+Vue 3, TypeScript, Vite and Tailwind CSS.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Run it
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+The app lives in the `ced_portfolio` folder of the repository.
 
 ```sh
+cd ced_portfolio
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Type-check and build for production:
 
 ```sh
 npm run build
 ```
+
+Requires Node 22.18+ or 24.12+.
+
+## Deploy
+
+Hosted on Vercel. Set the project's Root Directory to `ced_portfolio`.
