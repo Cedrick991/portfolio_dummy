@@ -5,6 +5,8 @@ import Projects from './components/sections/Projects.vue'
 import TechStack from './components/sections/TechStack.vue'
 import Experience from './components/sections/Experience.vue'
 import Certificates from './components/sections/Certificates.vue'
+import Education from './components/sections/Education.vue'
+import Contact from './components/sections/Contact.vue'
 </script>
 
 <template>
@@ -23,8 +25,14 @@ import Certificates from './components/sections/Certificates.vue'
       <section id="experience" class="px-6 md:px-16 py-16 scroll-mt-20">
         <Experience />
       </section>
+      <section id="education" class="px-6 md:px-16 py-16 scroll-mt-20">
+        <Education />
+      </section>
       <section id="certificates" class="px-6 md:px-16 py-16 scroll-mt-20">
         <Certificates />
+      </section>
+      <section id="contact" class="px-6 md:px-16 py-16 scroll-mt-20">
+        <Contact />
       </section>
     </main>
   </div>
