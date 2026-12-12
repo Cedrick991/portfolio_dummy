@@ -42,6 +42,15 @@ const projects: Project[] = [
     ]
   },
   {
+    title: 'Paper and Plastic Vision Model',
+    description: 'A vision model fine-tuned with Qwen LoRA, for paper and plastic. Source available on request.',
+    url: '',
+    demoUrl: '',
+    techStack: [
+      { label: 'Model', items: [t('Qwen', 'qwen')] },
+    ]
+  },
+  {
     title: 'Ced AI',
     description: 'A desktop application exploring practical AI integration, built with Tauri and React.',
     url: 'https://github.com/Cedrick991/ced_Ai',

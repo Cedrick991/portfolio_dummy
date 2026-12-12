@@ -25,6 +25,7 @@ const tech = {
   ocr: t('OCR', 'ocr'),
   groq: t('Groq API', 'groq'),
   rust: t('Rust', 'rust'),
+  qwen: t('Qwen', 'qwen'),
   tauri: t('Tauri', 'tauri'),
   llama: t('llama.cpp', 'llama_cpp'),
   cpp: t('C++', 'cpp_logo'),
@@ -76,6 +77,16 @@ interface Project {
 }
 
 const experienceData: Project[] = [
+  {
+    id: 'paper-plastic-vision',
+    title: 'Paper and Plastic Vision Model',
+    category: ['AI'],
+    tech: [tech.qwen],
+    links: {},
+    description: [
+      "A vision model fine-tuned with Qwen LoRA, for paper and plastic. The source is private and available on request."
+    ]
+  },
   {
     id: 'pulse',
     title: 'Pulse',
