@@ -6,6 +6,7 @@ import EmbeddedCategory from '../projects/embedded_category.vue'
 import AndroidAppCategory from '../projects/android_app_category.vue'
 import PcAppCategory from '../projects/pc_app_category.vue'
 import ExtrasCategory from '../projects/extras_category.vue'
+import MoreCategory from '../projects/more_category.vue'
 import AiCategory from '../projects/ai_category.vue'
 import FeaturedProjects from '../projects/featured_projects.vue'
 
@@ -15,6 +16,7 @@ const projectTabs = [
   { id: 'embedded', label: 'Embedded', component: EmbeddedCategory },
   { id: 'android', label: 'Android', component: AndroidAppCategory },
   { id: 'pc', label: 'PC Apps', component: PcAppCategory },
+  { id: 'more', label: 'More', component: MoreCategory },
   { id: 'extras', label: 'Extras', component: ExtrasCategory }
 ]
 
