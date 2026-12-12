@@ -346,7 +346,7 @@ const coreSkills = computed<Tech[]>(() => {
               :href="project.links.repo"
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
+              class="group flex items-center gap-2 min-h-[44px] text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
             >
               View Repository
               <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -356,7 +356,7 @@ const coreSkills = computed<Tech[]>(() => {
               :href="project.links.demo"
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
+              class="group flex items-center gap-2 min-h-[44px] text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
             >
               Live Demo
               <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
