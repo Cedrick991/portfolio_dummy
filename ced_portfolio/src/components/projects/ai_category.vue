@@ -43,11 +43,13 @@ const projects: Project[] = [
   },
   {
     title: 'Paper and Plastic Vision Model',
-    description: 'A vision model fine-tuned with Qwen LoRA, for paper and plastic. Source available on request.',
-    url: '',
+    description: 'A MobileNetV2 image classifier, exported to ONNX, that tells paper cups from plastic bottles and whether each is clean and empty or not. Runs live from a webcam.',
+    url: 'https://github.com/Cedrick991/test_ai_vision',
     demoUrl: '',
     techStack: [
-      { label: 'Model', items: [t('Qwen', 'qwen')] },
+      { label: 'Languages', items: [t('Python', 'python')] },
+      { label: 'Model', items: [t('MobileNetV2'), t('ONNX Runtime')] },
+      { label: 'Vision', items: [t('OpenCV', 'opencv')] },
     ]
   },
   {

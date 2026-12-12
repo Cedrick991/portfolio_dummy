@@ -6,7 +6,6 @@ interface Repo {
 
 const repos: Repo[] = [
   { title: 'ipem-simulator', url: 'https://github.com/Cedrick991/ipem-simulator' },
-  { title: 'test_ai_vision', url: 'https://github.com/Cedrick991/test_ai_vision' },
   { title: 'voice_changer', url: 'https://github.com/Cedrick991/voice_changer' },
   { title: 'bhns_web', url: 'https://github.com/Cedrick991/bhns_web' },
   { title: 'WebScan', url: 'https://github.com/Cedrick991/WebScan' },

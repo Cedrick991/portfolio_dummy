@@ -25,7 +25,8 @@ const tech = {
   ocr: t('OCR', 'ocr'),
   groq: t('Groq API', 'groq'),
   rust: t('Rust', 'rust'),
-  qwen: t('Qwen', 'qwen'),
+  mobilenet: t('MobileNetV2'),
+  onnx: t('ONNX Runtime'),
   tauri: t('Tauri', 'tauri'),
   llama: t('llama.cpp', 'llama_cpp'),
   cpp: t('C++', 'cpp_logo'),
@@ -104,10 +105,11 @@ const experienceData: Project[] = [
     id: 'paper-plastic-vision',
     title: 'Paper and Plastic Vision Model',
     category: ['AI'],
-    tech: [tech.qwen],
-    links: {},
+    tech: [tech.python, tech.mobilenet, tech.onnx, tech.opencv],
+    links: { repo: 'https://github.com/Cedrick991/test_ai_vision' },
     description: [
-      "A vision model fine-tuned with Qwen LoRA, for paper and plastic. The source is private and available on request."
+      "A MobileNetV2 image classifier, exported to ONNX, that tells paper cups from plastic bottles and whether each is clean and empty or unclean and not empty.",
+      "Runs live from a webcam using OpenCV and ONNX Runtime, cropping the center of each frame to the model's 224x224 input and showing ranked class probabilities on screen."
     ]
   },
   {
