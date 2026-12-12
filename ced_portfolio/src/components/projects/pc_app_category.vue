@@ -42,13 +42,6 @@ const projects: Project[] = [
     ]
   },
   {
-    title: 'Simmer',
-    description: 'A recipe application. Source available on request.',
-    url: '',
-    demoUrl: '',
-    techStack: []
-  },
-  {
     title: 'Rustotics',
     description: 'An Arduino IDE-like desktop application where you write logic using Rust.',
     url: 'https://github.com/Cedrick991/Rustotics',

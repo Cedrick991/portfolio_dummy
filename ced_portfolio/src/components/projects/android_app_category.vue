@@ -45,7 +45,7 @@ const projects: Project[] = [
     ]
   },
   {
-    title: 'Recipe App',
+    title: 'Simmer',
     description: 'An Android app for browsing and managing recipes, it has dictate and text to speech features or speech to text when typing and flawless filtering when searching own recipes, utilized TTS voices and speech recognition for a hands-free experience.',
     url: '',
     demoUrl: '',

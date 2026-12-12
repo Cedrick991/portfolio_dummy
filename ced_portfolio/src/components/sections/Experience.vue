@@ -41,6 +41,7 @@ const tech = {
   ml: t('Machine Learning'),
   python: t('Python', 'python'),
   java: t('Java', 'java'),
+  kotlin: t('Kotlin', 'kotlin'),
   c: t('C', 'c'),
   django: t('Django', 'django'),
   kubernetes: t('Kubernetes', 'kubernetes'),
@@ -91,11 +92,12 @@ const experienceData: Project[] = [
   {
     id: 'simmer',
     title: 'Simmer',
-    category: ['Desktop'],
-    tech: [],
+    category: ['Mobile'],
+    tech: [tech.reactNative, tech.expo, tech.typescript, tech.kotlin, tech.java],
     links: {},
     description: [
-      "A recipe application. The source is private and available on request."
+      "An Android recipe app for browsing and managing recipes, with dictation, text-to-speech and speech-to-text while typing, and filtering when searching your own recipes.",
+      "Uses TTS voices and speech recognition for a hands-free experience. The source is private and available on request."
     ]
   },
   {
