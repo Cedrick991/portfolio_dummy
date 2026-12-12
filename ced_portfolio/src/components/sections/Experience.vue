@@ -78,6 +78,16 @@ interface Project {
 
 const experienceData: Project[] = [
   {
+    id: 'simmer',
+    title: 'Simmer',
+    category: ['Desktop'],
+    tech: [],
+    links: {},
+    description: [
+      "A recipe application. The source is private and available on request."
+    ]
+  },
+  {
     id: 'paper-plastic-vision',
     title: 'Paper and Plastic Vision Model',
     category: ['AI'],
