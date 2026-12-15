@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { categories, practiceRepos, projects, type Category } from '../../data/projects'
+import { capabilityById, projectsFor } from '../../data/capabilities'
+import { projectFilter } from '../../stores/projectFilter'
 import SectionHeading from '../SectionHeading.vue'
 import ProjectCard from '../ProjectCard.vue'
 import ArrowIcon from '../ArrowIcon.vue'
@@ -8,7 +10,6 @@ import ArrowIcon from '../ArrowIcon.vue'
 type Filter = 'All' | Category
 
 const filters: Filter[] = ['All', ...categories]
-const active = ref<Filter>('All')
 
 const featured = projects.filter((p) => p.featured)
 const others = projects.filter((p) => !p.featured)
@@ -19,9 +20,28 @@ const counts = computed(() => {
   return map
 })
 
-const visible = computed(() =>
-  active.value === 'All' ? others : others.filter((p) => p.categories.includes(active.value as Category))
+const activeCategory = computed<Filter | null>(() => {
+  const f = projectFilter.value
+  if (f.kind === 'all') return 'All'
+  if (f.kind === 'category') return f.value
+  return null
+})
+
+const activeCapability = computed(() =>
+  projectFilter.value.kind === 'capability' ? capabilityById(projectFilter.value.value) : null
 )
+
+// A capability shows every project behind it, featured ones included.
+const visible = computed(() => {
+  const f = projectFilter.value
+  if (f.kind === 'capability') return projectsFor(f.value)
+  if (f.kind === 'category') return others.filter((p) => p.categories.includes(f.value))
+  return others
+})
+
+const pick = (filter: Filter) => {
+  projectFilter.value = filter === 'All' ? { kind: 'all' } : { kind: 'category', value: filter }
+}
 </script>
 
 <template>
@@ -43,23 +63,29 @@ const visible = computed(() =>
     </div>
 
     <!-- All other projects, filterable -->
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-gray-300 pb-6 mb-8">
-      <h3 v-reveal class="text-2xl font-serif text-black">More projects</h3>
+    <div id="projects-list" class="flex scroll-mt-20 flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-gray-300 pb-6 mb-8">
+      <div class="flex flex-col gap-2">
+        <h3 v-reveal class="text-2xl font-serif text-black">{{ activeCapability ? activeCapability.title : 'More projects' }}</h3>
+        <p v-if="activeCapability" class="text-[13px] text-gray-500">
+          {{ visible.length }} projects ·
+          <button type="button" class="min-h-[32px] font-bold uppercase tracking-widest text-[10px] text-black underline underline-offset-4" @click="pick('All')">Show all</button>
+        </p>
+      </div>
       <div>
         <div class="flex flex-wrap gap-2 md:justify-end" role="group" aria-label="Filter projects">
           <button
             v-for="filter in filters"
             :key="filter"
             type="button"
-            :aria-pressed="active === filter"
+            :aria-pressed="activeCategory === filter"
             class="inline-flex items-center gap-2 px-4 min-h-[44px] text-[10px] font-bold uppercase tracking-widest border transition-colors duration-300"
-            :class="active === filter
+            :class="activeCategory === filter
               ? 'bg-black text-white border-black'
               : 'bg-white text-gray-500 border-gray-200 hover:border-black hover:text-black'"
-            @click="active = filter"
+            @click="pick(filter)"
           >
             {{ filter }}
-            <span class="tabular-nums" :class="active === filter ? 'text-gray-400' : 'text-gray-300'">{{ counts.get(filter) }}</span>
+            <span class="tabular-nums" :class="activeCategory === filter ? 'text-gray-400' : 'text-gray-300'">{{ counts.get(filter) }}</span>
           </button>
         </div>
       </div>

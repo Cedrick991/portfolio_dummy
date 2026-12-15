@@ -85,6 +85,7 @@ export const projects: Project[] = [
       'I chat with the CEO agent in plain words. It starts, resumes or revises a job, and warns me when the same goal is already running or done.',
       'A LangGraph planner turns the goal into a task board, and keyword routing hands each task to one of 12 roles (CTO, DevOps, QA, security, ML and more) without spending a model call.',
       'Local mode runs the whole company on free local models through Ollama or vLLM at zero token cost. It can also use Anthropic, OpenAI, Gemini, Groq or OpenRouter, with a monthly spend cap.',
+      'AI-assisted mode: I lay out the structure first in Markdown files the agents read as their basis, so I can still read and understand the code even when AI writes it.',
       'Every file passes a syntax gate, then QA and senior-dev review. Three rejections, or any step that needs my approval, wait in a Concerns inbox until I decide.',
       'A jobs workspace with a file tree, code viewer and live preview, plus a Try it runner that detects and runs Node, Python, Rust, Go, Java and .NET projects.',
       'A Company Brain view of each job\'s code graph, files and git log, and per-role memory that recalls past lessons and reflects after every task.',

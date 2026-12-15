@@ -4,6 +4,8 @@ import type { Project } from '../data/projects'
 import { mailto } from '../data/profile'
 import TechChip from './TechChip.vue'
 import ArrowIcon from './ArrowIcon.vue'
+import ProjectFlow from './ProjectFlow.vue'
+import { flows } from '../data/flows'
 
 const props = withDefaults(defineProps<{ project: Project; featured?: boolean }>(), { featured: false })
 
@@ -15,6 +17,7 @@ const visibleHighlights = computed(() =>
   expanded.value ? props.project.highlights : props.project.highlights.slice(0, limit.value)
 )
 const hiddenCount = computed(() => props.project.highlights.length - visibleHighlights.value.length)
+const stages = computed(() => flows[props.project.id] ?? [])
 const hasPublicLink = computed(() => Boolean(props.project.demo || props.project.repo))
 </script>
 
@@ -27,6 +30,14 @@ const hasPublicLink = computed(() => Boolean(props.project.demo || props.project
       class="pointer-events-none absolute left-0 top-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-500 ease-out group-hover/card:scale-x-100"
       aria-hidden="true"
     ></span>
+
+    <ProjectFlow
+      v-if="stages.length"
+      :stages="stages"
+      :category="project.categories[0]!"
+      :large="featured"
+      class="-mx-6 -mt-6 md:-mx-8 md:-mt-8"
+    />
 
     <div class="flex flex-col gap-2">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-bold uppercase tracking-widest text-gray-500">
