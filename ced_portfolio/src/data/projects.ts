@@ -190,7 +190,7 @@ export const projects: Project[] = [
   {
     id: 'sinagtala',
     title: 'Sinagtala Rescue Drone',
-    kind: 'Commissioned rescue drone',
+    kind: 'Search and rescue drone',
     status: 'Commissioned build',
     summary:
       'A rescue drone I built on commission for search and rescue in disaster zones where there is no cell signal.',
@@ -206,7 +206,7 @@ export const projects: Project[] = [
     title: 'Drone View',
     kind: 'Android app for drones',
     summary:
-      'An Android app I made for flying and watching drones in the field, used with the Sinagtala rescue drone.',
+      'An Android app I made for drones that shows the camera, thermal view and map in the field. It runs alongside the Sinagtala rescue drone.',
     highlights: [
       'Streams the drone’s camera and thermal feeds over MJPEG and lets the operator switch views.',
       'Offline Leaflet map with bundled tiles and live telemetry, so it works with no cell signal.'
