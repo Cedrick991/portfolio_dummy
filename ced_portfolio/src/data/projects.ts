@@ -75,17 +75,20 @@ const T = {
 
 export const projects: Project[] = [
   {
-    id: 'agency-harness',
-    title: 'Agency Harness',
-    kind: 'Multi-agent AI office',
+    id: 'ced-agency',
+    title: 'Ced Agency',
+    kind: 'Multi-agent AI company',
+    status: 'Agency Harness',
     summary:
-      'A CEO agent scopes each job, asks clarifying questions and delegates the work to Claude Code, Codex and local Qwen workers over MCP and ACP.',
+      'A Windows desktop app that runs a team of AI agents like a small company. I brief a CEO agent, it plans the goal into tasks, and role agents write the code while a pixel-art office shows them working.',
     highlights: [
-      'Jobs resume after token limits from the progress notes each agent keeps.',
-      'Heavy work runs in a Rust core (PyO3), with Python as the glue.'
+      'A LangGraph planner turns the goal into a task board, and keyword routing hands each task to a role (CTO, DevOps, QA, security) without spending a model call.',
+      'Every file passes a syntax gate, then QA and senior-dev review. Three rejections pause the job until I decide.',
+      'MCP Code Mode gives the model two small meta-tools instead of every tool schema, with per-job cost and tool-call caps to keep token use down.',
+      'Runs on Anthropic, OpenAI, Gemini, Groq, OpenRouter or local Ollama, executes code in a Docker sandbox and keeps API keys in an AES-256-GCM vault.'
     ],
     categories: ['AI', 'Desktop'],
-    tech: [T.rust, T.python, T.claude, T.qwen],
+    tech: [T.python, T.fastapi, tech('LangGraph'), tech('Docker', 'docker'), tech('Ollama', 'ollama')],
     featured: true
   },
   {
