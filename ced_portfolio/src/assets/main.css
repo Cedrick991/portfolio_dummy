@@ -1,54 +1,93 @@
 @import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/instrument-sans";
+
+/* One warm paper neutral, one ink, one copper accent. No pure black or white. */
+@theme {
+  --color-paper: #f4f0e8;
+  --color-paper-2: #ebe5d9;
+  --color-card: #faf8f3;
+  --color-ink: #211d18;
+  --color-ink-2: #4d463d;
+  --color-muted: #7c7468;
+  --color-rule: #d9d1c2;
+  --color-copper: #a5472a;
+  --color-copper-dark: #7f3520;
+  --color-night: #1d1a16;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background: var(--color-paper);
 }
 
 body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-size: 16px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 30, "WONK" 0;
+  letter-spacing: -0.015em;
 }
 
 ::selection {
-  background: #000;
-  color: #fff;
+  background: var(--color-copper);
+  color: var(--color-card);
 }
 
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #000;
-  outline-offset: 2px;
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 3px;
 }
 
-/* Scroll reveal, driven by the v-reveal directive. */
+/* A plain underline link with the accent on hover. */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--color-rule);
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.link:hover {
+  color: var(--color-copper);
+  text-decoration-color: currentColor;
+}
+
+/* Screenshots sit in a quiet frame so light app UIs don't melt into the page. */
+.shot {
+  border-radius: 10px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-card);
+  box-shadow: 0 1px 0 rgba(33, 29, 24, 0.04), 0 18px 40px -24px rgba(33, 29, 24, 0.35);
+  overflow: hidden;
+}
+
+/* Scroll reveal, driven by the v-reveal directive. Subtle on purpose. */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 .reveal.is-revealed {
   opacity: 1;
   transform: none;
-  will-change: auto;
 }
-
-/* Hero entrance on first load. */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-.rise {
-  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--rise-delay, 0ms);
-}
-
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

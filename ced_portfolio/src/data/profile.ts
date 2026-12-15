@@ -24,12 +24,10 @@ export const mailto = (subject?: string) =>
     : `mailto:${profile.email}`
 
 export const sections = [
-  { id: 'work', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'work', label: 'Work' },
   { id: 'lab', label: 'Lab' },
-  { id: 'growth', label: 'Growth' },
+  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'certificates', label: 'Awards' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' }
 ] as const

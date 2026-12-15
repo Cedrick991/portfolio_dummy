@@ -259,6 +259,11 @@ pub extern "C" fn set_gains(kp: f32, ki: f32, kd: f32, speed: f32) {
 /// Advance the simulation by `dt` seconds in small fixed steps.
 #[no_mangle]
 pub extern "C" fn step(dt: f32) {
+    // A zero, negative or NaN step would break the physics; skip it.
+    if !(dt > 0.0) {
+        return;
+    }
+    let dt = dt.min(0.1);
     with_sim(|s| {
         let n = (dt / 0.002).ceil().max(1.0) as u32;
         let h = dt / n as f32;

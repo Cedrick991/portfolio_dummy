@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import SectionHeading from '../SectionHeading.vue'
-import ArrowIcon from '../ArrowIcon.vue'
 import { mailto, profile } from '../../data/profile'
 
-interface ContactItem {
+interface Item {
   label: string
   value: string
   href?: string
@@ -12,15 +10,14 @@ interface ContactItem {
   copy?: string
 }
 
-const items: ContactItem[] = [
-  { label: 'Email', value: profile.email, href: mailto(), copy: profile.email },
+const items: Item[] = [
+  { label: 'Email', value: profile.email, href: mailto('Opportunity for John Cedrick Unida'), copy: profile.email },
   { label: 'Phone', value: profile.phone, href: profile.phoneHref, copy: profile.phone },
   { label: 'GitHub', value: profile.githubLabel, href: profile.github, external: true },
   { label: 'LinkedIn', value: profile.linkedinLabel, href: profile.linkedin, external: true },
-  { label: 'Location', value: profile.location }
+  { label: 'Address', value: profile.location }
 ]
 
-// "Copy" gives quick feedback, then resets.
 const copied = ref<string | null>(null)
 let timer: ReturnType<typeof setTimeout> | undefined
 const copy = async (label: string, text: string) => {
@@ -36,63 +33,29 @@ const copy = async (label: string, text: string) => {
 </script>
 
 <template>
-  <div class="flex flex-col">
-    <SectionHeading
-      eyebrow="Get in touch"
-      title="Contact"
-      :intro="`${profile.availability} Email is the fastest way to reach me.`"
-    />
+  <div class="grid gap-12 md:grid-cols-12">
+    <div v-reveal class="md:col-span-6">
+      <p class="text-[15px] text-[#d99a78]">Contact</p>
+      <h2 class="display mt-3 text-[2.4rem] leading-[1.05] text-paper md:text-6xl">Let's build something that works.</h2>
+      <p class="mt-5 max-w-md text-[17px] leading-relaxed text-[#b9b0a2]">{{ profile.availability }} I usually reply within a day.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a :href="mailto('Opportunity for John Cedrick Unida')" class="inline-flex min-h-[48px] items-center rounded-full bg-copper px-6 text-[16px] text-paper transition-colors hover:bg-copper-dark">Email me</a>
+        <a :href="profile.resume" :download="profile.resumeFileName" class="inline-flex min-h-[48px] items-center rounded-full border border-[#4a4238] px-6 text-[16px] text-paper transition-colors hover:border-[#d99a78]">Download CV</a>
+        <a :href="profile.resume" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center px-2 text-[16px] text-[#b9b0a2] underline decoration-[#4a4238] underline-offset-4 hover:text-paper">View CV<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
 
-    <dl class="grid grid-cols-1 md:grid-cols-2 gap-px border border-gray-200 bg-gray-200">
-      <div
-        v-for="(item, i) in items"
-        :key="item.label"
-        v-reveal="(i % 2) * 70"
-        class="flex flex-col gap-1 bg-white p-6"
-        :class="i === items.length - 1 && items.length % 2 === 1 ? 'md:col-span-2' : ''"
-      >
-        <dt class="text-[10px] uppercase tracking-widest font-bold text-gray-500">{{ item.label }}</dt>
-        <dd class="flex flex-wrap items-center gap-x-4 text-[15px] text-black break-words">
-          <a
-            v-if="item.href"
-            :href="item.href"
-            :target="item.external ? '_blank' : undefined"
-            :rel="item.external ? 'noopener noreferrer' : undefined"
-            class="inline-flex items-center min-h-[44px] underline underline-offset-4 decoration-gray-300 hover:decoration-black transition-colors duration-300"
-          >{{ item.value }}<span v-if="item.external" class="sr-only">, opens in a new tab</span></a>
-          <span v-else class="inline-flex items-center min-h-[44px]">{{ item.value }}</span>
-          <button
-            v-if="item.copy"
-            type="button"
-            class="min-h-[36px] text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors"
-            @click="copy(item.label, item.copy)"
-          >
-            {{ copied === item.label ? 'Copied' : 'Copy' }}<span class="sr-only"> {{ item.label }}</span>
-          </button>
+    <dl v-reveal="80" class="md:col-span-6">
+      <div v-for="item in items" :key="item.label" class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-[#3a342c] py-4 first:border-t">
+        <dt class="w-24 shrink-0 text-[15px] text-[#a39a8c]">{{ item.label }}</dt>
+        <dd class="min-w-0 flex-1 break-words text-[17px] text-paper">
+          <a v-if="item.href" :href="item.href" v-bind="item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}" class="underline decoration-[#4a4238] underline-offset-4 transition-colors hover:decoration-[#d99a78]">{{ item.value }}</a>
+          <span v-else>{{ item.value }}</span>
         </dd>
+        <button v-if="item.copy" type="button" class="min-h-[32px] text-[14px] text-[#a39a8c] hover:text-paper" @click="copy(item.label, item.copy)">
+          {{ copied === item.label ? 'Copied' : 'Copy' }}<span class="sr-only"> {{ item.label.toLowerCase() }}</span>
+        </button>
       </div>
     </dl>
-    <p class="sr-only" aria-live="polite">{{ copied ? `${copied} copied` : '' }}</p>
-
-    <div v-reveal class="mt-8 flex flex-wrap gap-3">
-      <a
-        :href="mailto()"
-        class="group inline-flex items-center justify-center gap-3 min-h-[44px] px-6 border border-black bg-black text-[11px] font-bold tracking-widest uppercase text-white hover:bg-white hover:text-black transition-colors duration-300"
-      >
-        Send an email
-        <ArrowIcon />
-      </a>
-      <a
-        :href="profile.resume"
-        :download="profile.resumeFileName"
-        class="inline-flex items-center justify-center min-h-[44px] px-6 border border-black bg-white text-[11px] font-bold tracking-widest uppercase text-black hover:bg-black hover:text-white transition-colors duration-300"
-      >Download CV</a>
-      <a
-        :href="profile.resume"
-        target="_blank"
-        rel="noopener"
-        class="inline-flex items-center justify-center min-h-[44px] px-6 border border-gray-300 bg-white text-[11px] font-bold tracking-widest uppercase text-black hover:border-black transition-colors duration-300"
-      >View CV<span class="sr-only"> in a new tab</span></a>
-    </div>
   </div>
 </template>

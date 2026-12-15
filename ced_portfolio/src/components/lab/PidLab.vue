@@ -131,7 +131,7 @@ function draw() {
   // The tape line: 18 mm wide, like a real competition track.
   g.lineJoin = 'round'
   g.lineCap = 'round'
-  g.strokeStyle = 'rgba(255,255,255,0.9)'
+  g.strokeStyle = 'rgba(244,240,232,0.85)'
   g.lineWidth = Math.max(3, 0.018 * view.scale)
   g.beginPath()
   for (let i = 0; i < track.length; i += 2) {
@@ -148,7 +148,7 @@ function draw() {
   g.save()
   g.translate(sx(track[0]!), sy(track[1]!))
   g.rotate(-a)
-  g.fillStyle = '#a3a3a3'
+  g.fillStyle = '#a39a8c'
   g.fillRect(-1.5, -14, 3, 28)
   g.restore()
 
@@ -157,7 +157,7 @@ function draw() {
     const p0 = trail[i - 1]!
     const p1 = trail[i]!
     const k = i / trail.length
-    g.strokeStyle = p1.lost ? `rgba(248,113,113,${0.9 * k})` : `rgba(52,211,153,${0.75 * k})`
+    g.strokeStyle = p1.lost ? `rgba(248,113,113,${0.9 * k})` : `rgba(217,154,120,${0.75 * k})`
     g.lineWidth = 2
     g.beginPath()
     g.moveTo(sx(p0.x), sy(p0.y))
@@ -173,21 +173,21 @@ function draw() {
   g.save()
   g.translate(sx(x), sy(y))
   g.rotate(-h)
-  g.fillStyle = '#0a0a0a'
-  g.strokeStyle = '#fff'
+  g.fillStyle = '#1d1a16'
+  g.strokeStyle = '#f4f0e8'
   g.lineWidth = 1.5
   g.beginPath()
   g.rect(-0.03 * m, -0.055 * m, 0.1 * m, 0.11 * m)
   g.fill()
   g.stroke()
-  g.fillStyle = '#fff'
+  g.fillStyle = '#f4f0e8'
   g.fillRect(-0.02 * m, -0.066 * m, 0.04 * m, 0.012 * m)
   g.fillRect(-0.02 * m, 0.054 * m, 0.04 * m, 0.012 * m)
   const mask = sim.sensor_mask()
   for (let i = 0; i < sensorCount; i++) {
     const off = (i - (sensorCount - 1) / 2) * 0.012
     const on = (mask >> i) & 1
-    g.fillStyle = on ? '#34d399' : '#525252'
+    g.fillStyle = on ? '#d99a78' : '#4a4238'
     g.beginPath()
     g.arc(0.07 * m, -off * m, Math.max(1.6, 0.0035 * m), 0, Math.PI * 2)
     g.fill()
@@ -204,14 +204,14 @@ function drawSpark() {
   const w = s.width
   const hgt = s.height
   g.clearRect(0, 0, w, hgt)
-  g.strokeStyle = 'rgba(255,255,255,0.15)'
+  g.strokeStyle = 'rgba(244,240,232,0.15)'
   g.lineWidth = 1
   g.beginPath()
   g.moveTo(0, hgt / 2)
   g.lineTo(w, hgt / 2)
   g.stroke()
   if (errors.length < 2) return
-  g.strokeStyle = '#fff'
+  g.strokeStyle = '#f4f0e8'
   g.lineWidth = 1.5 * view.dpr
   g.beginPath()
   const range = 0.045
@@ -228,9 +228,11 @@ let sample = 0
 function frame(now: number) {
   raf = 0
   if (!sim || !playing.value || !inView || document.hidden) return
-  const dt = Math.min(0.05, (now - last) / 1000)
+  // The first frame after a start only sets the clock. After that, clamp the
+  // step so a slow frame or a clock hiccup can never send dt negative or huge.
+  const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 0
   last = now
-  sim.step(dt)
+  if (dt > 0) sim.step(dt)
   sample += dt
   if (sample > 1 / 60) {
     sample = 0
@@ -241,11 +243,12 @@ function frame(now: number) {
   }
   readStats()
   draw()
-  schedule()
+  raf = requestAnimationFrame(frame)
 }
+// Starts the loop from a stop (load, play, back in view, tab visible again).
 function schedule() {
   if (raf || !playing.value || !inView || document.hidden) return
-  last = performance.now()
+  last = 0
   raf = requestAnimationFrame(frame)
 }
 
@@ -312,55 +315,55 @@ const sliders = [
 </script>
 
 <template>
-  <div ref="root" class="grid grid-cols-1 gap-px border border-neutral-800 bg-neutral-800 lg:grid-cols-[1.5fr_1fr]">
+  <div ref="root" class="grid grid-cols-1 gap-px border border-[#3a342c] bg-[#3a342c] rounded-xl overflow-hidden lg:grid-cols-[1.5fr_1fr]">
     <!-- Track -->
-    <div class="relative flex flex-col bg-neutral-950">
-      <div class="flex items-center justify-between gap-3 border-b border-neutral-800 px-4 py-3">
-        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+    <div class="relative flex flex-col bg-night">
+      <div class="flex items-center justify-between gap-3 border-b border-[#3a342c] px-4 py-3">
+        <span class="text-[13px] text-[#b9b0a2]">
           line_follower.wasm · 500 Hz · Rust
         </span>
         <span
-          class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em]"
-          :class="stats.lost ? 'text-red-400' : 'text-emerald-400'"
+          class="inline-flex items-center gap-1.5 text-[13px]"
+          :class="stats.lost ? 'text-red-400' : 'text-[#d99a78]'"
           aria-live="polite"
         >
-          <span class="h-1.5 w-1.5 rounded-full" :class="stats.lost ? 'bg-red-400' : 'bg-emerald-400'"></span>
+          <span class="h-1.5 w-1.5 rounded-full" :class="stats.lost ? 'bg-red-400' : 'bg-[#d99a78]'"></span>
           {{ stats.lost ? 'Line lost' : 'On line' }}
         </span>
       </div>
-      <div class="relative aspect-[16/10] w-full">
+      <div class="relative aspect-[16/10] w-full lg:aspect-auto lg:min-h-[22rem] lg:flex-1">
         <canvas ref="canvas" class="absolute inset-0 h-full w-full" role="img" aria-label="Top-down view of the robot following a figure-eight track"></canvas>
-        <div v-if="status !== 'ready'" class="absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-widest text-neutral-500">
+        <div v-if="status !== 'ready'" class="absolute inset-0 flex items-center justify-center text-[13px] text-[#a39a8c]">
           {{ status === 'error' ? 'The simulator could not load in this browser.' : 'Loading the Rust simulator…' }}
         </div>
       </div>
       <!-- Sensor bar, as the robot sees the line -->
-      <div class="flex items-center gap-3 border-t border-neutral-800 px-4 py-3">
-        <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-neutral-500">IR</span>
+      <div class="flex items-center gap-3 border-t border-[#3a342c] px-4 py-3">
+        <span class="text-[13px] text-[#a39a8c]">IR</span>
         <div class="flex gap-1" aria-hidden="true">
           <span
             v-for="i in sensorCount"
             :key="i"
             class="h-3 w-5 transition-colors duration-75"
-            :class="(stats.mask >> (sensorCount - i)) & 1 ? 'bg-emerald-400' : 'bg-neutral-800'"
+            :class="(stats.mask >> (sensorCount - i)) & 1 ? 'bg-[#d99a78]' : 'bg-[#3a342c]'"
           ></span>
         </div>
         <canvas ref="spark" class="h-8 flex-1" aria-hidden="true"></canvas>
-        <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-neutral-500">error</span>
+        <span class="text-[13px] text-[#a39a8c]">error</span>
       </div>
     </div>
 
     <!-- Controls -->
-    <div class="flex flex-col gap-6 bg-neutral-950 p-5 md:p-6">
+    <div class="flex flex-col gap-6 bg-night p-5 md:p-6">
       <div class="flex flex-col gap-3">
-        <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Try a tune</span>
+        <span class="text-[13px] text-[#a39a8c]">Try a tune</span>
         <div class="grid grid-cols-2 gap-2">
           <button
             v-for="p in presets"
             :key="p.id"
             type="button"
-            class="min-h-[44px] border px-3 text-[10px] font-bold uppercase tracking-widest transition-colors duration-200"
-            :class="presetId === p.id ? 'border-white bg-white text-black' : 'border-neutral-700 text-neutral-300 hover:border-white'"
+            class="min-h-[44px] border px-3 text-[13px] transition-colors duration-200"
+            :class="presetId === p.id ? 'border-[#d99a78] bg-[#d99a78] text-night' : 'border-[#4a4238] text-[#e6dfd3] hover:border-[#d99a78]'"
             :aria-pressed="presetId === p.id"
             :disabled="status !== 'ready'"
             @click="choose(p)"
@@ -368,7 +371,7 @@ const sliders = [
             {{ p.label }}
           </button>
         </div>
-        <p class="min-h-[2.6em] text-[13px] leading-snug text-neutral-400">
+        <p class="min-h-[2.6em] text-[13px] leading-snug text-[#b9b0a2]">
           {{ preset ? preset.note : 'Your own tune. Press Reset to count from a clean lap.' }}
         </p>
       </div>
@@ -376,9 +379,9 @@ const sliders = [
       <div class="flex flex-col gap-4">
         <label v-for="s in sliders" :key="s.key" class="flex flex-col gap-1.5">
           <span class="flex items-baseline justify-between gap-3">
-            <span class="font-mono text-[12px] text-white">{{ s.label }}</span>
-            <span class="text-[11px] text-neutral-500">{{ s.hint }}</span>
-            <span class="ml-auto font-mono text-[12px] tabular-nums text-white">{{ gains[s.key].toFixed(s.step < 1 ? 2 : 0) }}</span>
+            <span class="font-mono text-[12px] text-paper">{{ s.label }}</span>
+            <span class="text-[11px] text-[#a39a8c]">{{ s.hint }}</span>
+            <span class="ml-auto font-mono text-[12px] tabular-nums text-paper">{{ gains[s.key].toFixed(s.step < 1 ? 2 : 0) }}</span>
           </span>
           <input
             v-model.number="gains[s.key]"
@@ -392,29 +395,29 @@ const sliders = [
         </label>
       </div>
 
-      <dl class="grid grid-cols-2 gap-px border border-neutral-800 bg-neutral-800">
-        <div class="bg-neutral-950 px-3 py-2.5">
-          <dt class="text-[9px] font-bold uppercase tracking-widest text-neutral-500">Best lap</dt>
-          <dd class="font-mono text-lg tabular-nums text-white">{{ fmt(stats.best) }}</dd>
+      <dl class="grid grid-cols-2 gap-px border border-[#3a342c] bg-[#3a342c] rounded-xl overflow-hidden">
+        <div class="bg-night px-3 py-2.5">
+          <dt class="text-[13px] text-[#a39a8c]">Best lap</dt>
+          <dd class="font-mono text-lg tabular-nums text-paper">{{ fmt(stats.best) }}</dd>
         </div>
-        <div class="bg-neutral-950 px-3 py-2.5">
-          <dt class="text-[9px] font-bold uppercase tracking-widest text-neutral-500">This lap</dt>
-          <dd class="font-mono text-lg tabular-nums text-white">{{ fmt(stats.lap) }}</dd>
+        <div class="bg-night px-3 py-2.5">
+          <dt class="text-[13px] text-[#a39a8c]">This lap</dt>
+          <dd class="font-mono text-lg tabular-nums text-paper">{{ fmt(stats.lap) }}</dd>
         </div>
-        <div class="bg-neutral-950 px-3 py-2.5">
-          <dt class="text-[9px] font-bold uppercase tracking-widest text-neutral-500">Laps</dt>
-          <dd class="font-mono text-lg tabular-nums text-white">{{ stats.laps }}</dd>
+        <div class="bg-night px-3 py-2.5">
+          <dt class="text-[13px] text-[#a39a8c]">Laps</dt>
+          <dd class="font-mono text-lg tabular-nums text-paper">{{ stats.laps }}</dd>
         </div>
-        <div class="bg-neutral-950 px-3 py-2.5">
-          <dt class="text-[9px] font-bold uppercase tracking-widest text-neutral-500">Lost the line</dt>
-          <dd class="font-mono text-lg tabular-nums" :class="stats.off ? 'text-red-400' : 'text-white'">{{ stats.off }}×</dd>
+        <div class="bg-night px-3 py-2.5">
+          <dt class="text-[13px] text-[#a39a8c]">Lost the line</dt>
+          <dd class="font-mono text-lg tabular-nums" :class="stats.off ? 'text-red-400' : 'text-paper'">{{ stats.off }}×</dd>
         </div>
       </dl>
 
       <div class="flex gap-2">
         <button
           type="button"
-          class="min-h-[44px] flex-1 bg-white px-4 text-[10px] font-bold uppercase tracking-widest text-black transition-colors hover:bg-neutral-300 disabled:opacity-40"
+          class="min-h-[44px] flex-1 bg-paper px-4 text-[13px] text-night transition-colors hover:bg-[#e6dfd3] disabled:opacity-40"
           :disabled="status !== 'ready'"
           @click="toggle"
         >
@@ -422,7 +425,7 @@ const sliders = [
         </button>
         <button
           type="button"
-          class="min-h-[44px] flex-1 border border-neutral-700 px-4 text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:border-white disabled:opacity-40"
+          class="min-h-[44px] flex-1 border border-[#4a4238] px-4 text-[13px] text-paper transition-colors hover:border-[#d99a78] disabled:opacity-40"
           :disabled="status !== 'ready'"
           @click="resetRun"
         >
@@ -443,29 +446,31 @@ const sliders = [
 }
 .lab-range::-webkit-slider-runnable-track {
   height: 2px;
-  background: #404040;
+  background: #4a4238;
 }
 .lab-range::-moz-range-track {
   height: 2px;
-  background: #404040;
+  background: #4a4238;
 }
 .lab-range::-webkit-slider-thumb {
   appearance: none;
   width: 16px;
   height: 16px;
   margin-top: -7px;
-  background: #fff;
+  background: #d99a78;
+  border-radius: 999px;
   border: 0;
 }
 .lab-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  background: #fff;
+  background: #d99a78;
+  border-radius: 999px;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
 }
 .lab-range:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #d99a78;
   outline-offset: 2px;
 }
 </style>
