@@ -45,8 +45,8 @@ const visible = computed(() =>
     <!-- All other projects, filterable -->
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-gray-300 pb-6 mb-8">
       <h3 v-reveal class="text-2xl font-serif text-black">More projects</h3>
-      <div class="-mx-6 px-6 md:mx-0 md:px-0 overflow-x-auto no-scrollbar">
-        <div class="flex gap-2 w-max md:w-auto md:flex-wrap md:justify-end" role="group" aria-label="Filter projects">
+      <div>
+        <div class="flex flex-wrap gap-2 md:justify-end" role="group" aria-label="Filter projects">
           <button
             v-for="filter in filters"
             :key="filter"
