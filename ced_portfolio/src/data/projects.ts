@@ -190,15 +190,29 @@ export const projects: Project[] = [
   {
     id: 'sinagtala',
     title: 'Sinagtala Rescue Drone',
-    kind: 'Rescue drone monitoring system',
+    kind: 'Commissioned rescue drone',
+    status: 'Commissioned build',
     summary:
-      'An Android flight app for responders in disaster zones with no signal, fed by the drone’s Raspberry Pi.',
+      'A rescue drone I built on commission for search and rescue in disaster zones where there is no cell signal.',
     highlights: [
-      'Streams camera and thermal feeds over MJPEG and shows an offline Leaflet map with bundled tiles.',
-      'Paired with my ESP32 flight-controller firmware (MPU6050 IMU, PID loop) and its web tuning page.'
+      'An onboard Raspberry Pi serves the camera and thermal feeds over its own hotspot, so responders need no internet.',
+      'Runs on my ESP32 flight-controller firmware (MPU6050 IMU, PID loop), tuned from a web page.'
     ],
-    categories: ['Mobile', 'Embedded'],
-    tech: [T.reactNative, T.expo, T.ts, T.flask, T.pi, T.esp32]
+    categories: ['Embedded'],
+    tech: [T.pi, T.esp32, T.flask, tech('MPU6050')]
+  },
+  {
+    id: 'drone-view',
+    title: 'Drone View',
+    kind: 'Android app for drones',
+    summary:
+      'An Android app I made for flying and watching drones in the field, used with the Sinagtala rescue drone.',
+    highlights: [
+      'Streams the drone’s camera and thermal feeds over MJPEG and lets the operator switch views.',
+      'Offline Leaflet map with bundled tiles and live telemetry, so it works with no cell signal.'
+    ],
+    categories: ['Mobile'],
+    tech: [T.reactNative, T.expo, T.ts]
   },
   {
     id: 'esp32-fc',
@@ -254,8 +268,9 @@ export const projects: Project[] = [
   {
     id: 'rustotics',
     title: 'Rustotics',
-    kind: 'Rust-based Arduino platform',
-    summary: 'An Arduino IDE alternative for writing and flashing microcontroller code in Rust, with a CLI and a HAL.',
+    kind: 'Rust IoT development platform',
+    summary:
+      'A platform for writing IoT and microcontroller code in Rust instead of Arduino C++, with an editor, a CLI and a hardware library (HAL).',
     highlights: [
       'A custom serial bridge in Rust handles baud rates and DTR/RTS toggling directly, avoiding avrdude timeouts.'
     ],
