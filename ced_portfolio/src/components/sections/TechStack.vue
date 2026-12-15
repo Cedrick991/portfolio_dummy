@@ -1,198 +1,172 @@
 <script setup lang="ts">
-interface Skill {
-  name: string
-  img: string
-}
+import SectionHeading from '../SectionHeading.vue'
+import { tech, type Tech } from '../../data/logos'
 
-interface TechCategory {
+interface SkillGroup {
   title: string
   description: string
-  skills: Skill[]
+  skills: Tech[]
 }
 
-// instead of mag import dami eto nalang
-const logoFiles = import.meta.glob('../../assets/images/*.{webp,png}', {
-  eager: true,
-  import: 'default'
-}) as Record<string, string>
-
-const t = (name: string, file?: string): Skill => {
-  if (!file) return { name, img: '' }
-  const foundImage =
-    logoFiles[`../../assets/images/${file}.webp`] ||
-    logoFiles[`../../assets/images/${file}.png`]
-  return { name, img: foundImage ? (foundImage as string) : '' }
-}
-
-const techCategories: TechCategory[] = [
+const groups: SkillGroup[] = [
+  {
+    title: 'AI & Machine Learning',
+    description: 'Agents, fine-tuning, vision and retrieval, used in shipped systems.',
+    skills: [
+      tech('Claude', 'claude'),
+      tech('ChatGPT', 'chatgpt'),
+      tech('Gemini', 'gemini'),
+      tech('Qwen', 'qwen'),
+      tech('Ollama', 'ollama'),
+      tech('OpenRouter', 'open_router'),
+      tech('Groq'),
+      tech('LangGraph'),
+      tech('LoRA'),
+      tech('RAG'),
+      tech('OpenCV', 'opencv'),
+      tech('OCR', 'ocr')
+    ]
+  },
   {
     title: 'Languages',
-    description: 'The languages behind firmware, systems code, web apps, and mobile apps.',
+    description: 'For firmware, systems code, web apps and mobile apps.',
     skills: [
-      t('JavaScript', 'javascript'),
-      t('TypeScript', 'typescript'),
-      t('Rust', 'rust'),
-      t('C++', 'cpp_logo'),
-      t('C', 'c'),
-      t('Java', 'java'),
-      t('Kotlin', 'kotlin'),
-      t('PHP', 'php')
+      tech('Python', 'python'),
+      tech('TypeScript', 'typescript'),
+      tech('JavaScript', 'javascript'),
+      tech('Rust', 'rust'),
+      tech('C++', 'cpp_logo'),
+      tech('C', 'c'),
+      tech('Java', 'java'),
+      tech('Kotlin', 'kotlin'),
+      tech('PHP', 'php'),
+      tech('SQL')
     ]
   },
   {
-    title: 'Embedded & Hardware',
-    description: 'Microcontroller and single-board platforms for sensing, control, and monitoring.',
+    title: 'Web & APIs',
+    description: 'Front ends, REST APIs and real-time features.',
     skills: [
-      t('Arduino', 'arduino_ide'),
-      t('Raspberry Pi', 'raspberry_pi')
-    ]
-  },
-  {
-    title: 'Web Frontend',
-    description: 'Building reactive user interfaces for the browser.',
-    skills: [
-      t('HTML5', 'html-5'),
-      t('CSS3', 'css'),
-      t('React', 'react_logo'),
-      t('Vue.js', 'vue'),
-      t('Tailwind CSS', 'tailwindcss')
+      tech('HTML5', 'html-5'),
+      tech('CSS3', 'css'),
+      tech('React', 'react_logo'),
+      tech('Vue', 'vue'),
+      tech('Tailwind CSS', 'tailwindcss'),
+      tech('Node.js', 'node_js'),
+      tech('Express', 'expressjs'),
+      tech('FastAPI', 'fastapi'),
+      tech('Django', 'django'),
+      tech('Flask', 'flask'),
+      tech('Laravel', 'laravel'),
+      tech('Spring Boot', 'spring_boot'),
+      tech('Socket.IO', 'socketio'),
+      tech('WebSockets', 'websockets')
     ]
   },
   {
     title: 'Mobile & Desktop',
-    description: 'Cross-platform and native apps for Android and the desktop.',
+    description: 'Android apps and native desktop tools.',
     skills: [
-      t('React Native', 'react_native'),
-      t('Tauri', 'tauri'),
-      t('JavaFX', 'javaFX'),
-      t('Android Studio', 'android_studio'),
-      t('Gradle', 'gradle')
+      tech('React Native', 'react_native'),
+      tech('Expo', 'expo'),
+      tech('Tauri', 'tauri'),
+      tech('JavaFX', 'javaFX'),
+      tech('Android Studio', 'android_studio')
     ]
   },
   {
-    title: 'Backend & Realtime',
-    description: 'Developing scalable APIs and real-time networking.',
+    title: 'Data',
+    description: 'Storing, querying and caching application data.',
     skills: [
-      t('Node.js', 'node_js'),
-      t('Express.js', 'expressjs'),
-      t('Django', 'django'),
-      t('Flask', 'flask'),
-      t('Spring Boot', 'spring_boot'),
-      t('WebSockets', 'websockets'),
-      t('WebRTC', 'web_rtc')
+      tech('MongoDB', 'mongodb'),
+      tech('PostgreSQL', 'postgres'),
+      tech('MySQL', 'Mysql'),
+      tech('Redis', 'redis'),
+      tech('Prisma', 'prisma'),
+      tech('Firebase', 'firebase')
     ]
   },
   {
-    title: 'Database & BaaS',
-    description: 'Structuring, storing, syncing, and caching critical application data.',
+    title: 'Embedded & Hardware',
+    description: 'Microcontrollers and boards for sensing, control and robotics.',
     skills: [
-      t('PostgreSQL', 'postgres'),
-      t('MongoDB', 'mongodb'),
-      t('Redis', 'redis'),
-      t('Prisma', 'prisma'),
-      t('Firebase', 'firebase')
+      tech('ESP32', 'esp32'),
+      tech('Arduino', 'arduino_ide'),
+      tech('Raspberry Pi', 'raspberry_pi'),
+      tech('Teensy'),
+      tech('PIC', 'PIC'),
+      tech('FreeRTOS', 'freertos'),
+      tech('PlatformIO', 'platform_io')
     ]
   },
   {
-    title: 'DevOps & OS',
-    description: 'Operating systems, containerization, message brokering, and cloud hosting.',
+    title: 'Deploy & Tools',
+    description: 'Shipping, hosting and day-to-day tooling.',
     skills: [
-      t('Linux', 'linux'),
-      t('Docker', 'docker'),
-      t('RabbitMQ', 'rabbit_mq'),
-      t('Vercel', 'vercel'),
-      t('Render', 'render')
-    ]
-  },
-  {
-    title: 'Simulation, Game & 3D',
-    description: 'Numerical simulation, game engines, 3D modeling, and system emulation.',
-    skills: [
-      t('MATLAB', 'matlab'),
-      t('Godot', 'godot'),
-      t('Blender', 'blender'),
-      t('DOSBox', 'dosbox')
-    ]
-  },
-  {
-    title: 'Development Tools & AI',
-    description: 'IDEs, coding environments, LLMs, and AI APIs for rapid development.',
-    skills: [
-      t('VS Code', 'vs_code'),
-      t('Visual Studio', 'visual_studio'),
-      t('ChatGPT', 'chatgpt'),
-      t('Claude', 'claude'),
-      t('Gemini', 'gemini'),
-      t('DeepSeek', 'deepseek'),
-      t('Qwen', 'qwen'),
-      t('Kimi', 'kimi'),
-      t('Ollama', 'ollama'),
-      t('OpenRouter', 'open_router')
+      tech('Docker', 'docker'),
+      tech('Kubernetes', 'kubernetes'),
+      tech('Linux', 'linux'),
+      tech('Git', 'git'),
+      tech('GitHub', 'github'),
+      tech('Vercel', 'vercel'),
+      tech('Render', 'render'),
+      tech('VS Code', 'vs_code'),
+      tech('MATLAB', 'matlab'),
+      tech('Blender', 'blender'),
+      tech('Godot', 'godot')
     ]
   }
 ]
+
+const initials = (name: string) => name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2)
 </script>
 
 <template>
-  <section class="animate-fade-in w-full flex flex-col">
-    <div class="flex flex-col border-b border-gray-300 pb-6 mb-12">
-      <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-3 block">Technical Arsenal</span>
-      <h2 class="text-4xl font-serif text-black">Tech Stack</h2>
-    </div>
+  <div class="flex flex-col">
+    <SectionHeading
+      eyebrow="Skills"
+      title="Tech Stack"
+      intro="The tools I reach for, grouped by the kind of work."
+    />
 
-    <div class="flex flex-col gap-12">
-      <div
-        v-for="(category, index) in techCategories"
-        :key="category.title"
-        class="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 border-b border-gray-200 pb-12 last:border-0 last:pb-0"
+    <div class="flex flex-col">
+      <section
+        v-for="(group, index) in groups"
+        :key="group.title"
+        v-reveal
+        class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-6 md:gap-10 border-b border-gray-200 py-10 first:pt-0 last:border-0"
+        :aria-labelledby="`skills-${index}`"
       >
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[10px] font-bold tracking-widest uppercase text-black">
-            {{ String(index + 1).padStart(2, '0') }} / {{ category.title }}
+        <div class="flex flex-col gap-2">
+          <h3 :id="`skills-${index}`" class="text-[10px] font-bold tracking-widest uppercase text-black">
+            {{ String(index + 1).padStart(2, '0') }} / {{ group.title }}
           </h3>
-          <p class="text-xs text-gray-500 leading-relaxed max-w-[220px]">
-            {{ category.description }}
-          </p>
+          <p class="text-xs text-gray-500 leading-relaxed md:max-w-[220px]">{{ group.description }}</p>
         </div>
 
-        <ul class="flex flex-wrap gap-x-6 gap-y-8 items-start">
-          <li
-            v-for="skill in category.skills"
-            :key="skill.name"
-            class="group flex flex-col items-center gap-4 w-20"
-          >
-            <div class="h-10 flex items-center justify-center">
+        <ul class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-7">
+          <li v-for="skill in group.skills" :key="skill.name" class="group flex flex-col items-center gap-3 text-center">
+            <div class="flex h-10 w-10 items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-1">
               <img
-                v-if="skill.img"
-                :src="skill.img"
+                v-if="skill.logo"
+                :src="skill.logo"
                 alt=""
                 loading="lazy"
-                class="skill-logo max-h-full max-w-full object-contain"
+                decoding="async"
+                class="max-h-full max-w-full object-contain grayscale-[35%] group-hover:grayscale-0 transition-[filter] duration-300"
               />
+              <span
+                v-else
+                class="flex h-9 w-9 items-center justify-center border border-gray-300 font-serif text-sm text-gray-500 group-hover:border-black group-hover:text-black transition-colors"
+                aria-hidden="true"
+              >{{ initials(skill.name) }}</span>
             </div>
-            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-500 group-hover:text-black transition-colors duration-500 motion-reduce:transition-none text-center">
+            <span class="text-[10px] font-bold tracking-widest uppercase text-gray-500 group-hover:text-black transition-colors duration-300">
               {{ skill.name }}
             </span>
           </li>
         </ul>
-      </div>
+      </section>
     </div>
-  </section>
+  </div>
 </template>
-
-<style scoped>
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in {
-    animation: none;
-  }
-}
-</style>

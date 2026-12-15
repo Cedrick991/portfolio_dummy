@@ -1,39 +1,55 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import SectionHeading from '../SectionHeading.vue'
+import ArrowIcon from '../ArrowIcon.vue'
 import lineFollowerCert from '../../assets/certificates/line_follower.png'
 import machineLearningFile from '../../assets/certificates/Machine_Learning_Using_Python.pdf?url'
 import genAiLiteracyFile from '../../assets/certificates/Generative_AI_Literacy.pdf?url'
 import cyberSecurityFile from '../../assets/certificates/Cyber_Security_Webinar.pdf?url'
 
-interface Certificate {
+interface Entry {
+  kind: 'award' | 'certificate'
   title: string
-  issuer?: string
+  issuer: string
   date?: string
   description?: string
   image?: string
   file?: string
 }
 
-const certificates: Certificate[] = [
+const entries: Entry[] = [
   {
+    kind: 'award',
     title: 'Champion, Autonomous Line-Follower',
     issuer: 'IT Convention Robotics Competition',
     date: 'August 2026',
-    description: 'Secured the championship title by designing, programming, and calibrating a custom autonomous robot utilizing advanced PID control loops and Kalman filtering for high-speed track navigation.',
+    description: 'Designed, programmed and tuned the robot: PID steering smoothed by a Kalman filter on a custom PCB.',
     image: lineFollowerCert
   },
   {
+    kind: 'award',
     title: '1st Place, Line Follower',
-    issuer: 'SPUP Regional Convention'
+    issuer: 'Saint Paul University Philippines Regional Convention'
   },
   {
+    kind: 'award',
     title: '2nd Place, Logic and Circuit Design',
     issuer: 'Regional Convention'
   },
   {
+    kind: 'award',
     title: 'Silver Medal, Breadboarding',
     issuer: 'Regional Breadboarding Competition'
   },
   {
+    kind: 'certificate',
+    title: 'National Certificate II, Computer Systems Servicing',
+    issuer: 'TESDA',
+    date: 'Issued Nov 2026 · valid to Nov 2031',
+    description: 'Install and configure computer systems, set up networks and servers, and maintain and repair computers and networks.'
+  },
+  {
+    kind: 'certificate',
     title: 'Machine Learning Using Python',
     issuer: 'Simplilearn SkillUP',
     date: '20 October 2026',
@@ -41,91 +57,92 @@ const certificates: Certificate[] = [
     file: machineLearningFile
   },
   {
+    kind: 'certificate',
     title: 'Generative AI Literacy',
     issuer: 'Simplilearn SkillUP',
     date: '19 October 2026',
-    description: 'Certificate of accomplishment for passing the assessment.',
+    description: 'Certificate of accomplishment for passing the SkillQuest assessment.',
     file: genAiLiteracyFile
   },
   {
+    kind: 'certificate',
     title: 'Cyber Security Webinar',
-    issuer: 'CSU Carig Campus, College of Information and Computing Sciences',
-    date: 'April 2026',
+    issuer: 'CSU Carig, College of Information and Computing Sciences',
+    date: '10 April 2026',
     description: 'Certificate of participation. Theme: Stay Secure in a Digital World.',
     file: cyberSecurityFile
   }
 ]
+
+const highlight = entries.find((e) => e.image)
+const awards = computed(() => entries.filter((e) => e.kind === 'award' && e !== highlight))
+const certificates = computed(() => entries.filter((e) => e.kind === 'certificate'))
 </script>
 
 <template>
-  <section class="animate-fade-in w-full flex flex-col">
-    
-    <div class="flex flex-col border-b border-gray-300 pb-8 mb-12">
-      <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-3 block">Milestones</span>
-      <h2 class="text-4xl font-serif text-black">Certificates & Awards</h2>
-    </div>
+  <div class="flex flex-col">
+    <SectionHeading eyebrow="Recognition" title="Awards & Certificates" />
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <div
-        v-for="cert in certificates"
-        :key="cert.title"
-        class="group flex flex-col border border-gray-200 bg-white hover:border-black transition-colors duration-300"
-      >
-        <div v-if="cert.image" class="h-56 w-full bg-gray-50 border-b border-gray-200 overflow-hidden relative flex items-center justify-center p-4">
-          <img
-            :src="cert.image"
-            :alt="cert.title"
-            class="w-full h-full object-contain group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out shadow-sm"
-          />
-        </div>
+    <!-- Highlighted award with its certificate image -->
+    <article
+      v-if="highlight"
+      v-reveal
+      class="group grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] border border-gray-200 mb-12 hover:border-black transition-colors duration-500"
+    >
+      <div class="flex items-center justify-center bg-gray-50 border-b md:border-b-0 md:border-r border-gray-200 p-6 overflow-hidden">
+        <img
+          :src="highlight.image"
+          :alt="`${highlight.title} certificate`"
+          loading="lazy"
+          decoding="async"
+          class="max-h-72 w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+      <div class="flex flex-col justify-center gap-3 p-6 md:p-10">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ highlight.date }}</span>
+        <h3 class="text-2xl md:text-3xl font-serif text-black leading-tight">{{ highlight.title }}</h3>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-black">{{ highlight.issuer }}</span>
+        <p class="text-[14px] leading-relaxed text-gray-600">{{ highlight.description }}</p>
+      </div>
+    </article>
 
-        <div class="flex flex-col p-6 md:p-8 flex-grow">
-          <span v-if="cert.date" class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 block">
-            {{ cert.date }}
-          </span>
-          
-          <h3 class="text-xl font-serif text-black leading-snug mb-1">
-            {{ cert.title }}
-          </h3>
-          
-          <span v-if="cert.issuer" class="text-[10px] font-bold tracking-widest uppercase text-black mb-4 block">
-            {{ cert.issuer }}
-          </span>
-          
-          <p v-if="cert.description" class="text-[13px] text-gray-500 leading-relaxed mt-auto">
-            {{ cert.description }}
-          </p>
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-10">
+      <div class="flex flex-col gap-4">
+        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500">More awards</span>
+        <ul class="flex flex-col border-t border-gray-200">
+          <li v-for="(award, i) in awards" :key="award.title" v-reveal="i * 60" class="border-b border-gray-200 py-4">
+            <h3 class="font-serif text-lg text-black leading-snug">{{ award.title }}</h3>
+            <p class="mt-1 text-[11px] font-bold uppercase tracking-widest text-gray-500">{{ award.issuer }}</p>
+          </li>
+        </ul>
+      </div>
 
-          <a
-            v-if="cert.file"
-            :href="cert.file"
-            target="_blank"
-            rel="noopener"
-            class="mt-6 inline-flex items-center justify-between min-h-[44px] px-4 border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-gray-700 hover:bg-black hover:text-white hover:border-black transition-colors duration-300 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+      <div class="flex flex-col gap-4">
+        <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500">Certificates</span>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-px border border-gray-200 bg-gray-200">
+          <li
+            v-for="(cert, i) in certificates"
+            :key="cert.title"
+            v-reveal="(i % 2) * 80"
+            class="flex flex-col gap-2 bg-white p-6"
           >
-            <span>View certificate<span class="sr-only">: {{ cert.title }}, opens in a new tab</span></span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-            </svg>
-          </a>
-        </div>
+            <span v-if="cert.date" class="text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ cert.date }}</span>
+            <h3 class="font-serif text-xl text-black leading-snug">{{ cert.title }}</h3>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-black">{{ cert.issuer }}</span>
+            <p v-if="cert.description" class="text-[13px] leading-relaxed text-gray-500">{{ cert.description }}</p>
+            <a
+              v-if="cert.file"
+              :href="cert.file"
+              target="_blank"
+              rel="noopener"
+              class="group mt-auto pt-3 inline-flex items-center gap-2 self-start min-h-[44px] text-[10px] font-bold uppercase tracking-widest text-black hover:text-gray-500 transition-colors"
+            >
+              View certificate<span class="sr-only">: {{ cert.title }}, opens in a new tab</span>
+              <ArrowIcon external />
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
-
-  </section>
+  </div>
 </template>
-
-<style scoped>
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in { animation: none; }
-}
-</style>

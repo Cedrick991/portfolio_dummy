@@ -1,85 +1,98 @@
 <script setup lang="ts">
-import myCV from '../../assets/cv/Unida_John_Cedrick_Resume_AI.pdf?url'
+import { ref } from 'vue'
+import SectionHeading from '../SectionHeading.vue'
+import ArrowIcon from '../ArrowIcon.vue'
+import { mailto, profile } from '../../data/profile'
 
 interface ContactItem {
   label: string
   value: string
   href?: string
   external?: boolean
+  copy?: string
 }
 
-const contactItems: ContactItem[] = [
-  { label: 'Email', value: 'unidacedrick80@gmail.com', href: 'mailto:unidacedrick80@gmail.com' },
-  { label: 'Location', value: 'Alcala / Tuguegarao, Cagayan, Philippines' },
-  { label: 'GitHub', value: 'github.com/Cedrick991', href: 'https://github.com/Cedrick991', external: true },
-  {
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/john-cedrick-unida-72b6a6397',
-    href: 'https://www.linkedin.com/in/john-cedrick-unida-72b6a6397/',
-    external: true
-  }
+const items: ContactItem[] = [
+  { label: 'Email', value: profile.email, href: mailto(), copy: profile.email },
+  { label: 'Phone', value: profile.phone, href: profile.phoneHref, copy: profile.phone },
+  { label: 'GitHub', value: profile.githubLabel, href: profile.github, external: true },
+  { label: 'LinkedIn', value: profile.linkedinLabel, href: profile.linkedin, external: true },
+  { label: 'Location', value: profile.location }
 ]
+
+// "Copy" gives quick feedback, then resets.
+const copied = ref<string | null>(null)
+let timer: ReturnType<typeof setTimeout> | undefined
+const copy = async (label: string, text: string) => {
+  try {
+    await navigator.clipboard.writeText(text)
+    copied.value = label
+    clearTimeout(timer)
+    timer = setTimeout(() => (copied.value = null), 1800)
+  } catch {
+    copied.value = null
+  }
+}
 </script>
 
 <template>
-  <section class="animate-fade-in w-full flex flex-col">
-    <div class="flex flex-col border-b border-gray-300 pb-8 mb-10">
-      <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-3 block">Get in touch</span>
-      <h2 class="text-4xl font-serif text-black">Contact</h2>
-      <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-gray-600">
-        Open to junior AI / automation / full-stack roles, available immediately. Email is the fastest way to reach me.
-      </p>
-    </div>
+  <div class="flex flex-col">
+    <SectionHeading
+      eyebrow="Get in touch"
+      title="Contact"
+      :intro="`${profile.availability} Email is the fastest way to reach me.`"
+    />
 
-    <dl class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-gray-200">
+    <dl class="grid grid-cols-1 md:grid-cols-2 gap-px border border-gray-200 bg-gray-200">
       <div
-        v-for="item in contactItems"
+        v-for="(item, i) in items"
         :key="item.label"
-        class="flex flex-col gap-2 p-6 border-r border-b border-gray-200 bg-white"
+        v-reveal="(i % 2) * 70"
+        class="flex flex-col gap-1 bg-white p-6"
+        :class="i === items.length - 1 && items.length % 2 === 1 ? 'md:col-span-2' : ''"
       >
         <dt class="text-[10px] uppercase tracking-widest font-bold text-gray-500">{{ item.label }}</dt>
-        <dd class="text-[15px] text-black break-words">
+        <dd class="flex flex-wrap items-center gap-x-4 text-[15px] text-black break-words">
           <a
             v-if="item.href"
             :href="item.href"
             :target="item.external ? '_blank' : undefined"
             :rel="item.external ? 'noopener noreferrer' : undefined"
-            class="inline-flex items-center min-h-[44px] underline underline-offset-4 decoration-gray-300 hover:decoration-black transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-          >{{ item.value }}</a>
-          <span v-else>{{ item.value }}</span>
+            class="inline-flex items-center min-h-[44px] underline underline-offset-4 decoration-gray-300 hover:decoration-black transition-colors duration-300"
+          >{{ item.value }}<span v-if="item.external" class="sr-only">, opens in a new tab</span></a>
+          <span v-else class="inline-flex items-center min-h-[44px]">{{ item.value }}</span>
+          <button
+            v-if="item.copy"
+            type="button"
+            class="min-h-[36px] text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors"
+            @click="copy(item.label, item.copy)"
+          >
+            {{ copied === item.label ? 'Copied' : 'Copy' }}<span class="sr-only"> {{ item.label }}</span>
+          </button>
         </dd>
       </div>
     </dl>
+    <p class="sr-only" aria-live="polite">{{ copied ? `${copied} copied` : '' }}</p>
 
-    <div class="mt-8 flex flex-wrap gap-3">
+    <div v-reveal class="mt-8 flex flex-wrap gap-3">
       <a
-        href="mailto:unidacedrick80@gmail.com"
-        class="inline-flex items-center justify-center min-h-[44px] px-6 border border-black bg-black text-[11px] font-bold tracking-widest uppercase text-white hover:bg-white hover:text-black transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-      >Send an email</a>
+        :href="mailto()"
+        class="group inline-flex items-center justify-center gap-3 min-h-[44px] px-6 border border-black bg-black text-[11px] font-bold tracking-widest uppercase text-white hover:bg-white hover:text-black transition-colors duration-300"
+      >
+        Send an email
+        <ArrowIcon />
+      </a>
       <a
-        :href="myCV"
-        download="Unida_John_Cedrick_Resume_AI.pdf"
-        class="inline-flex items-center justify-center min-h-[44px] px-6 border border-black bg-white text-[11px] font-bold tracking-widest uppercase text-black hover:bg-black hover:text-white transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        :href="profile.resume"
+        :download="profile.resumeFileName"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 border border-black bg-white text-[11px] font-bold tracking-widest uppercase text-black hover:bg-black hover:text-white transition-colors duration-300"
       >Download CV</a>
       <a
-        :href="myCV"
+        :href="profile.resume"
         target="_blank"
         rel="noopener"
-        class="inline-flex items-center justify-center min-h-[44px] px-6 border border-gray-300 bg-white text-[11px] font-bold tracking-widest uppercase text-black hover:border-black transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 border border-gray-300 bg-white text-[11px] font-bold tracking-widest uppercase text-black hover:border-black transition-colors duration-300"
       >View CV<span class="sr-only"> in a new tab</span></a>
     </div>
-  </section>
+  </div>
 </template>
-
-<style scoped>
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out;
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in { animation: none; }
-}
-</style>
