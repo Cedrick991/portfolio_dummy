@@ -82,10 +82,16 @@ export const projects: Project[] = [
     summary:
       'A Windows desktop app that runs a team of AI agents like a small company. I brief a CEO agent, it plans the goal into tasks, and role agents write the code while a pixel-art office shows them working.',
     highlights: [
-      'A LangGraph planner turns the goal into a task board, and keyword routing hands each task to a role (CTO, DevOps, QA, security) without spending a model call.',
-      'Every file passes a syntax gate, then QA and senior-dev review. Three rejections pause the job until I decide.',
+      'I chat with the CEO agent in plain words. It starts, resumes or revises a job, and warns me when the same goal is already running or done.',
+      'A LangGraph planner turns the goal into a task board, and keyword routing hands each task to one of 12 roles (CTO, DevOps, QA, security, ML and more) without spending a model call.',
+      'Local mode runs the whole company on free local models through Ollama or vLLM at zero token cost. It can also use Anthropic, OpenAI, Gemini, Groq or OpenRouter, with a monthly spend cap.',
+      'Every file passes a syntax gate, then QA and senior-dev review. Three rejections, or any step that needs my approval, wait in a Concerns inbox until I decide.',
+      'A jobs workspace with a file tree, code viewer and live preview, plus a Try it runner that detects and runs Node, Python, Rust, Go, Java and .NET projects.',
+      'A Company Brain view of each job\'s code graph, files and git log, and per-role memory that recalls past lessons and reflects after every task.',
+      'A Team page to hire agents and set their seniority, which controls their tools, with a per-agent provider, skills and a research mode of Auto, Manual or Off.',
       'MCP Code Mode gives the model two small meta-tools instead of every tool schema, with per-job cost and tool-call caps to keep token use down.',
-      'Runs on Anthropic, OpenAI, Gemini, Groq, OpenRouter or local Ollama, executes code in a Docker sandbox and keeps API keys in an AES-256-GCM vault.'
+      'Connects to GitHub by device login, gives each project its own private repo, and agents push branches and open pull requests, never the main branch.',
+      'Runs code in a Docker sandbox, keeps API keys in an AES-256-GCM vault, scans for secrets before commits, and resumes interrupted jobs on start.'
     ],
     categories: ['AI', 'Desktop'],
     tech: [T.python, T.fastapi, tech('LangGraph'), tech('Docker', 'docker'), tech('Ollama', 'ollama')],

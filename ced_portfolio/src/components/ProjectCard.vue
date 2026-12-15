@@ -8,9 +8,11 @@ import ArrowIcon from './ArrowIcon.vue'
 const props = withDefaults(defineProps<{ project: Project; featured?: boolean }>(), { featured: false })
 
 // Long highlight lists stay short until the visitor asks for more.
+// Featured cards show four points first, the rest show one.
 const expanded = ref(false)
+const limit = computed(() => (props.featured ? 4 : 1))
 const visibleHighlights = computed(() =>
-  props.featured || expanded.value ? props.project.highlights : props.project.highlights.slice(0, 1)
+  expanded.value ? props.project.highlights : props.project.highlights.slice(0, limit.value)
 )
 const hiddenCount = computed(() => props.project.highlights.length - visibleHighlights.value.length)
 const hasPublicLink = computed(() => Boolean(props.project.demo || props.project.repo))
@@ -47,7 +49,7 @@ const hasPublicLink = computed(() => Boolean(props.project.demo || props.project
       </li>
     </ul>
     <button
-      v-if="hiddenCount > 0 || (expanded && project.highlights.length > 1)"
+      v-if="hiddenCount > 0 || (expanded && project.highlights.length > limit)"
       type="button"
       class="-mt-2 self-start min-h-[36px] text-[10px] font-bold uppercase tracking-widest text-gray-500 underline decoration-gray-300 underline-offset-4 hover:text-black hover:decoration-black transition-colors"
       :aria-expanded="expanded"
