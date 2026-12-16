@@ -101,6 +101,7 @@ const chapters = [
 
 // Count the numbers up and draw the chart once they scroll into view.
 const root = ref<HTMLElement | null>(null)
+const chartWrap = ref<HTMLElement | null>(null)
 const shown = ref(false)
 const counts = ref(stats.map(() => 0))
 let io: IntersectionObserver | null = null
@@ -125,6 +126,8 @@ const run = () => {
 }
 
 onMounted(() => {
+  // On a narrow screen the chart scrolls sideways: start at the newest stage.
+  if (chartWrap.value) chartWrap.value.scrollLeft = chartWrap.value.scrollWidth
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   if (reduced || !('IntersectionObserver' in window) || !root.value) return finish()
   io = new IntersectionObserver(
@@ -174,10 +177,10 @@ onBeforeUnmount(() => {
         <p class="text-[14px] text-muted">Tap a stage to see what I picked up.</p>
       </div>
 
-      <div class="-mx-5 mt-6 overflow-x-auto px-5 md:mx-0 md:px-0">
+      <div ref="chartWrap" class="-mx-5 mt-6 overflow-x-auto px-5 md:mx-0 md:px-0">
         <svg
           :viewBox="`0 0 ${W} ${H}`"
-          class="growth block h-auto w-full min-w-[640px]"
+          class="growth block h-auto w-full min-w-[600px]"
           :class="{ 'is-shown': shown }"
           role="img"
           :aria-label="`Chart of skills learned over time, rising from ${cumulative[0] ?? 0} in childhood to ${max} now`"
