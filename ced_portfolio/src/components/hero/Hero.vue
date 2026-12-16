@@ -67,7 +67,7 @@ const stack = ['Python', 'TypeScript', 'Rust', 'React', 'Vue', 'Node.js', 'FastA
       </div>
 
       <!-- Photo. -->
-      <figure class="tile-in window ring-glow lg:col-span-5" style="--d: 90ms">
+      <figure class="tile-in window ring-glow flex flex-col lg:col-span-5" style="--d: 90ms">
         <div class="window-bar"><span>~/me.webp</span></div>
         <img :src="portrait" alt="Portrait of John Cedrick Unida" width="640" height="800" fetchpriority="high" class="aspect-square w-full object-cover object-[50%_22%] lg:aspect-auto lg:h-0 lg:min-h-[420px] lg:flex-1" />
       </figure>
