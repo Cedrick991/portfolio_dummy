@@ -119,7 +119,7 @@ const { open } = useLightbox()
               <figure>
                 <button type="button" class="zoom-btn aspect-square overflow-hidden border-2 border-ink bg-paper-2 shadow-[3px_3px_0_#1f1a17]" :aria-label="`View larger: ${r.alt}`" @click="open({ src: r.src, alt: r.alt, caption: r.caption }, $event)">
                   <img :src="r.src" :alt="r.alt" :width="r.w" :height="r.h" loading="lazy" decoding="async" class="h-full w-full object-cover" />
-                  <ZoomBadge />
+                  <ZoomBadge compact />
                 </button>
                 <figcaption class="mt-2 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">{{ r.caption }}</figcaption>
               </figure>

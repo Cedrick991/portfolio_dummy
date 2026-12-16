@@ -45,6 +45,20 @@ interface CaseStudy {
 
 // Real screenshots and photos only. Every claim here is in my resume or the project's own code.
 const { open } = useLightbox()
+
+// Tall phone clips sit on the left and the wide screenshots stack beside
+// them, so no picture shrinks to a sliver on a phone screen.
+const isPhone = (ex: Shot) => ex.frame === 'phone' && ex.h > ex.w
+const phoneExtras = (st: { extras?: Shot[] }) => (st.extras ?? []).filter(isPhone)
+const extraGroups = (st: { extras?: Shot[] }) => {
+  const all = st.extras ?? []
+  const phones = all.filter(isPhone)
+  const rest = all.filter((ex) => !isPhone(ex))
+  if (!phones.length) return [{ key: 'all', cls: 'contents', items: rest }]
+  const groups = [{ key: 'phones', cls: 'flex w-[42%] max-w-[230px] shrink-0 flex-col gap-4', items: phones }]
+  if (rest.length) groups.push({ key: 'rest', cls: 'flex min-w-0 flex-1 flex-col gap-4', items: rest })
+  return groups
+}
 const agency = {
   title: 'Ced Agency',
   context: 'Personal project · Windows desktop app',
@@ -227,21 +241,21 @@ const studies: CaseStudy[] = [
         </div>
         <figcaption class="mt-3 text-[14px] text-muted">{{ study.shot.caption }}</figcaption>
 
-        <div v-if="study.extras?.length" class="mt-5 flex items-start gap-4">
-          <figure
-            v-for="ex in study.extras"
-            :key="ex.src"
-            :class="ex.frame === 'phone' && ex.h > ex.w ? 'w-[36%] max-w-[210px] shrink-0' : 'min-w-0 flex-1'"
-          >
-            <div :class="ex.frame === 'phone' ? 'phone' : 'print'">
-              <button type="button" class="zoom-btn" :aria-label="`View larger: ${ex.alt}`" @click="open({ src: ex.video ? ex.video.replace('.mp4', '.webp') : ex.src, video: ex.video, alt: ex.alt, caption: ex.caption }, $event)">
-                <LoopVideo v-if="ex.video" :src="ex.video" :poster="ex.video.replace('.mp4', '.webp')" :label="ex.alt" :width="ex.w" :height="ex.h" class="aspect-[9/16] object-cover" />
-                <img v-else :src="ex.src" :alt="ex.alt" :width="ex.w" :height="ex.h" loading="lazy" decoding="async" />
-                <ZoomBadge />
-              </button>
+        <div v-if="study.extras?.length" class="mt-5" :class="phoneExtras(study).length ? 'flex items-start gap-4' : 'grid grid-cols-2 gap-4 sm:grid-cols-3'">
+          <template v-for="group in extraGroups(study)" :key="group.key">
+            <div :class="group.cls">
+              <figure v-for="ex in group.items" :key="ex.src">
+                <div :class="ex.frame === 'phone' ? 'phone' : 'print'">
+                  <button type="button" class="zoom-btn" :aria-label="`View larger: ${ex.alt}`" @click="open({ src: ex.video ? ex.video.replace('.mp4', '.webp') : ex.src, video: ex.video, alt: ex.alt, caption: ex.caption }, $event)">
+                    <LoopVideo v-if="ex.video" :src="ex.video" :poster="ex.video.replace('.mp4', '.webp')" :label="ex.alt" :width="ex.w" :height="ex.h" class="aspect-[9/16] object-cover" />
+                    <img v-else :src="ex.src" :alt="ex.alt" :width="ex.w" :height="ex.h" loading="lazy" decoding="async" />
+                    <ZoomBadge compact />
+                  </button>
+                </div>
+                <figcaption v-if="ex.caption" class="mt-2 text-[13px] leading-snug text-muted">{{ ex.caption }}</figcaption>
+              </figure>
             </div>
-            <figcaption v-if="ex.caption" class="mt-2 text-[13px] leading-snug text-muted">{{ ex.caption }}</figcaption>
-          </figure>
+          </template>
         </div>
       </figure>
 
