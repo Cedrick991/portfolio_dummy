@@ -160,9 +160,7 @@ const studies: CaseStudy[] = [
     <!-- Ced Agency gets the most room: it is the biggest thing I've built. -->
     <article id="ced-agency" class="scroll-mt-24">
       <figure v-reveal class="relative">
-        <div class="glow -left-10 top-10 h-64 w-1/2 bg-[#7aa2f7]/25" aria-hidden="true"></div>
-        <div class="glow -right-10 bottom-0 h-64 w-1/2 bg-[#7dcfff]/20" aria-hidden="true"></div>
-        <div class="window relative">
+                        <div class="window relative">
           <div class="window-bar"><i></i><i></i><i></i><span class="ml-3">Ced Agency · Office</span></div>
           <img :src="agency.main.src" :alt="agency.main.alt" :width="agency.main.w" :height="agency.main.h" loading="lazy" decoding="async" />
         </div>
@@ -178,12 +176,12 @@ const studies: CaseStudy[] = [
           <h3 class="display mt-3 text-[2.2rem] leading-[1.05] tracking-[-0.03em] text-ink md:text-[3rem]">{{ agency.title }}</h3>
           <p class="mt-4 text-[17px] leading-relaxed text-ink-2">{{ agency.summary }}</p>
           <p class="mt-6 flex flex-wrap gap-2">
-            <span v-for="t in agency.stack.split(', ')" :key="t" class="rounded-md border border-rule bg-paper-2 px-2.5 py-1 text-[13px] text-ink-2">{{ t }}</span>
+            <span v-for="t in agency.stack.split(', ')" :key="t" class="border-[1.5px] border-ink bg-paper-2 px-2 py-0.5 font-mono text-[12px] text-ink-2">{{ t }}</span>
           </p>
         </div>
         <ol v-reveal="80" class="flex flex-col gap-3 md:col-span-7 md:pt-1">
-          <li v-for="(point, n) in agency.points" :key="point" class="ring-glow flex gap-4 rounded-xl border border-rule bg-card p-4 text-[16px] leading-relaxed text-ink-2 transition-transform hover:translate-x-1">
-            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7aa2f7] to-[#7dcfff] text-[12.5px] font-semibold tabular-nums text-[#16161e]">{{ String(n + 1).padStart(2, '0') }}</span>
+          <li v-for="(point, n) in agency.points" :key="point" class="ring-glow flex gap-4 rounded-xl border-2 border-rule bg-card p-4 text-[16px] leading-relaxed text-ink-2 transition-transform hover:translate-x-1">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-accent text-[12.5px] font-semibold tabular-nums text-[#fbf9f4]">{{ String(n + 1).padStart(2, '0') }}</span>
             <span>{{ point }}</span>
           </li>
         </ol>
@@ -209,8 +207,7 @@ const studies: CaseStudy[] = [
       <span v-for="a in study.anchors ?? []" :id="a" :key="a" class="absolute -top-24" aria-hidden="true"></span>
 
       <figure v-reveal class="relative md:col-span-7" :class="i % 2 === 1 ? 'md:order-2' : ''">
-        <div class="glow left-1/4 top-1/4 h-1/2 w-1/2 bg-[#7aa2f7]/20" aria-hidden="true"></div>
-        <div :class="study.shot.app ? 'window relative' : 'print relative shadow-[0_30px_60px_-36px_rgba(0,0,0,0.5)]'">
+                <div :class="study.shot.app ? 'window relative' : 'print relative shadow-[4px_4px_0_0_#1f1a17]'">
           <div v-if="study.shot.app" class="window-bar"><i></i><i></i><i></i><span class="ml-3">{{ study.shot.app }}</span></div>
           <img :src="study.shot.src" :alt="study.shot.alt" :width="study.shot.w" :height="study.shot.h" loading="lazy" decoding="async" />
         </div>
@@ -240,12 +237,12 @@ const studies: CaseStudy[] = [
         <p class="mt-4 text-[17px] leading-relaxed text-ink-2">{{ study.summary }}</p>
         <ul class="mt-6 flex flex-col gap-3">
           <li v-for="point in study.points" :key="point" class="relative pl-5 text-[15.5px] leading-relaxed text-ink-2">
-            <span class="absolute left-0 top-[0.62em] h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="absolute left-0 top-[0.62em] h-1.5 w-1.5  bg-accent" aria-hidden="true"></span>
             {{ point }}
           </li>
         </ul>
         <p class="mt-6 flex flex-wrap gap-2">
-          <span v-for="t in study.stack.split(', ')" :key="t" class="rounded-md border border-rule bg-paper-2 px-2.5 py-1 text-[13px] text-ink-2">{{ t }}</span>
+          <span v-for="t in study.stack.split(', ')" :key="t" class="border-[1.5px] border-ink bg-paper-2 px-2 py-0.5 font-mono text-[12px] text-ink-2">{{ t }}</span>
         </p>
         <p class="mt-6 flex flex-wrap gap-3 text-[15px]">
           <a
@@ -254,8 +251,8 @@ const studies: CaseStudy[] = [
             :href="link.href"
             :target="link.external ? '_blank' : undefined"
             :rel="link.external ? 'noopener noreferrer' : undefined"
-            class="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-4 font-semibold transition-colors"
-            :class="k === 0 ? 'bg-gradient-to-r from-[#7aa2f7] to-[#7aa2f7] text-[#16161e] shadow-[0_10px_24px_-12px_rgba(122,162,247,0.8)] hover:-translate-y-0.5' : 'border border-rule bg-card text-ink hover:border-accent'"
+            class="btn-px"
+            :class="k === 0 ? '' : 'is-ghost'"
           >{{ link.label }}<span v-if="link.external" aria-hidden="true">&nbsp;↗</span><span v-if="link.external" class="sr-only">, opens in a new tab</span></a>
         </p>
       </div>

@@ -42,7 +42,7 @@ const certificates: Entry[] = [
       <figure v-reveal class="md:col-span-5">
         <img :src="lineFollowerCert" alt="Certificate for the champion autonomous line-follower, IT Convention Robotics Competition" width="675" height="430" loading="lazy" decoding="async" class="shot w-full" />
         <figcaption class="mt-4">
-          <span class="inline-flex items-center gap-2 rounded-full bg-[#2e2a22] px-3 py-1 text-[12.5px] font-semibold text-[#e0af68]"><span aria-hidden="true">🏆</span> Champion</span>
+          <span class="inline-flex items-center gap-2  bg-[#f3dfb5] px-3 py-1 text-[12.5px] font-semibold text-[#b7791f]"><span aria-hidden="true">🏆</span> Champion</span>
           <span class="display mt-2 block text-2xl text-ink">Autonomous Line-Follower</span>
           <span class="mt-1 block text-[15px] text-muted">IT Convention Robotics Competition · August 2026</span>
         </figcaption>
@@ -52,10 +52,10 @@ const certificates: Entry[] = [
         <section v-reveal="60" aria-labelledby="awards-title">
           <h3 id="awards-title" class="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">More podiums</h3>
           <ul class="mt-4 grid gap-3 sm:grid-cols-3">
-            <li v-for="a in awards" :key="a.title" class="ring-glow flex flex-col rounded-2xl border border-rule bg-card p-4 transition-transform hover:-translate-y-1">
+            <li v-for="a in awards" :key="a.title" class="ring-glow flex flex-col rounded-2xl border-2 border-rule bg-card p-4 transition-transform hover:-translate-y-1">
               <span
-                class="grid h-12 w-12 place-items-center rounded-full text-[13px] font-bold shadow-inner ring-4"
-                :class="a.medal === 'gold' ? 'bg-[#e0af68] text-[#16161e] ring-[#2e2a22]' : 'bg-[#a9b1d6] text-[#16161e] ring-[#292e42]'"
+                class="grid h-12 w-12 place-items-center  text-[13px] font-bold shadow-inner ring-4"
+                :class="a.medal === 'gold' ? 'bg-[#b7791f] text-[#fbf9f4] ring-[#f3dfb5]' : 'bg-[#3f3832] text-[#fbf9f4] ring-[#efe7d6]'"
                 aria-hidden="true"
               >{{ a.rank }}</span>
               <p class="mt-3 text-[15.5px] font-semibold leading-snug text-ink">{{ a.title }}</p>

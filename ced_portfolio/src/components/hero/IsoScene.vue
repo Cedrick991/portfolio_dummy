@@ -13,12 +13,14 @@ const hoverLabel = ref('')
 interface Spot { id: string; label: string; href: string; x0: number; y0: number; x1: number; y1: number }
 const spots: Spot[] = []
 
-// Tokyo Night colors plus a few material colors. Every drawn pixel snaps to
+// Warm Paper office colors: wood floor, navy walls, cream mat. Every drawn pixel snaps to
 // the nearest one, which keeps edges hard like hand-placed pixel art.
 const PALETTE = [
-  '#0c0c12', '#16161e', '#1a1b26', '#1f2335', '#24283b', '#292e42', '#3b4261', '#414868', '#565f89',
-  '#a9b1d6', '#c0caf5', '#7aa2f7', '#3d59a1', '#7dcfff', '#bb9af7', '#9ece6a', '#2d4f3a', '#e0af68',
-  '#ff9e64', '#f7768e', '#a8475b', '#ffffff'
+  '#cfe0f0', '#ffffff', '#e6eef6', '#2f3350', '#3a3f63', '#1f2235', '#9ec3e6', '#f3dfb5', '#8d6041',
+  '#3d7a57', '#1f1a17', '#a3653c', '#6e4a31', '#c9864f', '#b8733f', '#5a3a24', '#e0af68', '#b7791f',
+  '#3a2a1e', '#1f2433', '#7aa2f7', '#9ece6a', '#bb9af7', '#7dcfff', '#efe7d6', '#d9cfbd', '#b8ab95',
+  '#fbf9f4', '#2c5d8f', '#1f4670', '#16324f', '#2b3242', '#232838', '#1a1e29', '#2d4f3a', '#c0453a',
+  '#8f2f27', '#ff9e64', '#3f3832', '#f7768e'
 ].map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)] as const)
 
 const cache = new Map<number, readonly [number, number, number]>()
@@ -105,52 +107,52 @@ const along = (d: number): [number, number] => {
 const draw = (frame: number) => {
   if (!o || !ctx) return
   spots.length = 0
-  o.fillStyle = '#16161e'
+  o.fillStyle = '#cfe0f0'
   o.fillRect(0, 0, W, H)
 
   // Night sky dots that twinkle.
-  for (const s of stars) if ((frame + s.p) % 9 !== 0) px(s.x, s.y, s.p % 2 ? '#565f89' : '#3b4261')
+  for (const s of stars) if ((frame + s.p) % 9 !== 0) px(s.x, s.y, s.p % 2 ? '#ffffff' : '#e6eef6')
 
   // Back walls.
-  poly([iso(0, 0, 0), iso(0, 9, 0), iso(0, 9, 38), iso(0, 0, 38)], '#292e42')
-  poly([iso(0, 0, 0), iso(9, 0, 0), iso(9, 0, 38), iso(0, 0, 38)], '#3b4261')
-  line(iso(0, 0, 0), iso(0, 0, 38), '#565f89')
-  line(iso(0, 0, 38), iso(9, 0, 38), '#565f89')
-  line(iso(0, 0, 38), iso(0, 9, 38), '#565f89')
+  poly([iso(0, 0, 0), iso(0, 9, 0), iso(0, 9, 38), iso(0, 0, 38)], '#2f3350')
+  poly([iso(0, 0, 0), iso(9, 0, 0), iso(9, 0, 38), iso(0, 0, 38)], '#3a3f63')
+  line(iso(0, 0, 0), iso(0, 0, 38), '#1f2235')
+  line(iso(0, 0, 38), iso(9, 0, 38), '#1f2235')
+  line(iso(0, 0, 38), iso(0, 9, 38), '#1f2235')
 
   // A window on the left wall with the night outside.
-  poly([iso(0, 3.9, 15), iso(0, 6.6, 15), iso(0, 6.6, 31), iso(0, 3.9, 31)], '#0c0c12')
-  for (const s of winStars) if ((frame + s.p) % 7 !== 0) { const [sx, sy] = iso(0, s.y, s.z); px(sx, sy, '#a9b1d6') }
-  { const [mx, my] = iso(0, 6.0, 27); px(mx - 1, my - 1, '#e0af68', 3, 3) }
-  line(iso(0, 5.25, 15), iso(0, 5.25, 31), '#3b4261')
-  line(iso(0, 3.9, 23), iso(0, 6.6, 23), '#3b4261')
+  poly([iso(0, 3.9, 15), iso(0, 6.6, 15), iso(0, 6.6, 31), iso(0, 3.9, 31)], '#9ec3e6')
+  for (const s of winStars) if ((frame + s.p) % 7 !== 0) { const [sx, sy] = iso(0, s.y, s.z); px(sx, sy, '#ffffff') }
+  { const [mx, my] = iso(0, 6.0, 27); px(mx - 1, my - 1, '#f3dfb5', 3, 3) }
+  line(iso(0, 5.25, 15), iso(0, 5.25, 31), '#8d6041')
+  line(iso(0, 3.9, 23), iso(0, 6.6, 23), '#8d6041')
 
   // A circuit board poster on the right wall: the PCB studio.
-  poly([iso(3.9, 0, 15), iso(5.6, 0, 15), iso(5.6, 0, 31), iso(3.9, 0, 31)], '#2d4f3a')
-  line(iso(4.1, 0, 27), iso(5.3, 0, 27), '#e0af68')
-  line(iso(4.1, 0, 21), iso(4.8, 0, 21), '#e0af68')
-  line(iso(4.8, 0, 21), iso(4.8, 0, 27), '#e0af68')
-  { const [cx, cy] = iso(5.05, 0, 21); px(cx - 1, cy - 1, '#16161e', 4, 3) }
+  poly([iso(3.9, 0, 15), iso(5.6, 0, 15), iso(5.6, 0, 31), iso(3.9, 0, 31)], '#3d7a57')
+  line(iso(4.1, 0, 27), iso(5.3, 0, 27), '#f3dfb5')
+  line(iso(4.1, 0, 21), iso(4.8, 0, 21), '#f3dfb5')
+  line(iso(4.8, 0, 21), iso(4.8, 0, 27), '#f3dfb5')
+  { const [cx, cy] = iso(5.05, 0, 21); px(cx - 1, cy - 1, '#1f1a17', 4, 3) }
 
   // Floor slab and checker tiles.
-  box(0, 0, -6, 9, 9, 6, '#292e42', '#24283b', '#1f2335')
+  box(0, 0, -6, 9, 9, 6, '#a3653c', '#8d6041', '#6e4a31')
   for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) {
-    poly([iso(i, j), iso(i + 1, j), iso(i + 1, j + 1), iso(i, j + 1)], (i + j) % 2 ? '#292e42' : '#3b4261')
+    poly([iso(i, j), iso(i + 1, j), iso(i + 1, j + 1), iso(i, j + 1)], (i + j) % 2 ? '#c9864f' : '#b8733f')
   }
-  line(iso(0, 9, 0), iso(9, 9, 0), '#565f89')
-  line(iso(9, 0, 0), iso(9, 9, 0), '#565f89')
+  line(iso(0, 9, 0), iso(9, 9, 0), '#6e4a31')
+  line(iso(9, 0, 0), iso(9, 9, 0), '#6e4a31')
 
   // Shelf with the champion trophy.
-  box(0, 1.2, 20, 0.7, 1.6, 2, '#3b4261', '#292e42', '#24283b')
-  const tb = box(0.15, 1.75, 22, 0.4, 0.4, 3, '#e0af68', '#ff9e64', '#e0af68')
-  box(0.05, 1.65, 25, 0.6, 0.6, 3, '#e0af68', '#ff9e64', '#e0af68')
+  box(0, 1.2, 20, 0.7, 1.6, 2, '#8d6041', '#6e4a31', '#5a3a24')
+  const tb = box(0.15, 1.75, 22, 0.4, 0.4, 3, '#e0af68', '#b7791f', '#e0af68')
+  box(0.05, 1.65, 25, 0.6, 0.6, 3, '#e0af68', '#b7791f', '#e0af68')
   if (frame % 14 < 2) { const [gx, gy] = iso(0.4, 1.9, 29); px(gx, gy - 1, '#ffffff') }
   spots.push({ id: 'trophy', label: 'Line-follower champion', href: '#awards', x0: tb.x0 - 4, x1: tb.x1 + 4, y0: tb.y0 - 8, y1: tb.y1 })
 
   // Desk, monitor and keyboard: where the agents work.
-  const desk = box(1, 0.25, 0, 3.2, 1.5, 12, '#414868', '#292e42', '#1f2335')
-  box(1.15, 1.5, 0, 0.2, 0.2, 12, '#292e42', '#1f2335', '#1a1b26')
-  box(1.9, 0.4, 12, 1.8, 0.2, 13, '#16161e', '#0c0c12', '#16161e')
+  const desk = box(1, 0.25, 0, 3.2, 1.5, 12, '#8d6041', '#6e4a31', '#5a3a24')
+  box(1.15, 1.5, 0, 0.2, 0.2, 12, '#6e4a31', '#5a3a24', '#3a2a1e')
+  box(1.9, 0.4, 12, 1.8, 0.2, 13, '#1f2433', '#1f1a17', '#1f2433')
   // Code scrolling on the screen, drawn along the screen's slope.
   for (let r = 0; r < 5; r++) {
     const row = (r + Math.floor(frame / 3)) % 7
@@ -159,20 +161,20 @@ const draw = (frame: number) => {
     const z = 22.5 - r * 2.1
     line(iso(2.05, 0.6, z), iso(2.05 + len, 0.6, z), col)
   }
-  box(2.1, 1.0, 12, 1.3, 0.35, 1, '#565f89', '#3b4261', '#292e42')
+  box(2.1, 1.0, 12, 1.3, 0.35, 1, '#efe7d6', '#d9cfbd', '#b8ab95')
   // Agents talking: a bubble with dots that take turns.
-  { const [bx, by] = iso(3.8, 0.5, 34); px(bx - 6, by - 4, '#c0caf5', 13, 7); px(bx - 3, by + 3, '#c0caf5', 2, 2)
-    for (let k = 0; k < 3; k++) px(bx - 4 + k * 4, by - 1, Math.floor(frame / 4) % 3 === k ? '#7aa2f7' : '#565f89', 2, 2) }
+  { const [bx, by] = iso(3.8, 0.5, 34); px(bx - 6, by - 4, '#fbf9f4', 13, 7); px(bx - 3, by + 3, '#fbf9f4', 2, 2)
+    for (let k = 0; k < 3; k++) px(bx - 4 + k * 4, by - 1, Math.floor(frame / 4) % 3 === k ? '#2c5d8f' : '#b8ab95', 2, 2) }
   // Chair.
-  box(2.3, 2.15, 0, 0.9, 0.9, 7, '#3d59a1', '#292e42', '#1f2335')
-  box(2.3, 2.85, 7, 0.9, 0.2, 9, '#3d59a1', '#3d59a1', '#292e42')
+  box(2.3, 2.15, 0, 0.9, 0.9, 7, '#2c5d8f', '#1f4670', '#16324f')
+  box(2.3, 2.85, 7, 0.9, 0.2, 9, '#2c5d8f', '#2c5d8f', '#16324f')
   spots.push({ id: 'desk', label: 'Ced Agency: AI agents at work', href: '#ced-agency', x0: desk.x0, x1: desk.x1 + 8, y0: desk.y0 - 30, y1: desk.y1 })
 
   // Server rack that kept CedLMS running.
-  const rack = box(6.2, 0.25, 0, 1.4, 1.3, 34, '#292e42', '#16161e', '#1f2335')
+  const rack = box(6.2, 0.25, 0, 1.4, 1.3, 34, '#2b3242', '#1f2433', '#232838')
   for (let r = 0; r < 7; r++) {
     const z = 30 - r * 4
-    line(iso(6.3, 1.55, z - 1.5), iso(7.5, 1.55, z - 1.5), '#24283b')
+    line(iso(6.3, 1.55, z - 1.5), iso(7.5, 1.55, z - 1.5), '#1a1e29')
     for (let k = 0; k < 3; k++) {
       const on = (frame * 7 + r * 5 + k * 3) % 11 > 3
       const [lx, ly] = iso(6.45 + k * 0.28, 1.55, z)
@@ -182,34 +184,34 @@ const draw = (frame: number) => {
   spots.push({ id: 'rack', label: 'CedLMS server', href: '#cedlms', x0: rack.x0, x1: rack.x1, y0: rack.y0, y1: rack.y1 })
 
   // Competition mat with a black line loop.
-  poly([iso(4.3, 3.5), iso(8.6, 3.5), iso(8.6, 8.6), iso(4.3, 8.6)], '#a9b1d6')
-  for (let i = 0; i < track.length; i++) line(iso(...track[i]!), iso(...track[(i + 1) % track.length]!), '#0c0c12', 2)
+  poly([iso(4.3, 3.5), iso(8.6, 3.5), iso(8.6, 8.6), iso(4.3, 8.6)], '#efe7d6')
+  for (let i = 0; i < track.length; i++) line(iso(...track[i]!), iso(...track[(i + 1) % track.length]!), '#1f1a17', 2)
 
   // Drone shadow, then the line-follower, then the drone above it all.
   const t = frame / 10
   const dz = 34 + Math.round(Math.sin(t * 1.4) * 3)
   const dxT = 6.45 + Math.sin(t * 0.5) * 0.5
   const dyT = 6.05 + Math.cos(t * 0.5) * 0.4
-  { const [sx, sy] = iso(dxT, dyT, 0); o.fillStyle = '#565f89'; o.beginPath(); o.ellipse(sx, sy, 9 - dz / 12, 4 - dz / 24, 0, 0, Math.PI * 2); o.fill() }
+  { const [sx, sy] = iso(dxT, dyT, 0); o.fillStyle = '#8d6041'; o.beginPath(); o.ellipse(sx, sy, 9 - dz / 12, 4 - dz / 24, 0, 0, Math.PI * 2); o.fill() }
 
   const [rx, ry] = along(frame * 0.07)
-  const robot = box(rx - 0.22, ry - 0.22, 0, 0.44, 0.44, 4, '#f7768e', '#a8475b', '#f7768e')
+  const robot = box(rx - 0.22, ry - 0.22, 0, 0.44, 0.44, 4, '#c0453a', '#8f2f27', '#c0453a')
   { const [hx, hy] = iso(rx, ry, 5); px(hx, hy - 1, frame % 4 < 2 ? '#ff9e64' : '#e0af68') }
   spots.push({ id: 'robot', label: 'Line-follower robot', href: '#awards', x0: robot.x0 - 5, x1: robot.x1 + 5, y0: robot.y0 - 5, y1: robot.y1 + 3 })
 
-  const body = box(dxT - 0.22, dyT - 0.22, dz, 0.44, 0.44, 3, '#c0caf5', '#7aa2f7', '#3d59a1')
+  const body = box(dxT - 0.22, dyT - 0.22, dz, 0.44, 0.44, 3, '#fbf9f4', '#2c5d8f', '#1f4670')
   const arms: [number, number][] = [[-0.62, -0.62], [0.62, -0.62], [0.62, 0.62], [-0.62, 0.62]]
   arms.forEach(([ax, ay], k) => {
     const end = iso(dxT + ax, dyT + ay, dz + 2)
-    line(iso(dxT, dyT, dz + 2), end, '#a9b1d6')
+    line(iso(dxT, dyT, dz + 2), end, '#3f3832')
     // Spinning blades: a bar and a dot, alternating each frame.
     if ((frame + k) % 2) px(end[0] - 3, end[1] - 2, '#ffffff', 7, 1)
-    else px(end[0] - 1, end[1] - 2, '#c0caf5', 2, 1)
+    else px(end[0] - 1, end[1] - 2, '#fbf9f4', 2, 1)
     // Navigation lights, blue and red like the real drone at night.
     if (k === 0 && frame % 6 < 3) px(end[0], end[1], '#7aa2f7', 2, 2)
     if (k === 2 && frame % 6 >= 3) px(end[0], end[1], '#f7768e', 2, 2)
   })
-  { const [cx, cy] = iso(dxT, dyT, dz - 1); px(cx - 1, cy, '#0c0c12', 2, 2) }
+  { const [cx, cy] = iso(dxT, dyT, dz - 1); px(cx - 1, cy, '#1f1a17', 2, 2) }
   spots.push({ id: 'drone', label: 'Sinagtala rescue drone', href: '#sinagtala', x0: body.x0 - 12, x1: body.x1 + 12, y0: body.y0 - 8, y1: body.y1 + 6 })
 
   // Snap every pixel to the palette and show the frame.
@@ -285,7 +287,7 @@ onBeforeUnmount(() => {
   <div class="relative">
     <canvas
       ref="canvas"
-      class="pixelated block aspect-[184/126] w-full bg-[#16161e]"
+      class="pixelated block aspect-[184/126] w-full bg-[#cfe0f0]"
       role="img"
       aria-label="Pixel-art room with my builds: a hovering rescue drone, a line-follower robot on its track, a desk where my AI agents work, a server rack and a trophy"
       @pointermove="onMove"
@@ -293,7 +295,7 @@ onBeforeUnmount(() => {
       @click="onClick"
     ></canvas>
     <p
-      class="pointer-events-none absolute left-3 top-3 border-2 border-[#3b4261] bg-[#16161e] px-2 py-1 font-mono text-[12px] text-[#7dcfff] transition-opacity"
+      class="pointer-events-none absolute left-3 top-3 border-2 border-[#1f1a17] bg-[#fbf9f4] px-2 py-1 font-mono text-[12px] font-bold uppercase text-[#1f1a17] transition-opacity"
       :class="hoverLabel ? 'opacity-100' : 'opacity-0'"
       aria-hidden="true"
     >▸ {{ hoverLabel || ' ' }}</p>

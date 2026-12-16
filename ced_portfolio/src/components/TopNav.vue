@@ -3,8 +3,8 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { mailto, profile, sections } from '../data/profile'
 import { useScrollSpy } from '../composables/useScrollSpy'
 
-// A thin status bar like a tiling desktop's: numbered workspaces on the left
-// (one per section), my local time in the middle, and the CV on the right.
+// A Paper toolbar like Ced Agency's: square ink-bordered buttons, one per
+// section, my local time, and the CV on the right.
 const { active } = useScrollSpy(sections.map((s) => s.id))
 
 const menuOpen = ref(false)
@@ -45,62 +45,56 @@ watch(menuOpen, (open) => {
 </script>
 
 <template>
-  <header class="fixed inset-x-0 top-0 z-40 border-b-2 border-[#3b4261] bg-[#16161e]/95 font-mono backdrop-blur-sm">
-    <div class="absolute inset-x-0 -bottom-[2px] h-[2px] origin-left bg-[#7aa2f7]" :style="{ transform: `scaleX(${progress})` }" aria-hidden="true"></div>
-    <div class="mx-auto flex h-11 max-w-6xl items-center justify-between gap-3 px-3 sm:px-5 md:px-8">
-      <div class="flex min-w-0 items-center gap-2">
-        <a href="#top" class="display flex h-7 shrink-0 items-center bg-[#7aa2f7] px-1.5 text-[13px] text-[#16161e]" aria-label="Ced Unida, back to top" @click="closeMenu">CU</a>
-        <nav aria-label="Sections">
-          <ul class="flex items-center gap-1">
-            <li v-for="(section, i) in sections" :key="section.id">
+  <header class="fixed inset-x-0 top-0 z-40 border-b-2 border-ink bg-paper/95 font-mono backdrop-blur-sm">
+    <div class="absolute inset-x-0 -bottom-[2px] h-[2px] origin-left bg-accent" :style="{ transform: `scaleX(${progress})` }" aria-hidden="true"></div>
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3 sm:px-5 md:px-8">
+      <div class="flex min-w-0 items-center gap-3">
+        <a href="#top" class="pixel flex h-9 w-9 shrink-0 items-center justify-center border-2 border-ink bg-accent text-[13px] text-card shadow-[2px_2px_0_0_#1f1a17]" aria-label="Ced Unida, back to top" @click="closeMenu">CU</a>
+        <nav aria-label="Sections" class="hidden lg:block">
+          <ul class="flex items-center gap-1.5">
+            <li v-for="section in sections" :key="section.id">
               <a
                 :href="`#${section.id}`"
-                :title="section.label"
-                class="flex h-7 min-w-7 items-center justify-center px-1.5 text-[12.5px] font-bold transition-colors"
-                :class="active === section.id ? 'bg-[#7aa2f7] text-[#16161e]' : 'text-[#a9b1d6] hover:bg-[#292e42] hover:text-[#c0caf5]'"
+                class="flex h-8 items-center border-2 px-2.5 text-[12px] font-bold uppercase tracking-[0.05em] transition-colors"
+                :class="active === section.id ? 'border-ink bg-ink text-card' : 'border-ink bg-card text-ink hover:bg-paper-2'"
                 :aria-current="active === section.id ? 'true' : undefined"
-              >
-                <span>{{ i + 1 }}</span><span class="ml-1.5 hidden font-normal lg:inline">{{ section.label.toLowerCase() }}</span><span class="sr-only lg:hidden"> {{ section.label }}</span>
-              </a>
+              >{{ section.label }}</a>
             </li>
           </ul>
         </nav>
       </div>
 
-      <p class="hidden text-[12.5px] text-[#a9b1d6] md:block" aria-label="My local time in the Philippines">
-        <span class="text-[#bb9af7]">PHT</span> {{ clock }}
-      </p>
-
-      <div class="flex shrink-0 items-center gap-3">
-        <span class="hidden items-center gap-1.5 text-[12.5px] text-[#9ece6a] sm:flex"><span class="h-2 w-2 bg-[#9ece6a]" aria-hidden="true"></span>open to work</span>
-        <a :href="profile.resume" :download="profile.resumeFileName" class="hidden h-7 items-center border-2 border-[#7aa2f7] px-2.5 text-[12.5px] font-bold text-[#7aa2f7] transition-colors hover:bg-[#7aa2f7] hover:text-[#16161e] sm:inline-flex">CV ↓</a>
+      <div class="flex shrink-0 items-center gap-2">
+        <p class="chip is-ink hidden !text-[11px] xl:inline-flex" aria-label="My local time in the Philippines">PHT {{ clock }}</p>
+        <span class="chip is-green hidden !text-[11px] lg:inline-flex"><span class="h-2 w-2 bg-green" aria-hidden="true"></span>Open to work</span>
+        <a :href="profile.resume" :download="profile.resumeFileName" class="btn-px !min-h-8 !px-3 !text-[12px]">CV ↓</a>
         <button
           type="button"
-          class="inline-flex h-9 items-center px-1 text-[13px] text-[#c0caf5] sm:hidden"
+          class="inline-flex h-8 items-center border-2 border-ink bg-card px-2.5 text-[12px] font-bold uppercase text-ink lg:hidden"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
           @click="menuOpen = !menuOpen"
-        >{{ menuOpen ? '[x]' : '[≡]' }}<span class="sr-only">{{ menuOpen ? 'Close menu' : 'Open menu' }}</span></button>
+        >{{ menuOpen ? 'Close' : 'Menu' }}</button>
       </div>
     </div>
 
     <nav
       v-show="menuOpen"
       id="mobile-menu"
-      class="absolute inset-x-0 top-[46px] h-[calc(100dvh-46px)] overflow-y-auto border-t-2 border-[#3b4261] bg-[#16161e] px-4 pb-10 pt-2 sm:hidden"
+      class="absolute inset-x-0 top-[58px] h-[calc(100dvh-58px)] overflow-y-auto border-t-2 border-ink bg-paper px-4 pb-10 pt-3 lg:hidden"
       aria-label="Sections"
     >
-      <ul class="flex flex-col">
-        <li v-for="(section, i) in sections" :key="section.id" class="border-b-2 border-[#292e42]">
-          <a :href="`#${section.id}`" class="flex min-h-[54px] items-center gap-3 text-[18px] text-[#c0caf5]" @click="closeMenu"><span class="text-[#7aa2f7]">{{ i + 1 }}</span>{{ section.label.toLowerCase() }}</a>
+      <ul class="flex flex-col gap-2">
+        <li v-for="(section, i) in sections" :key="section.id">
+          <a :href="`#${section.id}`" class="flex min-h-[52px] items-center gap-3 border-2 border-ink bg-card px-4 text-[15px] font-bold uppercase tracking-[0.05em] text-ink" @click="closeMenu"><span class="text-accent">{{ String(i + 1).padStart(2, '0') }}</span>{{ section.label }}</a>
         </li>
       </ul>
-      <div class="mt-8 flex flex-col gap-3 text-[15px]">
-        <a :href="profile.resume" :download="profile.resumeFileName" class="btn-px justify-center">Download CV ↓</a>
-        <a :href="mailto()" class="btn-px is-ghost justify-center">{{ profile.email }}</a>
-        <div class="flex justify-center gap-6 pt-2">
-          <a :href="profile.github" target="_blank" rel="noopener noreferrer" class="text-[#7dcfff] underline underline-offset-4">github</a>
-          <a :href="profile.linkedin" target="_blank" rel="noopener noreferrer" class="text-[#7dcfff] underline underline-offset-4">linkedin</a>
+      <div class="mt-6 flex flex-col gap-3">
+        <a :href="profile.resume" :download="profile.resumeFileName" class="btn-px">Download CV ↓</a>
+        <a :href="mailto()" class="btn-px is-ghost !normal-case !tracking-normal">{{ profile.email }}</a>
+        <div class="flex justify-center gap-3 pt-1">
+          <a :href="profile.github" target="_blank" rel="noopener noreferrer" class="btn-px is-ghost">GitHub</a>
+          <a :href="profile.linkedin" target="_blank" rel="noopener noreferrer" class="btn-px is-ghost">LinkedIn</a>
         </div>
       </div>
     </nav>

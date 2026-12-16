@@ -3,31 +3,37 @@
 /* Clean neutral palette with one blue accent. Old token names are kept so
    components keep working; "copper" and "sun" now point at the accent. */
 @theme {
-  /* Tokyo Night, the palette Omarchy ships with by default. Old token names
-     are kept so every component picks up the dark look. */
-  --color-paper: #1a1b26;
-  --color-paper-2: #16161e;
-  --color-card: #1f2335;
-  --color-ink: #c0caf5;
-  --color-ink-2: #a9b1d6;
-  --color-muted: #8189b4;
-  --color-rule: #3b4261;
-  --color-accent: #7aa2f7;
-  --color-accent-dark: #7aa2f7;
-  --color-accent-soft: #283457;
-  --color-copper: #7aa2f7;
-  --color-copper-dark: #7aa2f7;
-  --color-night: #16161e;
-  --color-night-2: #1a1b26;
-  --color-cyan: #7dcfff;
-  --color-violet: #bb9af7;
-  --color-green: #9ece6a;
-  --color-amber: #e0af68;
-  --color-rose: #f7768e;
-  --color-sun: #283457;
-  --color-sky: #7aa2f7;
+  /* Paper, the theme of my Ced Agency app: cream sheets, black ink lines,
+     one blue accent and a few soft status colors. Old token names are kept
+     so every component picks it up. */
+  --color-paper: #f6f1e5;
+  --color-paper-2: #efe7d6;
+  --color-card: #fbf9f4;
+  --color-ink: #1f1a17;
+  --color-ink-2: #3f3832;
+  --color-muted: #6f655b;
+  --color-rule: #1f1a17;
+  --color-line: #d9cfbd;
+  --color-accent: #2c5d8f;
+  --color-accent-dark: #1f4670;
+  --color-accent-soft: #cfe0f0;
+  --color-copper: #2c5d8f;
+  --color-copper-dark: #1f4670;
+  --color-night: #1f1a17;
+  --color-night-2: #2a2420;
+  --color-cyan: #2c5d8f;
+  --color-violet: #8d6041;
+  --color-green: #3d7a57;
+  --color-green-soft: #d3e6d8;
+  --color-amber: #b7791f;
+  --color-amber-soft: #f3dfb5;
+  --color-rose: #c0453a;
+  --color-wood: #8d6041;
+  --color-sun: #f3dfb5;
+  --color-sky: #2c5d8f;
 
-  --font-display: "Silkscreen", "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-pixel: "Silkscreen", "JetBrains Mono", monospace;
   --font-sans: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -36,7 +42,7 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background: var(--color-paper);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -48,25 +54,26 @@ body {
   overflow-x: clip;
 }
 
-/* Pixel look: no rounded corners anywhere, like tiled windows. */
+/* Paper look: square corners everywhere. */
 *, *::before, *::after { border-radius: 0 !important; }
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0 !important;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.12;
 }
+.pixel { font-family: var(--font-pixel); letter-spacing: 0; }
 
 ::selection {
-  background: #bb9af7;
-  color: #16161e;
+  background: #f3dfb5;
+  color: #1f1a17;
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid #bb9af7;
+  outline: 2px solid #2c5d8f;
   outline-offset: 3px;
 }
 
@@ -85,10 +92,9 @@ input:focus-visible {
 
 /* Screenshots sit in a quiet frame so light app UIs don't melt into the page. */
 .shot {
-  border-radius: 10px;
   border: 2px solid var(--color-rule);
   background: var(--color-card);
-  box-shadow: 6px 6px 0 0 #101018;
+  box-shadow: 4px 4px 0 0 var(--color-rule);
   overflow: hidden;
 }
 
@@ -109,159 +115,156 @@ input:focus-visible {
 }
 
 
-/* ---- Pixel layer: two-tone titles, dither, tiled windows ---- */
+/* ---- Paper layer: ink lines, hard shadows, uppercase mono controls ---- */
 
-/* Headline words in two flat bands, like a pixel game title. */
+/* Banded fill like Omarchy's wordmark, in the Paper blues. */
 .grad-text, .grad-text-light {
-  background: linear-gradient(180deg, #7dcfff 0 52%, #7aa2f7 52% 100%);
+  background: linear-gradient(180deg, #5b88b5 0 22%, #3f74a6 22% 44%, #2c5d8f 44% 66%, #1f4670 66% 86%, #16324f 86% 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Dithered dot pattern instead of a smooth grid. */
+/* Faint ruled-paper dots. */
 .bg-grid, .bg-grid-dark {
-  background-image: radial-gradient(rgba(192, 202, 245, 0.07) 1px, transparent 1.2px);
-  background-size: 8px 8px;
+  background-image: radial-gradient(rgba(31, 26, 23, 0.09) 1px, transparent 1.3px);
+  background-size: 16px 16px;
 }
+.glow { display: none; }
 
-/* Soft light behind dark scenes, kept dim. */
-.glow {
-  position: absolute;
-  filter: blur(90px);
-  opacity: 0.55;
-  pointer-events: none;
-}
+.glass { background: var(--color-card); border: 2px solid var(--color-rule); }
 
-/* A tile: flat panel with a 2px border. */
-.glass {
-  background: rgba(31, 35, 53, 0.92);
-  border: 2px solid #3b4261;
-}
-
-/* Border lights up like the focused window in a tiling desktop. */
+/* A panel lifts off the page on hover, the way Paper buttons do. */
 .ring-glow {
   position: relative;
-  isolation: isolate;
-  transition: transform 0.15s steps(2), box-shadow 0.15s steps(2), border-color 0.15s;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.ring-glow::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border: 2px solid #7aa2f7;
-  opacity: 0;
-  transition: opacity 0.15s;
-  pointer-events: none;
-  z-index: 1;
-}
-.ring-glow:hover::before,
-.ring-glow:focus-within::before { opacity: 1; }
-.ring-glow:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 0 #283457; }
+.ring-glow:hover, .ring-glow:focus-within { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 0 var(--color-rule); }
 
-/* Window frame for screenshots, with a status line instead of macOS dots. */
+/* Panel with a title strip, like "1. AGENCY OFFICE" in Ced Agency. */
 .window {
   overflow: hidden;
-  background: #16161e;
-  border: 2px solid #3b4261;
-  box-shadow: 8px 8px 0 0 #101018;
+  background: var(--color-card);
+  border: 2px solid var(--color-rule);
+  box-shadow: 4px 4px 0 0 var(--color-rule);
 }
 .window-bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 30px;
+  min-height: 34px;
   padding: 0 12px;
-  background: #1f2335;
-  border-bottom: 2px solid #3b4261;
+  background: var(--color-paper-2);
+  border-bottom: 2px solid var(--color-rule);
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #7aa2f7;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
 }
 .window-bar i { display: none; }
-.window-bar::before { content: "\25A0"; color: #9ece6a; font-size: 10px; }
 .window img { display: block; width: 100%; }
 
-/* Pixel buttons. */
+/* Paper buttons: ink border, hard shadow, uppercase mono. */
 .btn-px {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 20px;
+  min-height: 44px;
+  padding: 0 18px;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 15px;
-  background: #7aa2f7;
-  color: #16161e;
-  border: 2px solid #7aa2f7;
-  box-shadow: 4px 4px 0 0 #283457;
-  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background 0.15s;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--color-accent);
+  color: #fbf9f4;
+  border: 2px solid var(--color-rule);
+  box-shadow: 3px 3px 0 0 var(--color-rule);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s;
 }
-.btn-px:hover { background: #7dcfff; border-color: #7dcfff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 #283457; }
-.btn-px:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #283457; }
-.btn-px.is-ghost { background: transparent; color: #c0caf5; border-color: #3b4261; box-shadow: 4px 4px 0 0 #101018; }
-.btn-px.is-ghost:hover { border-color: #7aa2f7; color: #7aa2f7; }
+.btn-px:hover { background: var(--color-accent-dark); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 0 var(--color-rule); }
+.btn-px:active { transform: translate(3px, 3px); box-shadow: 0 0 0 0 var(--color-rule); }
+.btn-px.is-ghost { background: var(--color-card); color: var(--color-ink); }
+.btn-px.is-ghost:hover { background: var(--color-paper-2); }
+.btn-px.is-green { background: var(--color-green); }
+
+/* Small status chip, like LIVE / FITS / NEEDS SETUP. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-card);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.chip.is-blue { background: var(--color-accent-soft); }
+.chip.is-green { background: var(--color-green-soft); }
+.chip.is-amber { background: var(--color-amber-soft); }
+.chip.is-ink { background: var(--color-ink); color: var(--color-card); }
 
 .pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
 
-/* Blinking block cursor. */
+/* Typing caret, as on Omarchy's headings. */
 @keyframes blink { 50% { opacity: 0; } }
-.cursor-block { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.18em; background: #c0caf5; animation: blink 1s steps(1) infinite; }
-
-/* Logo strip that slides slowly; pauses on hover. */
-@keyframes slide-x { to { transform: translateX(-50%); } }
-.slide-track { animation: slide-x 48s linear infinite; }
-.slide-wrap:hover .slide-track { animation-play-state: paused; }
+.cursor-block { display: inline-block; width: 0.55em; height: 1em; vertical-align: -0.12em; margin-left: 0.08em; background: var(--color-accent); animation: blink 1s steps(1) infinite; }
 
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
 .float { animation: float-y 6s steps(6) infinite; }
 .float-slow { animation: float-y 8s steps(8) infinite; animation-delay: -3s; }
 
 @layer components {
-/* Plain image card. The old pinboard classes are kept as names only,
-   so nothing tilts, tapes or stamps any more. */
 .print {
   position: relative;
   display: block;
   background: var(--color-card);
   border: 2px solid var(--color-rule);
   overflow: hidden;
-  transition: border-color 0.15s, box-shadow 0.15s steps(2), transform 0.15s steps(2);
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
 }
 a.print:hover {
-  border-color: #7aa2f7;
-  transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0 0 #283457;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--color-rule);
 }
 .print img,
 .print video {
   display: block;
   width: 100%;
-  background: #16161e;
+  background: var(--color-paper-2);
 }
 
 .tape { display: none; }
 
-/* A small flat label. */
 .sticker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   background: var(--color-accent-soft);
-  color: #7dcfff;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-rule);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  text-transform: lowercase;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   line-height: 1;
-  padding: 6px 10px;
+  padding: 5px 8px;
   white-space: nowrap;
 }
-.sticker.is-paper, .sticker.is-copper, .sticker.is-ink { background: var(--color-accent-soft); color: var(--color-accent-dark); }
+.sticker.is-paper, .sticker.is-copper, .sticker.is-ink { background: var(--color-amber-soft); }
 
 .marker { background: none; }
 .grain, .blueprint, .blueprint-dark { background-image: none; }
@@ -272,20 +275,12 @@ a.print:hover {
 
 /* A phone, drawn around a screenshot. */
 .phone {
-  border-radius: 26px;
   padding: 6px;
-  background: #16161e;
-  border: 2px solid #3b4261;
-  box-shadow: 6px 6px 0 0 #101018;
+  background: var(--color-ink);
+  border: 2px solid var(--color-rule);
+  box-shadow: 4px 4px 0 0 var(--color-rule);
 }
-.phone > img, .phone > video { border-radius: 19px; display: block; width: 100%; }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spin-slow, .marquee-track, .slide-track, .float, .float-slow { animation: none !important; }
-  .marker { animation: none; background-size: 100% 100%; }
-  .print, .print:hover { transition: none; }
+.phone > img, .phone > video { display: block; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -21,7 +21,7 @@ const groups: { title: string; items: string[] }[] = [
         v-for="(g, i) in groups"
         :key="g.title"
         v-reveal="(i % 2) * 60"
-        class="ring-glow rounded-2xl border border-rule bg-card p-5 shadow-[0_1px_0_rgba(0,0,0,0.03)] transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(122,162,247,0.35)] md:p-6"
+        class="ring-glow rounded-2xl border-2 border-rule bg-card p-5  transition-shadow hover:shadow-[4px_4px_0_0_#1f1a17] md:p-6"
         :class="i === groups.length - 1 ? 'md:col-span-2' : ''"
       >
         <h3 class="flex items-center justify-between font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-accent">
@@ -32,11 +32,10 @@ const groups: { title: string; items: string[] }[] = [
           <li
             v-for="item in g.items"
             :key="item"
-            class="group inline-flex items-center gap-2 rounded-lg border border-rule bg-paper-2 py-1.5 pl-1.5 pr-3 text-[14.5px] text-ink transition-all hover:-translate-y-0.5 hover:border-[#7aa2f7] hover:bg-[#292e42]"
+            class="inline-flex min-h-[36px] items-center gap-1.5 border-[1.5px] border-ink bg-card px-2.5 py-1 font-mono text-[13px] text-ink transition-colors hover:bg-accent-soft"
           >
-            <span class="flex h-7 w-7 items-center justify-center rounded-md bg-[#16161e] p-1 shadow-sm">
-              <img v-if="logoFor(item)" :src="logoFor(item)" alt="" class="max-h-full max-w-full object-contain" loading="lazy" />
-              <span v-else class="text-[11px] font-bold text-accent" aria-hidden="true">{{ item.slice(0, 2) }}</span>
+            <span v-if="logoFor(item)" class="flex h-6 w-6 items-center justify-center p-0.5">
+              <img :src="logoFor(item)" alt="" class="max-h-full max-w-full object-contain" loading="lazy" />
             </span>
             {{ item }}
           </li>

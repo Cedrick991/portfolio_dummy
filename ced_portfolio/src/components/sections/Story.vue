@@ -3,10 +3,6 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import SectionHeading from '../SectionHeading.vue'
 import { stages } from '../../data/journey'
 import { projects } from '../../data/projects'
-import track from '../../assets/work/lf-track.webp'
-import cedlms from '../../assets/work/cedlms.webp'
-import thermal from '../../assets/work/droneview-thermal.webp'
-import aiLab from '../../assets/work/agency-ailab.webp'
 
 // Every number on this section is counted from my own data files or my resume.
 // Nothing here is estimated.
@@ -52,52 +48,6 @@ const added = computed(() => stage.value.learned.length)
 // Where the jumps are biggest, so the chart can call them out.
 const biggest = Math.max(...stages.map((s) => s.learned.length))
 
-const chapters = [
-  {
-    tag: 'I compete',
-    title: 'Champion, autonomous line-follower',
-    text: 'IT Convention Robotics, August 2026. Also 1st place in a line-follower race, 2nd in logic and circuit design, and a silver medal in breadboarding.',
-    img: track,
-    alt: 'A black-line practice track on a tiled floor',
-    w: 1000,
-    h: 682,
-    href: '#awards',
-    cta: 'See the awards'
-  },
-  {
-    tag: 'I ship',
-    title: 'Built and ran CedLMS alone',
-    text: 'My first production system, during a 240-hour OJT. First time with React, TypeScript, Express and MongoDB, and it served real students on a zero hosting budget.',
-    img: cedlms,
-    alt: 'CedLMS sign-in page with a red welcome panel',
-    w: 1389,
-    h: 868,
-    href: '#cedlms',
-    cta: 'Read the case study'
-  },
-  {
-    tag: 'I build for real problems',
-    title: 'Sinagtala rescue drone',
-    text: 'A drone I built on commission for search and rescue where there is no cell signal, with Drone View, my app that shows its camera, thermal feed and map.',
-    img: thermal,
-    alt: 'Drone View thermal view with a person detected badge',
-    w: 1400,
-    h: 639,
-    href: '#sinagtala',
-    cta: 'See the drone'
-  },
-  {
-    tag: 'I keep going deeper',
-    title: 'Ced Agency, a company of AI agents',
-    text: 'A desktop app where agents plan, write and review code. It runs on free local models, and has its own studio for fine-tuning a model to fit a 6 GB GPU.',
-    img: aiLab,
-    alt: 'Ced Agency AI Lab screen with model cards, training settings and a loss curve',
-    w: 1280,
-    h: 762,
-    href: '#ced-agency',
-    cta: 'See how it works'
-  }
-]
 
 // Count the numbers up and draw the chart once they scroll into view.
 const root = ref<HTMLElement | null>(null)
@@ -159,26 +109,24 @@ onBeforeUnmount(() => {
     />
 
     <!-- The numbers -->
-    <div class="relative overflow-hidden rounded-2xl bg-night p-1">
-      <div class="bg-grid-dark absolute inset-0" aria-hidden="true"></div>
-      <div class="glow -left-20 -top-24 h-72 w-72 bg-[#7aa2f7]/50" aria-hidden="true"></div>
-      <div class="glow -bottom-24 right-0 h-64 w-64 bg-[#7dcfff]/25" aria-hidden="true"></div>
-      <dl class="relative grid grid-cols-2 md:grid-cols-5">
-        <div v-for="(s, i) in stats" :key="s.label" class="p-5 md:p-7" :class="[i === 0 ? 'col-span-2 md:col-span-1' : '', i > 0 ? 'md:border-l md:border-[#3b4261]' : '']">
+    <div class="window">
+      <div class="window-bar"><span>Counted from my own files</span></div>
+      <dl class="grid grid-cols-2 md:grid-cols-5">
+        <div v-for="(s, i) in stats" :key="s.label" class="border-ink p-5 md:p-6" :class="[i === 0 ? 'col-span-2 border-b-2 md:col-span-1 md:border-b-0' : '', i > 0 ? 'md:border-l-2' : '', i === 1 || i === 3 ? 'border-r-2 md:border-r-0' : '', i === 1 || i === 2 ? 'border-b-2 md:border-b-0' : '']">
           <dt class="sr-only">{{ s.label }}</dt>
           <dd>
-            <span class="display grad-text-light block text-[2.8rem] leading-none tabular-nums md:text-[3.3rem]">{{ counts[i] }}<span v-if="i === 0">+</span></span>
-            <span class="mt-3 block text-[14px] leading-snug text-[#a9b1d6]">{{ s.label }}</span>
+            <span class="pixel grad-text block text-[2.6rem] font-bold leading-none tabular-nums md:text-[3rem]">{{ counts[i] }}<span v-if="i === 0">+</span></span>
+            <span class="mt-3 block text-[14px] leading-snug text-[#3f3832]">{{ s.label }}</span>
           </dd>
         </div>
       </dl>
     </div>
 
     <!-- The growth chart -->
-    <div class="mt-6 rounded-2xl border border-rule bg-card p-5 shadow-[0_30px_60px_-40px_rgba(122,162,247,0.35)] md:p-8">
+    <div class="mt-6 border-2 border-rule bg-card p-5 shadow-[4px_4px_0_0_#1f1a17] md:p-8">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p class="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-accent">How fast I learn</p>
+          <p class="chip is-blue">How fast I learn</p>
           <h3 class="display mt-2 text-[1.4rem] leading-tight text-ink md:text-[1.7rem]">From 3 languages taught to myself as a kid to {{ max }} skills I use now.</h3>
         </div>
         <p class="text-[14px] text-muted">Tap a stage to see what I picked up.</p>
@@ -194,41 +142,41 @@ onBeforeUnmount(() => {
         >
           <defs>
             <linearGradient id="growth-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7dcfff" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#7aa2f7" stop-opacity="0" />
+              <stop offset="0%" stop-color="#2c5d8f" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#2c5d8f" stop-opacity="0" />
             </linearGradient>
             <linearGradient id="growth-stroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#7aa2f7" />
-              <stop offset="60%" stop-color="#7aa2f7" />
-              <stop offset="100%" stop-color="#7dcfff" />
+              <stop offset="0%" stop-color="#2c5d8f" />
+              <stop offset="60%" stop-color="#2c5d8f" />
+              <stop offset="100%" stop-color="#2c5d8f" />
             </linearGradient>
           </defs>
 
           <g>
-            <line v-for="g in gridLines" :key="g.y" :x1="padX" :x2="W - padX" :y1="g.y" :y2="g.y" stroke="#3b4261" stroke-dasharray="3 5" />
-            <text v-for="g in gridLines" :key="'l' + g.y" :x="padX - 10" :y="g.y + 4" text-anchor="end" class="fill-[#a9b1d6] text-[12px]">{{ g.label }}</text>
-            <line :x1="padX" :x2="W - padX" :y1="H - padBottom" :y2="H - padBottom" stroke="#c0caf5" />
+            <line v-for="g in gridLines" :key="g.y" :x1="padX" :x2="W - padX" :y1="g.y" :y2="g.y" stroke="#1f1a17" stroke-dasharray="3 5" />
+            <text v-for="g in gridLines" :key="'l' + g.y" :x="padX - 10" :y="g.y + 4" text-anchor="end" class="fill-[#3f3832] text-[12px]">{{ g.label }}</text>
+            <line :x1="padX" :x2="W - padX" :y1="H - padBottom" :y2="H - padBottom" stroke="#1f1a17" />
           </g>
 
           <path :d="areaPath" fill="url(#growth-fill)" class="growth-area" />
           <path :d="linePath" fill="none" stroke="url(#growth-stroke)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="growth-line" />
 
           <g v-for="(p, i) in points" :key="i">
-            <line v-if="selected === i" :x1="p.x" :x2="p.x" :y1="p.y" :y2="H - padBottom" stroke="#7aa2f7" stroke-opacity="0.35" />
+            <line v-if="selected === i" :x1="p.x" :x2="p.x" :y1="p.y" :y2="H - padBottom" stroke="#2c5d8f" stroke-opacity="0.35" />
             <text
               v-if="p.s.learned.length === biggest"
               :x="p.x"
               :y="p.y - 16"
               text-anchor="middle"
-              class="growth-note fill-[#7aa2f7] text-[13px] font-semibold"
+              class="growth-note fill-[#2c5d8f] text-[13px] font-semibold"
               :style="{ transitionDelay: `${300 + i * 90}ms` }"
             >+{{ p.s.learned.length }}</text>
             <circle
               :cx="p.x"
               :cy="p.y"
               :r="selected === i ? 8 : 5.5"
-              :fill="selected === i ? '#7aa2f7' : '#ffffff'"
-              stroke="#7aa2f7"
+              :fill="selected === i ? '#2c5d8f' : '#ffffff'"
+              stroke="#2c5d8f"
               stroke-width="2.5"
               class="growth-dot"
               :style="{ transitionDelay: `${300 + i * 90}ms` }"
@@ -255,7 +203,7 @@ onBeforeUnmount(() => {
               :y="H - padBottom + 24"
               text-anchor="middle"
               class="pointer-events-none text-[13px]"
-              :class="selected === i ? 'fill-[#c0caf5] font-semibold' : 'fill-[#737aa2]'"
+              :class="selected === i ? 'fill-[#1f1a17] font-semibold' : 'fill-[#6f655b]'"
             >{{ p.s.short }}</text>
           </g>
         </svg>
@@ -270,35 +218,12 @@ onBeforeUnmount(() => {
         <div class="md:col-span-7">
           <p class="text-[15.5px] leading-relaxed text-ink-2">{{ stage.description }}</p>
           <ul class="mt-4 flex flex-wrap gap-2">
-            <li v-for="t in stage.learned" :key="t.name" class="rounded-md border border-rule bg-paper-2 px-2.5 py-1 text-[13.5px] text-ink">{{ t.name }}</li>
+            <li v-for="t in stage.learned" :key="t.name" class="border-[1.5px] border-ink bg-card px-2 py-0.5 font-mono text-[12.5px] text-ink">{{ t.name }}</li>
           </ul>
         </div>
       </div>
     </div>
 
-    <!-- The chapters -->
-    <div class="mt-6 grid gap-5 sm:grid-cols-2">
-      <a
-        v-for="(c, i) in chapters"
-        :key="c.title"
-        v-reveal="(i % 2) * 80"
-        :href="c.href"
-        class="print ring-glow group flex flex-col"
-      >
-        <div class="relative aspect-[16/9] overflow-hidden rounded-t-[11px] bg-paper-2">
-          <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#16161e]/55 via-transparent to-transparent" aria-hidden="true"></div>
-          <img :src="c.img" :alt="c.alt" :width="c.w" :height="c.h" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-          <span class="absolute left-3 top-3 z-[2] border-2 border-[#3b4261] bg-[#16161e] px-2.5 py-0.5 font-mono text-[12.5px] font-bold text-[#7dcfff]">
-            <span class="mr-1.5 text-accent tabular-nums">0{{ i + 1 }}</span>{{ c.tag }}
-          </span>
-        </div>
-        <div class="flex flex-1 flex-col p-5">
-          <h3 class="display text-[1.3rem] leading-snug text-ink">{{ c.title }}</h3>
-          <p class="mt-2 flex-1 text-[15px] leading-relaxed text-ink-2">{{ c.text }}</p>
-          <span class="mt-4 text-[14.5px] font-semibold text-accent">{{ c.cta }} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
-        </div>
-      </a>
-    </div>
   </div>
 </template>
 
@@ -319,7 +244,7 @@ onBeforeUnmount(() => {
 .growth.is-shown .growth-dot,
 .growth.is-shown .growth-note { opacity: 1; }
 rect[role='button']:focus { outline: none; }
-rect[role='button']:focus-visible { outline: 2px solid #7aa2f7; outline-offset: -4px; }
+rect[role='button']:focus-visible { outline: 2px solid #2c5d8f; outline-offset: -4px; }
 @media (prefers-reduced-motion: reduce) {
   .growth-line { transition: none; stroke-dashoffset: 0; }
   .growth-area, .growth-dot, .growth-note { opacity: 1; transition: none; }
