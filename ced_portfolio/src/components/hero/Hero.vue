@@ -67,7 +67,7 @@ const builds = [
           A junior AI and full-stack engineer who also builds the hardware.
         </p>
         <p class="rise mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-2" style="--d: 240ms">
-          Multi-agent AI, full-stack apps, rescue drones and competition robots. {{ profile.availability }}
+          Multi-agent AI, full-stack apps, rescue drones and competition robots.
         </p>
 
         <div class="rise mt-8 flex flex-wrap justify-center gap-3" style="--d: 300ms">

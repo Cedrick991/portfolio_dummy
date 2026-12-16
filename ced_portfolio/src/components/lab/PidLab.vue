@@ -315,7 +315,7 @@ const sliders = [
 </script>
 
 <template>
-  <div ref="root" class="grid grid-cols-1 gap-px border border-[#292e42] bg-[#292e42] rounded-xl overflow-hidden lg:grid-cols-[1.5fr_1fr]">
+  <div ref="root" class="grid grid-cols-1 gap-px border-2 border-ink bg-[#292e42] overflow-hidden shadow-[4px_4px_0_#1f1a17] lg:grid-cols-[1.5fr_1fr]">
     <!-- Track -->
     <div class="relative flex flex-col bg-night">
       <div class="flex items-center justify-between gap-3 border-b border-[#292e42] px-4 py-3">

@@ -35,7 +35,7 @@ const copy = async (label: string, text: string) => {
 <template>
   <div class="grid gap-12 md:grid-cols-12">
     <div v-reveal class="md:col-span-6">
-      <p class="flex items-center gap-2 font-mono text-[13px] font-bold"><span class="bg-[#2c5d8f] px-1.5 text-[#fbf9f4]">10</span><span class="text-[#3d7a57]">~/contact</span><span class="text-[#6f655b]">$</span></p>
+      <p class="flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-ink"><span class="chip is-ink !px-1.5 !py-0.5">09</span><span>Contact</span><span class="h-[2px] w-10 bg-ink" aria-hidden="true"></span></p>
       <h2 class="display mt-4 text-[1.9rem] text-[#1f1a17] sm:text-[2.4rem] md:text-[3rem]">Let's build something <span class="grad-text-light">that works.</span></h2>
       <p class="mt-5 max-w-md text-[17px] leading-relaxed text-[#1f1a17]">{{ profile.availability }} I usually reply within a day.</p>
       <div class="mt-8 flex flex-wrap gap-3">
