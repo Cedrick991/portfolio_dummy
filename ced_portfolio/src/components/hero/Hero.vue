@@ -88,11 +88,11 @@ const onLeave = () => (tilt.value = { x: 0, y: 0 })
             <img :src="portrait" alt="Portrait of John Cedrick Unida" width="640" height="800" fetchpriority="high" class="aspect-[4/5] w-full rounded-[22px] object-cover" />
           </div>
 
-          <a href="#sinagtala" class="float glass group absolute -left-6 bottom-16 w-[46%] overflow-hidden rounded-2xl p-1.5 shadow-2xl sm:-left-12" style="transform: translateZ(40px)">
+          <a href="#sinagtala" class="float glass group absolute -left-6 bottom-10 w-[42%] overflow-hidden rounded-2xl p-1.5 shadow-2xl sm:-left-12" style="transform: translateZ(40px)">
             <img :src="droneNight" alt="Sinagtala rescue drone lit up at night" width="1600" height="720" class="aspect-[4/3] w-full rounded-xl object-cover" />
             <span class="block px-2 pb-1 pt-2 text-[12.5px] font-medium text-[#e2e8f0]">Rescue drone <span aria-hidden="true" class="text-[#67e8f9]">→</span></span>
           </a>
-          <a href="#ced-agency" class="float-slow glass group absolute -right-4 top-10 w-[50%] overflow-hidden rounded-2xl p-1.5 shadow-2xl sm:-right-10" style="transform: translateZ(60px)">
+          <a href="#ced-agency" class="float-slow glass group absolute -right-4 -top-10 w-[46%] overflow-hidden rounded-2xl p-1.5 shadow-2xl sm:-right-10" style="transform: translateZ(60px)">
             <img :src="office" alt="Ced Agency's office where AI agents work" width="1440" height="862" class="aspect-[4/3] w-full rounded-xl object-cover" />
             <span class="block px-2 pb-1 pt-2 text-[12.5px] font-medium text-[#e2e8f0]">Multi-agent AI app <span aria-hidden="true" class="text-[#67e8f9]">→</span></span>
           </a>
