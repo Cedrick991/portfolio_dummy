@@ -9,6 +9,7 @@ import distill from '../../assets/work/distill-terminal.webp'
 import pulsePcb from '../../assets/work/pulse-pcb.webp'
 import atinaEnvelope from '../../assets/work/atina-envelope.webp'
 import retailerHome from '../../assets/work/retailer-home.webp'
+import simmerScreens from '../../assets/work/simmer-screens.webp'
 
 // The case studies above are left out of this list.
 const shownAbove = ['ced-agency', 'cedlms', 'line-follower', 'dsp-study-lab', 'sinagtala', 'drone-view']
@@ -25,6 +26,7 @@ const media: Record<string, { src: string; alt: string; w: number; h: number; vi
   'survival-game': { src: '/media/godot-survival.webp', video: '/media/godot-survival.mp4', alt: 'Clip of the Godot survival game with hunger, stamina and thirst meters', w: 480, h: 854, contain: true },
   'plant-watering': { src: plantModel, alt: '3D model of the planter: three pots with moisture sensors, pumps, a water tank, solar panels and the controller box', w: 872, h: 654 },
   'retailer-manager': { src: retailerHome, alt: 'Retailer Manager home screen with Inventory, Loans, Weekly Report, Monthly Report and Guide', w: 1200, h: 900 },
+  simmer: { src: simmerScreens, alt: 'Two Simmer screens: the home screen with Add a recipe, Favorites, All recipes and Settings, and the Add a recipe form with voice dictation', w: 1200, h: 900 },
   'atina-gift': { src: atinaEnvelope, alt: 'Atina Gift opening screen: a red envelope with stamps and a ribbon, tap to open', w: 820, h: 615 }
 }
 
