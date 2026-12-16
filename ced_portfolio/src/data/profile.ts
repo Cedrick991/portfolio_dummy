@@ -25,6 +25,7 @@ export const mailto = (subject?: string) =>
 
 export const sections = [
   { id: 'work', label: 'Work' },
+  { id: 'workbench', label: 'Builds' },
   { id: 'lab', label: 'Lab' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },

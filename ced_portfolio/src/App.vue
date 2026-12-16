@@ -2,6 +2,8 @@
 import TopNav from './components/TopNav.vue'
 import Hero from './components/hero/Hero.vue'
 import Work from './components/sections/Work.vue'
+import Ticker from './components/sections/Ticker.vue'
+import Workbench from './components/sections/Workbench.vue'
 import Lab from './components/sections/Lab.vue'
 import Projects from './components/sections/Projects.vue'
 import Experience from './components/sections/Experience.vue'
@@ -24,8 +26,10 @@ const pad = 'mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28'
 
     <main id="main">
       <Hero />
-      <section id="work" class="scroll-mt-20 border-t border-rule"><div :class="pad"><Work /></div></section>
-      <section id="lab" class="scroll-mt-20 bg-night"><div :class="pad"><Lab /></div></section>
+      <Ticker />
+      <section id="work" class="scroll-mt-20"><div :class="pad"><Work /></div></section>
+      <section id="workbench" class="grain blueprint scroll-mt-20 border-y-[1.5px] border-ink bg-paper-2"><div :class="pad"><Workbench /></div></section>
+      <section id="lab" class="blueprint-dark scroll-mt-20 bg-night"><div :class="pad"><Lab /></div></section>
       <section id="projects" class="scroll-mt-20"><div :class="pad"><Projects /></div></section>
       <section id="experience" class="scroll-mt-20 border-t border-rule bg-paper-2"><div :class="pad"><Experience /></div></section>
       <section id="learning" class="scroll-mt-20 bg-paper-2"><div :class="pad" class="pt-0 md:pt-0"><Learning /></div></section>

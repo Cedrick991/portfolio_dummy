@@ -6,6 +6,13 @@ import pcbStudio from '../../assets/work/agency-pcb.webp'
 import cedlms from '../../assets/work/cedlms.webp'
 import dsp from '../../assets/work/dsp.webp'
 import lineCert from '../../assets/work/line-follower-cert.webp'
+import droneNight from '../../assets/work/drone-night.webp'
+import thermal from '../../assets/work/droneview-thermal.webp'
+import connect from '../../assets/work/droneview-connect.webp'
+import cedai from '../../assets/work/cedlms-cedai.webp'
+import nanoRouting from '../../assets/work/lf-nano-routing.webp'
+import track from '../../assets/work/lf-track.webp'
+import LoopVideo from '../media/LoopVideo.vue'
 
 interface Shot {
   src: string
@@ -13,6 +20,8 @@ interface Shot {
   caption: string
   w: number
   h: number
+  frame?: 'phone' | 'print'
+  video?: string
 }
 
 interface CaseStudy {
@@ -24,6 +33,9 @@ interface CaseStudy {
   stack: string
   links: { label: string; href: string; external?: boolean }[]
   shot: Shot
+  extras?: Shot[]
+  anchors?: string[]
+  sticker?: string
 }
 
 // Real screenshots and photos only. Every claim here is in my resume or the project's own code.
@@ -62,7 +74,31 @@ const studies: CaseStudy[] = [
     ],
     stack: 'React, TypeScript, Express, MongoDB, Socket.IO, Django, OpenCV, Vercel, Render, GitHub Actions',
     links: [{ label: 'Open the live site', href: 'https://ced-lms.vercel.app', external: true }],
-    shot: { src: cedlms, alt: 'CedLMS sign-in page with a red welcome panel', caption: 'The sign-in page. Everything past it is for enrolled students.', w: 1389, h: 868 }
+    shot: { src: cedlms, alt: 'CedLMS sign-in page with a red welcome panel', caption: 'The sign-in page, and CedAI, the study assistant students chat with inside it.', w: 1389, h: 868 },
+    extras: [{ src: cedai, alt: 'CedAI chat inside CedLMS on a phone', caption: 'CedAI on a phone', w: 700, h: 1532, frame: 'phone' }],
+    sticker: 'Used by real students'
+  },
+  {
+    id: 'sinagtala',
+    anchors: ['drone-view'],
+    title: 'Sinagtala rescue drone and Drone View',
+    context: 'Commissioned build · Drone, flight firmware and Android app',
+    summary:
+      'A search-and-rescue drone I built on commission for disaster zones with no cell signal, and Drone View, the Android app its team flies it with.',
+    points: [
+      'An onboard Raspberry Pi serves the camera and thermal feeds over the drone’s own Wi-Fi hotspot, so responders need no internet.',
+      'It flies on my ESP32 flight-controller firmware. FreeRTOS keeps the IMU and PID loops on one core and the web server on the other, so network lag never reaches the motors.',
+      'Drone View streams both feeds over MJPEG, flags a person in thermal view, and shows an offline map with live telemetry.'
+    ],
+    stack: 'Raspberry Pi, ESP32, FreeRTOS, Flask, React Native, Expo, TypeScript',
+    links: [{ label: 'Flight-controller code', href: 'https://github.com/Cedrick991/esp_32_flight_old', external: true }],
+    shot: { src: droneNight, alt: 'Sinagtala rescue drone at night with blue and red lights', caption: 'The drone at night, a thermal alert in Drone View, and a motor test on the floor.', w: 1600, h: 720 },
+    extras: [
+      { src: thermal, alt: 'Drone View thermal view with a person detected badge', caption: 'Thermal view', w: 1400, h: 639, frame: 'print' },
+      { src: '/media/drone-motor-test.mp4', video: '/media/drone-motor-test.mp4', alt: 'Clip of the drone motors and propellers spinning on the floor', caption: 'Motor test', w: 480, h: 854, frame: 'phone' },
+      { src: connect, alt: 'Drone View screen for joining the drone’s own Wi-Fi network', caption: 'Joining the drone hotspot', w: 1400, h: 639, frame: 'print' }
+    ],
+    sticker: 'No cell signal needed'
   },
   {
     id: 'line-follower',
@@ -80,7 +116,12 @@ const studies: CaseStudy[] = [
       { label: 'Try the tuning lab', href: '#lab' },
       { label: 'Read the code', href: 'https://github.com/Cedrick991/line_follower_code', external: true }
     ],
-    shot: { src: lineCert, alt: 'Certificate naming John Cedrick Unida champion of the autonomous line-follower competition', caption: 'Champion certificate, autonomous line-follower, August 2026.', w: 675, h: 430 }
+    shot: { src: track, alt: 'A black-line practice track on a tiled floor', caption: 'A practice track, the champion certificate, and a board routed in KiCad.', w: 1000, h: 682 },
+    extras: [
+      { src: lineCert, alt: 'Certificate naming John Cedrick Unida champion of the autonomous line-follower competition', caption: 'Champion, August 2026', w: 675, h: 430, frame: 'print' },
+      { src: nanoRouting, alt: 'KiCad routing of a line-follower board for an Arduino Nano', caption: 'Nano board routing', w: 864, h: 687, frame: 'print' }
+    ],
+    sticker: 'Champion 2026'
   },
   {
     id: 'dsp',
@@ -97,42 +138,55 @@ const studies: CaseStudy[] = [
       { label: 'Open the live site', href: 'https://dsp-study-lab.vercel.app', external: true },
       { label: 'Read the code', href: 'https://github.com/Cedrick991/dsp', external: true }
     ],
-    shot: { src: dsp, alt: 'DSP Study Lab home screen with lesson list and quiz builder', caption: 'Build a quiz from any mix of the six lessons.', w: 1389, h: 868 }
+    shot: { src: dsp, alt: 'DSP Study Lab home screen with lesson list and quiz builder', caption: 'Build a quiz from any mix of the six lessons.', w: 1389, h: 868 },
+    sticker: '175 questions'
   }
 ]
 </script>
+
 
 <template>
   <div>
     <SectionHeading
       kicker="Selected work"
-      title="Four projects, shown as they really are."
-      intro="Screenshots from the apps themselves. More projects, and whatever I pushed to GitHub most recently, are further down."
+      title="Five builds, shown as they really are."
+      intro="Screenshots, photos and clips from the real things. More projects, and whatever I pushed to GitHub most recently, are further down."
     />
 
     <!-- Ced Agency gets the most room: it is the biggest thing I've built. -->
     <article id="ced-agency" class="scroll-mt-24">
-      <figure v-reveal>
-        <img :src="agency.main.src" :alt="agency.main.alt" :width="agency.main.w" :height="agency.main.h" loading="lazy" decoding="async" class="shot w-full" />
-        <figcaption class="mt-3 text-[14px] text-muted">{{ agency.main.caption }}</figcaption>
+      <figure v-reveal class="relative">
+        <div class="print" style="--r: -0.8deg">
+          <span class="tape" style="--t: -2deg"></span>
+          <img :src="agency.main.src" :alt="agency.main.alt" :width="agency.main.w" :height="agency.main.h" loading="lazy" decoding="async" />
+        </div>
+        <span class="sticker is-ink absolute -left-2 -top-4 z-10 md:-left-5" style="--s: -5deg">The biggest thing I've built</span>
+        <figcaption class="mt-4 text-[14px] text-muted">{{ agency.main.caption }}</figcaption>
       </figure>
 
-      <div class="mt-12 grid gap-10 md:grid-cols-12">
+      <div class="mt-14 grid gap-10 md:grid-cols-12">
         <div v-reveal class="md:col-span-5">
-          <p class="text-[14px] text-muted">{{ agency.context }}</p>
-          <h3 class="display mt-2 text-4xl text-ink md:text-[2.75rem]">{{ agency.title }}</h3>
+          <p class="text-[14px] font-semibold uppercase tracking-[0.08em] text-copper">{{ agency.context }}</p>
+          <h3 class="display mt-3 text-[2.6rem] leading-none text-ink md:text-[3.4rem]">{{ agency.title }}</h3>
           <p class="mt-5 text-[17px] leading-relaxed text-ink-2">{{ agency.summary }}</p>
-          <p class="mt-6 text-[14px] leading-relaxed text-muted"><span class="text-ink">Built with</span> {{ agency.stack }}</p>
+          <p class="mt-6 flex flex-wrap gap-2">
+            <span v-for="t in agency.stack.split(', ')" :key="t" class="rounded-full border-[1.5px] border-ink bg-card px-3 py-1 text-[13px] font-medium text-ink">{{ t }}</span>
+          </p>
         </div>
-        <ul v-reveal="80" class="flex flex-col gap-4 md:col-span-7 md:pt-8">
-          <li v-for="point in agency.points" :key="point" class="border-t border-rule pt-4 text-[16px] leading-relaxed text-ink-2">{{ point }}</li>
-        </ul>
+        <ol v-reveal="80" class="flex flex-col gap-3 md:col-span-7 md:pt-2">
+          <li v-for="(point, n) in agency.points" :key="point" class="flex gap-4 rounded-xl border border-rule bg-card p-4 text-[16px] leading-relaxed text-ink-2">
+            <span class="display shrink-0 text-[1.6rem] leading-none text-copper">{{ String(n + 1).padStart(2, '0') }}</span>
+            <span>{{ point }}</span>
+          </li>
+        </ol>
       </div>
 
-      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+      <div class="mt-14 grid gap-10 sm:grid-cols-2">
         <figure v-for="(shot, i) in agency.side" :key="shot.src" v-reveal="i * 80">
-          <img :src="shot.src" :alt="shot.alt" :width="shot.w" :height="shot.h" loading="lazy" decoding="async" class="shot w-full" />
-          <figcaption class="mt-3 text-[14px] text-muted">{{ shot.caption }}</figcaption>
+          <div class="print" :style="{ '--r': i ? '1.4deg' : '-1.2deg' }">
+            <img :src="shot.src" :alt="shot.alt" :width="shot.w" :height="shot.h" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="mt-4 text-[14px] text-muted">{{ shot.caption }}</figcaption>
         </figure>
       </div>
     </article>
@@ -141,41 +195,55 @@ const studies: CaseStudy[] = [
       v-for="(study, i) in studies"
       :id="study.id"
       :key="study.id"
-      class="mt-24 grid scroll-mt-24 items-start gap-8 border-t border-rule pt-16 md:mt-28 md:grid-cols-12 md:gap-12"
+      class="relative mt-24 grid scroll-mt-24 items-start gap-10 border-t-[1.5px] border-dashed border-rule pt-16 md:mt-28 md:grid-cols-12 md:gap-12"
     >
+      <span v-for="a in study.anchors ?? []" :id="a" :key="a" class="absolute -top-24" aria-hidden="true"></span>
+
       <figure v-reveal class="md:col-span-7" :class="i % 2 === 1 ? 'md:order-2' : ''">
-        <img
-          :src="study.shot.src"
-          :alt="study.shot.alt"
-          :width="study.shot.w"
-          :height="study.shot.h"
-          loading="lazy"
-          decoding="async"
-          class="shot w-full"
-          :class="study.id === 'line-follower' ? 'bg-card p-3 sm:p-6' : ''"
-        />
-        <figcaption class="mt-3 text-[14px] text-muted">{{ study.shot.caption }}</figcaption>
+        <div class="relative">
+          <div class="print" :style="{ '--r': i % 2 ? '1.2deg' : '-1.2deg' }">
+            <span class="tape" :style="{ '--t': i % 2 ? '3deg' : '-3deg' }"></span>
+            <img :src="study.shot.src" :alt="study.shot.alt" :width="study.shot.w" :height="study.shot.h" loading="lazy" decoding="async" />
+          </div>
+          <span v-if="study.sticker" class="sticker absolute -right-2 -top-4 z-10" style="--s: 4deg">{{ study.sticker }}</span>
+        </div>
+
+        <!-- Smaller prints and phones tucked over the bottom edge. -->
+        <div v-if="study.extras?.length" class="relative z-10 -mt-10 flex items-end justify-end gap-3 pr-2 sm:-mt-16 sm:gap-5">
+          <div
+            v-for="(ex, n) in study.extras"
+            :key="ex.src"
+            :class="[ex.frame === 'phone' ? 'phone w-[27%] max-w-[170px]' : 'print w-[38%] !p-1.5', ex.frame === 'phone' && ex.w > ex.h ? '!w-[42%]' : '']"
+            :style="{ '--r': ['-4deg', '3deg', '-2deg'][n], transform: ex.frame === 'phone' ? `rotate(${['-4deg', '3deg', '-2deg'][n]})` : undefined }"
+          >
+            <LoopVideo v-if="ex.video" :src="ex.video" :poster="ex.video.replace('.mp4', '.webp')" :label="ex.alt" :width="ex.w" :height="ex.h" class="aspect-[9/16] object-cover" />
+            <img v-else :src="ex.src" :alt="ex.alt" :width="ex.w" :height="ex.h" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <figcaption class="mt-4 text-[14px] text-muted">{{ study.shot.caption }}</figcaption>
       </figure>
 
       <div v-reveal="80" class="md:col-span-5" :class="i % 2 === 1 ? 'md:order-1' : ''">
-        <p class="text-[14px] text-muted">{{ study.context }}</p>
-        <h3 class="display mt-2 text-3xl text-ink md:text-4xl">{{ study.title }}</h3>
+        <p class="text-[14px] font-semibold uppercase tracking-[0.08em] text-copper">{{ study.context }}</p>
+        <h3 class="display mt-3 text-[2.2rem] leading-[1.02] text-ink md:text-[2.8rem]">{{ study.title }}</h3>
         <p class="mt-4 text-[17px] leading-relaxed text-ink-2">{{ study.summary }}</p>
         <ul class="mt-6 flex flex-col gap-3">
-          <li v-for="point in study.points" :key="point" class="relative pl-5 text-[15px] leading-relaxed text-ink-2">
-            <span class="absolute left-0 top-[0.7em] h-[5px] w-[5px] rounded-full bg-copper" aria-hidden="true"></span>
+          <li v-for="point in study.points" :key="point" class="relative pl-6 text-[15.5px] leading-relaxed text-ink-2">
+            <span class="absolute left-0 top-[0.45em] h-3 w-3 rotate-45 border-[1.5px] border-ink bg-sun" aria-hidden="true"></span>
             {{ point }}
           </li>
         </ul>
-        <p class="mt-6 text-[14px] leading-relaxed text-muted"><span class="text-ink">Built with</span> {{ study.stack }}</p>
-        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
+        <p class="mt-6 flex flex-wrap gap-2">
+          <span v-for="t in study.stack.split(', ')" :key="t" class="rounded-full border border-rule bg-card px-3 py-1 text-[13px] text-ink-2">{{ t }}</span>
+        </p>
+        <p class="mt-6 flex flex-wrap gap-3 text-[15px]">
           <a
             v-for="link in study.links"
             :key="link.href"
             :href="link.href"
             :target="link.external ? '_blank' : undefined"
             :rel="link.external ? 'noopener noreferrer' : undefined"
-            class="link inline-flex min-h-[44px] items-center text-ink"
+            class="inline-flex min-h-[44px] items-center gap-1 rounded-full border-[1.5px] border-ink bg-card px-4 font-semibold text-ink shadow-[2px_2px_0_var(--color-ink)] transition-all hover:-translate-y-0.5 hover:bg-sun"
           >{{ link.label }}<span v-if="link.external" aria-hidden="true">&nbsp;↗</span><span v-if="link.external" class="sr-only">, opens in a new tab</span></a>
         </p>
       </div>
