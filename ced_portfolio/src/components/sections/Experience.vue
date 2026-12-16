@@ -54,23 +54,29 @@ const roles: Role[] = [
     <SectionHeading
       kicker="Experience"
       title="Where my code has run for real people."
+      highlight="for real people."
+      :index="3"
       intro="A production LMS during training, client sites as a freelancer, and robots on a competition track."
     />
-    <ol>
-      <li v-for="role in roles" :key="role.title" v-reveal class="grid gap-4 border-t border-rule py-10 md:grid-cols-12 md:gap-8">
-        <p class="text-[15px] text-muted md:col-span-3">{{ role.period }}</p>
-        <div class="md:col-span-9">
-          <h3 class="display text-2xl text-ink md:text-3xl">{{ role.title }}</h3>
-          <p class="mt-1 text-[15px] text-muted">{{ role.org }}</p>
+    <ol class="relative">
+      <span class="absolute bottom-6 left-[7px] top-6 w-[2px] bg-gradient-to-b from-[#2563eb] via-[#22d3ee] to-[#8b5cf6] md:left-[calc(25%+7px)]" aria-hidden="true"></span>
+      <li v-for="role in roles" :key="role.title" v-reveal class="relative grid gap-3 py-6 pl-10 md:grid-cols-12 md:gap-8 md:pl-0">
+        <span class="absolute left-0 top-9 flex h-4 w-4 items-center justify-center rounded-full bg-white ring-4 ring-[#dbeafe] md:left-[25%]" aria-hidden="true"><span class="h-2 w-2 rounded-full bg-gradient-to-br from-[#2563eb] to-[#22d3ee]"></span></span>
+        <p class="pt-7 font-mono text-[13.5px] text-muted md:col-span-3 md:pr-10 md:text-right">{{ role.period }}</p>
+        <div class="ring-glow rounded-2xl border border-rule bg-card p-6 shadow-[0_24px_48px_-36px_rgba(15,23,42,0.4)] md:col-span-9 md:ml-10 md:p-7">
+          <h3 class="display text-2xl tracking-[-0.02em] text-ink md:text-3xl">{{ role.title }}</h3>
+          <p class="mt-1 text-[15px] font-medium text-accent">{{ role.org }}</p>
           <p class="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-2">{{ role.summary }}</p>
           <ul class="mt-5 flex max-w-2xl flex-col gap-2">
             <li v-for="p in role.points" :key="p" class="flex gap-3 text-[16px] leading-relaxed text-ink-2">
-              <span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-copper" aria-hidden="true"></span>{{ p }}
+              <span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-[#2563eb] to-[#22d3ee]" aria-hidden="true"></span>{{ p }}
             </li>
           </ul>
-          <p class="mt-5 text-[14px] text-muted"><span class="text-ink">Built with</span> {{ role.stack }}</p>
-          <a v-if="role.link" :href="role.link.href" target="_blank" rel="noopener noreferrer" class="link mt-4 inline-block text-[15px] text-ink">
-            {{ role.link.label }}<span class="sr-only"> (opens in a new tab)</span>
+          <p class="mt-5 flex flex-wrap gap-2">
+            <span v-for="t in role.stack.split(', ')" :key="t" class="rounded-md border border-rule bg-paper-2 px-2.5 py-1 text-[13px] text-ink-2">{{ t }}</span>
+          </p>
+          <a v-if="role.link" :href="role.link.href" target="_blank" rel="noopener noreferrer" class="link mt-4 inline-block text-[15px] font-semibold text-ink">
+            {{ role.link.label }} ↗<span class="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </li>

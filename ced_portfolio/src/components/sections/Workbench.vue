@@ -48,6 +48,8 @@ const pins: Pin[] = [
     <SectionHeading
       kicker="Behind the builds"
       title="Photos and clips from my desk."
+      highlight="from my desk."
+      :index="7"
       intro="Twelve real moments from mid-build: drones, boards, models and apps. Each one links to its project."
     />
 
@@ -57,7 +59,7 @@ const pins: Pin[] = [
         :key="pin.src"
         v-reveal="(n % 3) * 60"
         :href="pin.href"
-        class="print group"
+        class="print ring-glow group"
       >
         <div class="aspect-[4/3] overflow-hidden">
           <LoopVideo v-if="pin.kind === 'video'" :src="pin.src" :poster="pin.poster!" :label="pin.alt" :width="pin.w" :height="pin.h" class="h-full w-full object-cover" />

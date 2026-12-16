@@ -16,7 +16,10 @@
   --color-accent-soft: #eaf1ff;
   --color-copper: #2563eb;
   --color-copper-dark: #1d4ed8;
-  --color-night: #0f172a;
+  --color-night: #070b16;
+  --color-night-2: #0d1426;
+  --color-cyan: #22d3ee;
+  --color-violet: #8b5cf6;
   --color-sun: #eaf1ff;
   --color-sky: #2563eb;
 
@@ -95,6 +98,115 @@ input:focus-visible {
   translate: none;
 }
 
+
+/* ---- Depth layer: glow, grid, glass and gradient text ---- */
+
+/* Blue to cyan, used for one highlighted phrase per heading and the numbers. */
+.grad-text {
+  background: linear-gradient(100deg, #2563eb 0%, #0ea5e9 55%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-text-light {
+  background: linear-gradient(100deg, #93c5fd 0%, #67e8f9 60%, #a5f3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint engineering grid behind the light sections, fading at the edges. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+}
+
+/* Soft colored light, placed behind dark sections and key images. */
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* Frosted card on dark backgrounds. */
+.glass {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* A thin gradient border that lights up on hover. */
+.ring-glow {
+  position: relative;
+  isolation: isolate;
+}
+.ring-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #2563eb, #22d3ee 50%, #8b5cf6);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 1;
+}
+.ring-glow:hover::before,
+.ring-glow:focus-visible::before { opacity: 1; }
+
+/* App window frame for screenshots of software. */
+.window {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 40px 80px -40px rgba(37, 99, 235, 0.45), 0 24px 48px -32px rgba(15, 23, 42, 0.6);
+}
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  background: #111a2e;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 12px;
+  color: #94a3b8;
+}
+.window-bar i { width: 10px; height: 10px; border-radius: 99px; background: #334155; display: block; }
+.window-bar i:nth-child(1) { background: #f87171; }
+.window-bar i:nth-child(2) { background: #fbbf24; }
+.window-bar i:nth-child(3) { background: #34d399; }
+.window img { display: block; width: 100%; }
+
+/* Logo strip that slides slowly; pauses on hover. */
+@keyframes slide-x { to { transform: translateX(-50%); } }
+.slide-track { animation: slide-x 48s linear infinite; }
+.slide-wrap:hover .slide-track { animation-play-state: paused; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float { animation: float-y 6s ease-in-out infinite; }
+.float-slow { animation: float-y 8s ease-in-out infinite; animation-delay: -3s; }
+
 @layer components {
 /* Plain image card. The old pinboard classes are kept as names only,
    so nothing tilts, tapes or stamps any more. */
@@ -105,11 +217,12 @@ input:focus-visible {
   border: 1px solid var(--color-rule);
   border-radius: 12px;
   overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.25s, box-shadow 0.35s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 a.print:hover {
-  border-color: #c9d2df;
-  box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.35);
+  border-color: #bfd3f5;
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -24px rgba(37, 99, 235, 0.35);
 }
 .print img,
 .print video {
@@ -155,7 +268,7 @@ a.print:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spin-slow, .marquee-track { animation: none !important; }
+  .spin-slow, .marquee-track, .slide-track, .float, .float-slow { animation: none !important; }
   .marker { animation: none; background-size: 100% 100%; }
   .print, .print:hover { transition: none; }
 }

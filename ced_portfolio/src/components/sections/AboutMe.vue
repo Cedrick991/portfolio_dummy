@@ -13,7 +13,7 @@ const coursework = ['Digital Signal Processing', 'Computer Organization and Arch
 
 <template>
   <div>
-    <SectionHeading kicker="About" title="Software, hardware, and the AI in between." />
+    <SectionHeading kicker="About" title="Software, hardware, and the AI in between." highlight="the AI in between." :index="9" />
     <div class="grid gap-12 md:grid-cols-12">
       <div v-reveal class="flex flex-col gap-5 text-[17px] leading-relaxed text-ink-2 md:col-span-7">
         <p>

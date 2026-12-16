@@ -40,6 +40,8 @@ const showPractice = ref(false)
     <SectionHeading
       kicker="More projects"
       title="Everything else I've built."
+      highlight="I've built."
+      :index="5"
       intro="Robots, drones, mobile apps, fine-tuned models and client sites. Pick a kind of work to narrow the list."
     />
 
@@ -60,15 +62,18 @@ const showPractice = ref(false)
         v-for="p in visible"
         :id="p.id"
         :key="p.id"
-        class="group relative flex scroll-mt-24 flex-col overflow-hidden rounded-xl border border-rule bg-card transition-[border-color,box-shadow] duration-300 hover:border-[#c9d2df] hover:shadow-[0_12px_28px_-18px_rgba(15,23,42,0.35)]"
+        class="ring-glow group relative flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-rule bg-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_-30px_rgba(37,99,235,0.45)]"
       >
         <div v-if="media[p.id]" class="relative aspect-[4/3] overflow-hidden border-b border-rule bg-paper-2">
           <LoopVideo v-if="media[p.id]!.video" :src="media[p.id]!.video!" :poster="media[p.id]!.src" :label="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" class="h-full w-full object-cover" />
-          <img v-else :src="media[p.id]!.src" :alt="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+          <img v-else :src="media[p.id]!.src" :alt="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
         </div>
-        <div v-else class="relative flex aspect-[4/3] items-end overflow-hidden border-b border-rule bg-gradient-to-br from-paper-2 to-[#e8eefa] p-5" aria-hidden="true">
-          <span class="display text-[2.2rem] leading-[1] text-ink/80">{{ p.title }}</span>
-          <span class="absolute right-4 top-4 text-[12px] font-medium uppercase tracking-[0.1em] text-muted">{{ p.categories.join(' · ') }}</span>
+        <div v-else class="relative flex aspect-[4/3] items-end overflow-hidden border-b border-rule bg-night p-5" aria-hidden="true">
+          <span class="bg-grid-dark absolute inset-0"></span>
+          <span class="glow -right-10 -top-10 h-40 w-40 bg-[#2563eb]/50 transition-transform duration-700 group-hover:scale-125"></span>
+          <span class="glow -bottom-16 left-0 h-32 w-32 bg-[#22d3ee]/30"></span>
+          <span class="display grad-text-light relative text-[2.2rem] leading-[1]">{{ p.title }}</span>
+          <span class="absolute right-4 top-4 font-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#94a3b8]">{{ p.categories.join(' · ') }}</span>
         </div>
         <span v-if="p.status" class="sticker absolute left-3 top-3 !bg-white/95 shadow-sm">{{ p.status }}</span>
 

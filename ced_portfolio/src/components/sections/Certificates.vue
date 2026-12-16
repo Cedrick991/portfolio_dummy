@@ -36,7 +36,7 @@ const certificates: Entry[] = [
 
 <template>
   <div>
-    <SectionHeading kicker="Awards and certificates" title="Four podiums and four certificates." />
+    <SectionHeading kicker="Awards and certificates" title="Four podiums and four certificates." highlight="Four podiums" :index="6" />
 
     <div class="grid gap-10 md:grid-cols-12">
       <figure v-reveal class="md:col-span-5">
@@ -52,7 +52,7 @@ const certificates: Entry[] = [
         <section v-reveal="60" aria-labelledby="awards-title">
           <h3 id="awards-title" class="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">More podiums</h3>
           <ul class="mt-4 grid gap-3 sm:grid-cols-3">
-            <li v-for="a in awards" :key="a.title" class="flex flex-col rounded-xl border border-rule bg-card p-4">
+            <li v-for="a in awards" :key="a.title" class="ring-glow flex flex-col rounded-2xl border border-rule bg-card p-4 transition-transform hover:-translate-y-1">
               <span
                 class="grid h-12 w-12 place-items-center rounded-full text-[13px] font-bold shadow-inner ring-4"
                 :class="a.medal === 'gold' ? 'bg-[#fde68a] text-[#854d0e] ring-[#fef3c7]' : 'bg-[#e2e8f0] text-[#334155] ring-[#f1f5f9]'"

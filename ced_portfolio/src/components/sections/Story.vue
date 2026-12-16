@@ -153,25 +153,32 @@ onBeforeUnmount(() => {
     <SectionHeading
       kicker="My story"
       title="I taught myself to code before any class, and I never stopped adding."
+      highlight="never stopped adding."
+      :index="1"
       intro="I learn something, build with it right away, and take it into competition when I can. Here is that path, counted."
     />
 
     <!-- The numbers -->
-    <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-rule bg-rule md:grid-cols-5">
-      <div v-for="(s, i) in stats" :key="s.label" class="bg-card p-5 md:p-6" :class="i === 0 ? 'col-span-2 md:col-span-1' : ''">
-        <dt class="sr-only">{{ s.label }}</dt>
-        <dd>
-          <span class="display block text-[2.6rem] leading-none text-ink tabular-nums md:text-[3rem]">{{ counts[i] }}<span v-if="i === 0" class="text-accent">+</span></span>
-          <span class="mt-3 block text-[14px] leading-snug text-muted">{{ s.label }}</span>
-        </dd>
-      </div>
-    </dl>
+    <div class="relative overflow-hidden rounded-2xl bg-night p-1">
+      <div class="bg-grid-dark absolute inset-0" aria-hidden="true"></div>
+      <div class="glow -left-20 -top-24 h-72 w-72 bg-[#2563eb]/50" aria-hidden="true"></div>
+      <div class="glow -bottom-24 right-0 h-64 w-64 bg-[#22d3ee]/25" aria-hidden="true"></div>
+      <dl class="relative grid grid-cols-2 md:grid-cols-5">
+        <div v-for="(s, i) in stats" :key="s.label" class="p-5 md:p-7" :class="[i === 0 ? 'col-span-2 md:col-span-1' : '', i > 0 ? 'md:border-l md:border-white/10' : '']">
+          <dt class="sr-only">{{ s.label }}</dt>
+          <dd>
+            <span class="display grad-text-light block text-[2.8rem] leading-none tabular-nums md:text-[3.3rem]">{{ counts[i] }}<span v-if="i === 0">+</span></span>
+            <span class="mt-3 block text-[14px] leading-snug text-[#94a3b8]">{{ s.label }}</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
 
     <!-- The growth chart -->
-    <div class="mt-8 rounded-xl border border-rule bg-card p-5 md:p-8">
+    <div class="mt-6 rounded-2xl border border-rule bg-card p-5 shadow-[0_30px_60px_-40px_rgba(37,99,235,0.35)] md:p-8">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">How fast I learn</p>
+          <p class="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-accent">How fast I learn</p>
           <h3 class="display mt-2 text-[1.4rem] leading-tight text-ink md:text-[1.7rem]">From 3 languages taught to myself as a kid to {{ max }} skills I use now.</h3>
         </div>
         <p class="text-[14px] text-muted">Tap a stage to see what I picked up.</p>
@@ -187,8 +194,13 @@ onBeforeUnmount(() => {
         >
           <defs>
             <linearGradient id="growth-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18" />
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
               <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="growth-stroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="60%" stop-color="#0ea5e9" />
+              <stop offset="100%" stop-color="#22d3ee" />
             </linearGradient>
           </defs>
 
@@ -199,7 +211,7 @@ onBeforeUnmount(() => {
           </g>
 
           <path :d="areaPath" fill="url(#growth-fill)" class="growth-area" />
-          <path :d="linePath" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="growth-line" />
+          <path :d="linePath" fill="none" stroke="url(#growth-stroke)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="growth-line" />
 
           <g v-for="(p, i) in points" :key="i">
             <line v-if="selected === i" :x1="p.x" :x2="p.x" :y1="p.y" :y2="H - padBottom" stroke="#2563eb" stroke-opacity="0.35" />
@@ -265,17 +277,18 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- The chapters -->
-    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
       <a
         v-for="(c, i) in chapters"
         :key="c.title"
         v-reveal="(i % 2) * 80"
         :href="c.href"
-        class="print group flex flex-col"
+        class="print ring-glow group flex flex-col"
       >
-        <div class="relative aspect-[16/9] overflow-hidden bg-paper-2">
+        <div class="relative aspect-[16/9] overflow-hidden rounded-t-[11px] bg-paper-2">
+          <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#070b16]/55 via-transparent to-transparent" aria-hidden="true"></div>
           <img :src="c.img" :alt="c.alt" :width="c.w" :height="c.h" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-          <span class="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[12.5px] font-semibold text-ink shadow-sm">
+          <span class="absolute left-3 top-3 z-[2] rounded-full bg-white/95 px-3 py-1 text-[12.5px] font-semibold text-ink shadow-sm">
             <span class="mr-1.5 text-accent tabular-nums">0{{ i + 1 }}</span>{{ c.tag }}
           </span>
         </div>
