@@ -61,12 +61,11 @@ onBeforeUnmount(() => {
 
         <h1 class="hero-in display mt-6 text-[2.7rem] leading-[1.0] text-ink sm:text-6xl lg:text-[4.6rem]" style="--d: 80ms">
           I build
-          <span class="relative inline-grid align-baseline">
+          <span class="block min-h-[1.05em] whitespace-nowrap">
             <Transition name="word" mode="out-in">
-              <span :key="words[i]" class="marker italic text-copper">{{ words[i] }}</span>
+              <span :key="words[i]" class="marker inline-block italic text-copper">{{ words[i] }}</span>
             </Transition>
           </span>
-          <br class="hidden sm:block" />
           from the code down to the solder.
         </h1>
         <p class="hero-in mt-7 max-w-xl text-[18px] leading-relaxed text-ink-2" style="--d: 160ms">
