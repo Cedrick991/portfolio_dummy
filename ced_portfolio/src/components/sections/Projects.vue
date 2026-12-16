@@ -4,7 +4,6 @@ import SectionHeading from '../SectionHeading.vue'
 import LatestRepos from './LatestRepos.vue'
 import LoopVideo from '../media/LoopVideo.vue'
 import { categories, practiceRepos, projects, type Category } from '../../data/projects'
-import tomatoCad from '../../assets/work/tomato-cad.webp'
 import plantModel from '../../assets/work/plant-model.webp'
 import distill from '../../assets/work/distill-terminal.webp'
 import pulsePcb from '../../assets/work/pulse-pcb.webp'
@@ -18,7 +17,7 @@ const shownAbove = ['ced-agency', 'cedlms', 'line-follower', 'dsp-study-lab', 's
 // until I send a photo, so no card has an empty picture slot.
 const media: Record<string, { src: string; alt: string; w: number; h: number; video?: string; contain?: boolean }> = {
   pulse: { src: pulsePcb, alt: 'Render of the Pulse v4 energy-monitor circuit board', w: 866, h: 586 },
-  'tomato-scanner': { src: tomatoCad, alt: 'Exploded CAD drawing of the tomato scanner enclosure', w: 1000, h: 1189 },
+  'tomato-scanner': { src: '/media/tomato-scanner.webp', video: '/media/tomato-scanner.mp4', alt: 'Clip of the tomato scanner: six tomatoes in their cups, then the LCD scanning each one and showing the result', w: 480, h: 854 },
   'paper-plastic': { src: '/media/bottle-classifier.webp', video: '/media/bottle-classifier.mp4', alt: 'Clip of the model labelling a plastic bottle live from a webcam', w: 480, h: 854 },
   'qwen-distill': { src: distill, alt: 'Terminal running the distillation script', w: 1400, h: 1050 },
   'esp32-fc': { src: '/media/drone-bench-test.webp', video: '/media/drone-bench-test.mp4', alt: 'Clip of a drone bench test with the FlySky transmitter, propellers off', w: 480, h: 854 },
