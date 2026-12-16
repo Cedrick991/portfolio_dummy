@@ -5,8 +5,8 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 // crisp pixels. Every object is something I actually built: the rescue drone,
 // the line-follower on its track, the desk where my AI agents work, and the
 // server that ran CedLMS. Hover or tap an object to jump to it.
-const W = 256
-const H = 152
+const W = 184
+const H = 126
 const canvas = ref<HTMLCanvasElement | null>(null)
 const hoverLabel = ref('')
 
@@ -38,7 +38,7 @@ const nearest = (r: number, g: number, b: number) => {
 
 // Isometric projection: tiles are 16 x 8 pixels, z is in pixels.
 const OX = W / 2
-const OY = 44
+const OY = 40
 const iso = (x: number, y: number, z = 0): [number, number] => [OX + (x - y) * 8, OY + (x + y) * 4 - z]
 
 let off: HTMLCanvasElement | null = null
@@ -112,11 +112,11 @@ const draw = (frame: number) => {
   for (const s of stars) if ((frame + s.p) % 9 !== 0) px(s.x, s.y, s.p % 2 ? '#565f89' : '#3b4261')
 
   // Back walls.
-  poly([iso(0, 0, 0), iso(0, 9, 0), iso(0, 9, 38), iso(0, 0, 38)], '#1f2335')
-  poly([iso(0, 0, 0), iso(9, 0, 0), iso(9, 0, 38), iso(0, 0, 38)], '#24283b')
-  line(iso(0, 0, 0), iso(0, 0, 38), '#3b4261')
-  line(iso(0, 0, 38), iso(9, 0, 38), '#3b4261')
-  line(iso(0, 0, 38), iso(0, 9, 38), '#3b4261')
+  poly([iso(0, 0, 0), iso(0, 9, 0), iso(0, 9, 38), iso(0, 0, 38)], '#292e42')
+  poly([iso(0, 0, 0), iso(9, 0, 0), iso(9, 0, 38), iso(0, 0, 38)], '#3b4261')
+  line(iso(0, 0, 0), iso(0, 0, 38), '#565f89')
+  line(iso(0, 0, 38), iso(9, 0, 38), '#565f89')
+  line(iso(0, 0, 38), iso(0, 9, 38), '#565f89')
 
   // A window on the left wall with the night outside.
   poly([iso(0, 3.9, 15), iso(0, 6.6, 15), iso(0, 6.6, 31), iso(0, 3.9, 31)], '#0c0c12')
@@ -133,12 +133,12 @@ const draw = (frame: number) => {
   { const [cx, cy] = iso(5.05, 0, 21); px(cx - 1, cy - 1, '#16161e', 4, 3) }
 
   // Floor slab and checker tiles.
-  box(0, 0, -6, 9, 9, 6, '#24283b', '#1f2335', '#1a1b26')
+  box(0, 0, -6, 9, 9, 6, '#292e42', '#24283b', '#1f2335')
   for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) {
-    poly([iso(i, j), iso(i + 1, j), iso(i + 1, j + 1), iso(i, j + 1)], (i + j) % 2 ? '#24283b' : '#292e42')
+    poly([iso(i, j), iso(i + 1, j), iso(i + 1, j + 1), iso(i, j + 1)], (i + j) % 2 ? '#292e42' : '#3b4261')
   }
-  line(iso(0, 9, 0), iso(9, 9, 0), '#3b4261')
-  line(iso(9, 0, 0), iso(9, 9, 0), '#3b4261')
+  line(iso(0, 9, 0), iso(9, 9, 0), '#565f89')
+  line(iso(9, 0, 0), iso(9, 9, 0), '#565f89')
 
   // Shelf with the champion trophy.
   box(0, 1.2, 20, 0.7, 1.6, 2, '#3b4261', '#292e42', '#24283b')
@@ -197,13 +197,13 @@ const draw = (frame: number) => {
   { const [hx, hy] = iso(rx, ry, 5); px(hx, hy - 1, frame % 4 < 2 ? '#ff9e64' : '#e0af68') }
   spots.push({ id: 'robot', label: 'Line-follower robot', href: '#awards', x0: robot.x0 - 5, x1: robot.x1 + 5, y0: robot.y0 - 5, y1: robot.y1 + 3 })
 
-  const body = box(dxT - 0.22, dyT - 0.22, dz, 0.44, 0.44, 3, '#565f89', '#3b4261', '#414868')
+  const body = box(dxT - 0.22, dyT - 0.22, dz, 0.44, 0.44, 3, '#c0caf5', '#7aa2f7', '#3d59a1')
   const arms: [number, number][] = [[-0.62, -0.62], [0.62, -0.62], [0.62, 0.62], [-0.62, 0.62]]
   arms.forEach(([ax, ay], k) => {
     const end = iso(dxT + ax, dyT + ay, dz + 2)
-    line(iso(dxT, dyT, dz + 2), end, '#414868')
+    line(iso(dxT, dyT, dz + 2), end, '#a9b1d6')
     // Spinning blades: a bar and a dot, alternating each frame.
-    if ((frame + k) % 2) px(end[0] - 3, end[1] - 2, '#a9b1d6', 7, 1)
+    if ((frame + k) % 2) px(end[0] - 3, end[1] - 2, '#ffffff', 7, 1)
     else px(end[0] - 1, end[1] - 2, '#c0caf5', 2, 1)
     // Navigation lights, blue and red like the real drone at night.
     if (k === 0 && frame % 6 < 3) px(end[0], end[1], '#7aa2f7', 2, 2)
@@ -285,7 +285,7 @@ onBeforeUnmount(() => {
   <div class="relative">
     <canvas
       ref="canvas"
-      class="pixelated block aspect-[256/152] w-full bg-[#16161e]"
+      class="pixelated block aspect-[184/126] w-full bg-[#16161e]"
       role="img"
       aria-label="Pixel-art room with my builds: a hovering rescue drone, a line-follower robot on its track, a desk where my AI agents work, a server rack and a trophy"
       @pointermove="onMove"
