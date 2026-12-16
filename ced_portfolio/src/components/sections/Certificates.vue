@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import SectionHeading from '../SectionHeading.vue'
-import lineFollowerCert from '../../assets/work/line-follower-cert.webp'
+import championPost from '../../assets/work/lf-champion-post.webp'
+import printer from '../../assets/work/repair/printer.webp'
+import desktop from '../../assets/work/repair/desktop.webp'
+import psu from '../../assets/work/repair/psu.webp'
+import avr from '../../assets/work/repair/avr.webp'
+import headset from '../../assets/work/repair/headset.webp'
+import headsetBoard from '../../assets/work/repair/headset-board.webp'
 import machineLearningFile from '../../assets/certificates/Machine_Learning_Using_Python.pdf?url'
 import genAiLiteracyFile from '../../assets/certificates/Generative_AI_Literacy.pdf?url'
 import cyberSecurityFile from '../../assets/certificates/Cyber_Security_Webinar.pdf?url'
@@ -19,6 +25,15 @@ const awards: Entry[] = [
   { title: '1st Place, Line Follower', issuer: 'Saint Paul University Philippines Regional Convention', medal: 'gold', rank: '1st' },
   { title: '2nd Place, Logic and Circuit Design', issuer: 'Regional Convention', medal: 'silver', rank: '2nd' },
   { title: 'Silver Medal, Breadboarding', issuer: 'Regional Breadboarding Competition', medal: 'silver', rank: 'Silver' }
+]
+
+const repairs = [
+  { src: printer, alt: 'An Epson EcoTank L3210 printer taken apart on a workbench', caption: 'Epson L3210 printer', w: 900, h: 676 },
+  { src: desktop, alt: 'An Acer desktop with its side panel off, showing the power supply and drive bays', caption: 'Acer desktop', w: 700, h: 700 },
+  { src: psu, alt: 'Checking the wiring around a 24 V power supply inside a cabinet, with a multimeter on the floor', caption: 'Power supply wiring', w: 700, h: 700 },
+  { src: avr, alt: 'A voltage regulator opened up, showing its transformer and control board', caption: 'Voltage regulator', w: 700, h: 700 },
+  { src: headset, alt: 'A gaming headset opened up with its LED and audio boards rewired', caption: 'Headset rewiring', w: 700, h: 700 },
+  { src: headsetBoard, alt: 'Close-up of fine wires soldered onto a headset’s audio board', caption: 'Headset board solder work', w: 700, h: 700 }
 ]
 
 const certificates: Entry[] = [
@@ -40,11 +55,12 @@ const certificates: Entry[] = [
 
     <div class="grid gap-10 md:grid-cols-12">
       <figure v-reveal class="md:col-span-5">
-        <img :src="lineFollowerCert" alt="Certificate for the champion autonomous line-follower, IT Convention Robotics Competition" width="675" height="430" loading="lazy" decoding="async" class="shot w-full" />
+        <img :src="championPost" alt="Cagayan State University ICpEP.SE chapter post congratulating Joseph Aspa, Jerome Pagaran and John Cedrick Unida, champions of Robotics Line Follower at the Regional ITE Convention 2026" width="900" height="900" loading="lazy" decoding="async" class="shot w-full" />
         <figcaption class="mt-4">
           <span class="inline-flex items-center gap-2  bg-[#f3dfb5] px-3 py-1 text-[12.5px] font-semibold text-[#b7791f]"><span aria-hidden="true">🏆</span> Champion</span>
-          <span class="display mt-2 block text-2xl text-ink">Autonomous Line-Follower</span>
-          <span class="mt-1 block text-[15px] text-muted">IT Convention Robotics Competition · August 2026</span>
+          <span class="display mt-2 block text-2xl text-ink">Robotics, Line Follower</span>
+          <span class="mt-1 block text-[15px] text-muted">ITE Regional Summit 2026 · Saint Paul University Philippines · 22 July 2026</span>
+          <span class="mt-1 block text-[15px] text-muted">With Joseph Aspa and Jerome Pagaran</span>
         </figcaption>
       </figure>
 
@@ -76,6 +92,21 @@ const certificates: Entry[] = [
               <a v-if="c.file" :href="c.file" target="_blank" rel="noopener noreferrer" class="link shrink-0 text-[15px] text-ink">
                 View PDF<span class="sr-only">: {{ c.title }} certificate (opens in a new tab)</span>
               </a>
+            </li>
+          </ul>
+        </section>
+
+        <section v-reveal="160" aria-labelledby="repairs-title">
+          <h3 id="repairs-title" class="border-b border-rule pb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Hands-on servicing</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-ink-2">The NC II in practice: printers, desktops, power supplies and small electronics I have opened up and worked on.</p>
+          <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <li v-for="r in repairs" :key="r.caption">
+              <figure>
+                <div class="aspect-square overflow-hidden border-2 border-ink bg-paper-2 shadow-[3px_3px_0_#1f1a17]">
+                  <img :src="r.src" :alt="r.alt" :width="r.w" :height="r.h" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+                </div>
+                <figcaption class="mt-2 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">{{ r.caption }}</figcaption>
+              </figure>
             </li>
           </ul>
         </section>

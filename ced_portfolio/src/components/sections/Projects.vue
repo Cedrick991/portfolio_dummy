@@ -8,6 +8,7 @@ import tomatoCad from '../../assets/work/tomato-cad.webp'
 import distill from '../../assets/work/distill-terminal.webp'
 import pulsePcb from '../../assets/work/pulse-pcb.webp'
 import atinaEnvelope from '../../assets/work/atina-envelope.webp'
+import retailerHome from '../../assets/work/retailer-home.webp'
 
 // The case studies above are left out of this list.
 const shownAbove = ['ced-agency', 'cedlms', 'line-follower', 'dsp-study-lab', 'sinagtala', 'drone-view']
@@ -22,6 +23,7 @@ const media: Record<string, { src: string; alt: string; w: number; h: number; vi
   'esp32-fc': { src: '/media/drone-bench-test.webp', video: '/media/drone-bench-test.mp4', alt: 'Clip of a drone bench test with the FlySky transmitter, propellers off', w: 480, h: 854 },
   bhms: { src: '/media/bhms-rooms.webp', video: '/media/bhms-rooms.mp4', alt: 'Clip of BHMS Rooms Management with the 3D house view and each room’s beds', w: 720, h: 406 },
   'survival-game': { src: '/media/godot-survival.webp', video: '/media/godot-survival.mp4', alt: 'Clip of the Godot survival game with hunger, stamina and thirst meters', w: 480, h: 854, contain: true },
+  'retailer-manager': { src: retailerHome, alt: 'Retailer Manager home screen with Inventory, Loans, Weekly Report, Monthly Report and Guide', w: 1200, h: 900 },
   'atina-gift': { src: atinaEnvelope, alt: 'Atina Gift opening screen: a red envelope with stamps and a ribbon, tap to open', w: 820, h: 615 }
 }
 

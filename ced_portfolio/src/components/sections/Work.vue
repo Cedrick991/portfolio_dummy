@@ -12,6 +12,7 @@ import connect from '../../assets/work/droneview-connect.webp'
 import cedai from '../../assets/work/cedlms-cedai.webp'
 import nanoRouting from '../../assets/work/lf-nano-routing.webp'
 import track from '../../assets/work/lf-track.webp'
+import championStage from '../../assets/work/lf-champion-stage.webp'
 import LoopVideo from '../media/LoopVideo.vue'
 
 interface Shot {
@@ -105,9 +106,9 @@ const studies: CaseStudy[] = [
   {
     id: 'line-follower',
     title: 'Line-follower robots',
-    context: 'Competition robotics · Champion, IT Convention 2026',
+    context: 'Competition robotics · Champion, ITE Regional Summit 2026',
     summary:
-      'Autonomous line-followers I designed, built and tuned on Arduino Nano and Teensy 4.0. They took first place at the IT Convention Robotics Competition and at the Saint Paul University Philippines regional convention.',
+      'Autonomous line-followers I designed, built and tuned on Arduino Nano and Teensy 4.0. With Joseph Aspa and Jerome Pagaran, I won the Robotics Line Follower championship at the 2026 Information Technology and Engineering Regional Summit, held at Saint Paul University Philippines.',
     points: [
       'Went from a breadboard prototype to a custom PCB and a 3D-printed chassis.',
       'PID steering smoothed by a Kalman filter, so the robot holds tight corners at full speed.',
@@ -118,10 +119,11 @@ const studies: CaseStudy[] = [
       { label: 'Try the tuning lab', href: '#lab' },
       { label: 'Read the code', href: 'https://github.com/Cedrick991/line_follower_code', external: true }
     ],
-    shot: { src: track, alt: 'A black-line practice track on a tiled floor', caption: 'A practice track, the champion certificate, and a board routed in KiCad.', w: 1000, h: 682 },
+    shot: { src: championStage, alt: 'Our team on stage at the ITE Regional Summit 2026 with the champion trophy, certificates and the ICpEP.SE Cagayan State University banner', caption: 'On stage as champions, with the certificate, a board routed in KiCad, and a practice track.', w: 1200, h: 930 },
     extras: [
-      { src: lineCert, alt: 'Certificate naming John Cedrick Unida champion of the autonomous line-follower competition', caption: 'Champion, August 2026', w: 675, h: 430, frame: 'print' },
-      { src: nanoRouting, alt: 'KiCad routing of a line-follower board for an Arduino Nano', caption: 'Nano board routing', w: 864, h: 687, frame: 'print' }
+      { src: lineCert, alt: 'Certificate naming John Cedrick Unida champion of the autonomous line-follower competition', caption: 'Champion, 22 July 2026', w: 675, h: 430, frame: 'print' },
+      { src: nanoRouting, alt: 'KiCad routing of a line-follower board for an Arduino Nano', caption: 'Nano board routing', w: 864, h: 687, frame: 'print' },
+      { src: track, alt: 'A black-line practice track on a tiled floor', caption: 'Practice track', w: 1000, h: 682 }
     ],
     sticker: 'Champion 2026'
   },

@@ -120,7 +120,7 @@ export const projects: Project[] = [
     id: 'line-follower',
     title: 'Line-Follower Robots',
     kind: 'Competition robotics',
-    status: 'Champion, IT Convention Robotics 2026',
+    status: 'Champion, ITE Regional Summit 2026',
     summary:
       'Autonomous line-followers I designed, built and tuned for competition, on Arduino Nano and Teensy 4.0.',
     highlights: [
@@ -304,8 +304,8 @@ export const projects: Project[] = [
     id: 'retailer-manager',
     title: 'Retailer Manager',
     kind: 'Inventory and sales',
-    summary: 'Inventory and sales management for local businesses, with clear stock tracking and daily workflows.',
-    highlights: [],
+    summary: 'An inventory and sales manager I built for my family’s store, so its records no longer live on paper.',
+    highlights: ['Products by category, money lent out to customers, and weekly and monthly sales and restock reports, with a built-in guide.'],
     categories: ['Web'],
     tech: [T.react, T.ts, T.express, T.prisma, T.mongo, T.redis]
   },
