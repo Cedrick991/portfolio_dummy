@@ -86,7 +86,7 @@ watch(menuOpen, (open) => {
     >
       <ul class="flex flex-col gap-2">
         <li v-for="(section, i) in sections" :key="section.id">
-          <a :href="`#${section.id}`" class="flex min-h-[52px] items-center gap-3 border-2 border-ink bg-card px-4 text-[15px] font-bold uppercase tracking-[0.05em] text-ink" @click="closeMenu"><span class="text-accent">{{ String(i + 1).padStart(2, '0') }}</span>{{ section.label }}</a>
+          <a :href="`#${section.id}`" class="flex min-h-[52px] items-center gap-3 border-2 border-ink bg-card px-4 text-[15px] font-bold uppercase tracking-[0.05em] text-ink" @click="closeMenu"><span class="text-accent" aria-hidden="true">▸</span>{{ section.label }}</a>
         </li>
       </ul>
       <div class="mt-6 flex flex-col gap-3">
