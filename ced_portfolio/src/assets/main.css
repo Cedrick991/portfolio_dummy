@@ -292,3 +292,17 @@ a.print:hover {
   }
   .reveal { opacity: 1; translate: none; }
 }
+
+/* Any picture or clip you can tap to see full size. */
+.zoom-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.zoom-btn > img,
+.zoom-btn > video { display: block; width: 100%; }
+.zoom-btn:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }

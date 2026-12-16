@@ -14,6 +14,8 @@ import nanoRouting from '../../assets/work/lf-nano-routing.webp'
 import track from '../../assets/work/lf-track.webp'
 import championStage from '../../assets/work/lf-champion-stage.webp'
 import LoopVideo from '../media/LoopVideo.vue'
+import ZoomBadge from '../media/ZoomBadge.vue'
+import { useLightbox } from '../../composables/useLightbox'
 
 interface Shot {
   src: string
@@ -42,6 +44,7 @@ interface CaseStudy {
 }
 
 // Real screenshots and photos only. Every claim here is in my resume or the project's own code.
+const { open } = useLightbox()
 const agency = {
   title: 'Ced Agency',
   context: 'Personal project · Windows desktop app',
@@ -98,7 +101,7 @@ const studies: CaseStudy[] = [
     shot: { src: droneNight, alt: 'Sinagtala rescue drone at night with blue and red lights', caption: 'The drone at night, a thermal alert in Drone View, and a motor test on the floor.', w: 1600, h: 720 },
     extras: [
       { src: thermal, alt: 'Drone View thermal view with a person detected badge', caption: 'Thermal view', w: 1400, h: 639, frame: 'print' },
-      { src: '/media/drone-motor-test.mp4', video: '/media/drone-motor-test.mp4', alt: 'Clip of the drone motors and propellers spinning on the floor', caption: 'Motor test', w: 480, h: 854, frame: 'phone' },
+      { src: '/media/drone-motor-test.mp4', video: '/media/drone-motor-test.mp4', alt: 'Clip of the drone motors and propellers spinning on the floor', caption: 'Motor test', w: 576, h: 1024, frame: 'phone' },
       { src: connect, alt: 'Drone View screen for joining the drone’s own Wi-Fi network', caption: 'Joining the drone hotspot', w: 1400, h: 639, frame: 'print' }
     ],
     sticker: 'No cell signal needed'
@@ -164,7 +167,10 @@ const studies: CaseStudy[] = [
       <figure v-reveal class="relative">
                         <div class="window relative">
           <div class="window-bar"><i></i><i></i><i></i><span class="ml-3">Ced Agency · Office</span></div>
-          <img :src="agency.main.src" :alt="agency.main.alt" :width="agency.main.w" :height="agency.main.h" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" :aria-label="`View larger: ${agency.main.alt}`" @click="open({ src: agency.main.src, alt: agency.main.alt, caption: agency.main.caption }, $event)">
+            <img :src="agency.main.src" :alt="agency.main.alt" :width="agency.main.w" :height="agency.main.h" loading="lazy" decoding="async" />
+            <ZoomBadge />
+          </button>
         </div>
         <figcaption class="mt-3 text-[14px] text-muted">{{ agency.main.caption }}</figcaption>
       </figure>
@@ -193,7 +199,10 @@ const studies: CaseStudy[] = [
         <figure v-for="(shot, i) in agency.side" :key="shot.src" v-reveal="i * 80">
           <div class="window transition-transform duration-500 hover:-translate-y-1">
             <div class="window-bar"><i></i><i></i><i></i><span class="ml-3">Ced Agency · {{ i === 0 ? 'AI Lab' : 'PCB studio' }}</span></div>
-            <img :src="shot.src" :alt="shot.alt" :width="shot.w" :height="shot.h" loading="lazy" decoding="async" />
+            <button type="button" class="zoom-btn" :aria-label="`View larger: ${shot.alt}`" @click="open({ src: shot.src, alt: shot.alt, caption: shot.caption }, $event)">
+              <img :src="shot.src" :alt="shot.alt" :width="shot.w" :height="shot.h" loading="lazy" decoding="async" />
+              <ZoomBadge />
+            </button>
           </div>
           <figcaption class="mt-3 text-[14px] text-muted">{{ shot.caption }}</figcaption>
         </figure>
@@ -211,7 +220,10 @@ const studies: CaseStudy[] = [
       <figure v-reveal class="relative md:col-span-7" :class="i % 2 === 1 ? 'md:order-2' : ''">
                 <div :class="study.shot.app ? 'window relative' : 'print relative shadow-[4px_4px_0_0_#1f1a17]'">
           <div v-if="study.shot.app" class="window-bar"><i></i><i></i><i></i><span class="ml-3">{{ study.shot.app }}</span></div>
-          <img :src="study.shot.src" :alt="study.shot.alt" :width="study.shot.w" :height="study.shot.h" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" :aria-label="`View larger: ${study.shot.alt}`" @click="open({ src: study.shot.src, alt: study.shot.alt, caption: study.shot.caption }, $event)">
+            <img :src="study.shot.src" :alt="study.shot.alt" :width="study.shot.w" :height="study.shot.h" loading="lazy" decoding="async" />
+            <ZoomBadge />
+          </button>
         </div>
         <figcaption class="mt-3 text-[14px] text-muted">{{ study.shot.caption }}</figcaption>
 
@@ -219,11 +231,14 @@ const studies: CaseStudy[] = [
           <figure
             v-for="ex in study.extras"
             :key="ex.src"
-            :class="ex.frame === 'phone' && ex.h > ex.w ? 'w-[30%] max-w-[160px] shrink-0' : 'min-w-0 flex-1'"
+            :class="ex.frame === 'phone' && ex.h > ex.w ? 'w-[36%] max-w-[210px] shrink-0' : 'min-w-0 flex-1'"
           >
             <div :class="ex.frame === 'phone' ? 'phone' : 'print'">
-              <LoopVideo v-if="ex.video" :src="ex.video" :poster="ex.video.replace('.mp4', '.webp')" :label="ex.alt" :width="ex.w" :height="ex.h" class="aspect-[9/16] object-cover" />
-              <img v-else :src="ex.src" :alt="ex.alt" :width="ex.w" :height="ex.h" loading="lazy" decoding="async" />
+              <button type="button" class="zoom-btn" :aria-label="`View larger: ${ex.alt}`" @click="open({ src: ex.video ? ex.video.replace('.mp4', '.webp') : ex.src, video: ex.video, alt: ex.alt, caption: ex.caption }, $event)">
+                <LoopVideo v-if="ex.video" :src="ex.video" :poster="ex.video.replace('.mp4', '.webp')" :label="ex.alt" :width="ex.w" :height="ex.h" class="aspect-[9/16] object-cover" />
+                <img v-else :src="ex.src" :alt="ex.alt" :width="ex.w" :height="ex.h" loading="lazy" decoding="async" />
+                <ZoomBadge />
+              </button>
             </div>
             <figcaption v-if="ex.caption" class="mt-2 text-[13px] leading-snug text-muted">{{ ex.caption }}</figcaption>
           </figure>

@@ -10,6 +10,7 @@ import Certificates from './components/sections/Certificates.vue'
 import Skills from './components/sections/Skills.vue'
 import AboutMe from './components/sections/AboutMe.vue'
 import Contact from './components/sections/Contact.vue'
+import Lightbox from './components/media/Lightbox.vue'
 import { profile } from './data/profile'
 
 const year = new Date().getFullYear()
@@ -34,6 +35,8 @@ const pad = 'mx-auto max-w-6xl px-4 py-20 sm:px-5 md:px-8 md:py-24'
       <section id="about" class="scroll-mt-16 border-b-2 border-ink"><div :class="pad"><AboutMe /></div></section>
       <section id="contact" class="scroll-mt-16 bg-paper-2 bg-grid"><div :class="pad"><Contact /></div></section>
     </main>
+
+    <Lightbox />
 
     <footer class="border-t-2 border-ink bg-ink font-mono">
       <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-[12.5px] uppercase tracking-[0.05em] text-[#d9cfbd] sm:flex-row sm:justify-between sm:px-5 md:px-8">

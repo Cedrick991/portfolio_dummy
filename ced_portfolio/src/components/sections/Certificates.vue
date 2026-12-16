@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ZoomBadge from '../media/ZoomBadge.vue'
+import { useLightbox } from '../../composables/useLightbox'
 import SectionHeading from '../SectionHeading.vue'
 import championPost from '../../assets/work/lf-champion-post.webp'
 import printer from '../../assets/work/repair/printer.webp'
@@ -54,6 +56,8 @@ const certificates: Entry[] = [
   { title: 'Generative AI Literacy', issuer: 'Simplilearn SkillUP', date: '19 October 2026', file: genAiLiteracyFile },
   { title: 'Cyber Security Webinar', issuer: 'CSU Carig, College of Information and Computing Sciences', date: '10 April 2026', file: cyberSecurityFile }
 ]
+
+const { open } = useLightbox()
 </script>
 
 <template>
@@ -113,9 +117,10 @@ const certificates: Entry[] = [
           <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <li v-for="r in repairs" :key="r.caption">
               <figure>
-                <div class="aspect-square overflow-hidden border-2 border-ink bg-paper-2 shadow-[3px_3px_0_#1f1a17]">
+                <button type="button" class="zoom-btn aspect-square overflow-hidden border-2 border-ink bg-paper-2 shadow-[3px_3px_0_#1f1a17]" :aria-label="`View larger: ${r.alt}`" @click="open({ src: r.src, alt: r.alt, caption: r.caption }, $event)">
                   <img :src="r.src" :alt="r.alt" :width="r.w" :height="r.h" loading="lazy" decoding="async" class="h-full w-full object-cover" />
-                </div>
+                  <ZoomBadge />
+                </button>
                 <figcaption class="mt-2 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">{{ r.caption }}</figcaption>
               </figure>
             </li>

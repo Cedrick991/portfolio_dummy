@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 import SectionHeading from '../SectionHeading.vue'
 import LatestRepos from './LatestRepos.vue'
 import LoopVideo from '../media/LoopVideo.vue'
+import ZoomBadge from '../media/ZoomBadge.vue'
+import { useLightbox } from '../../composables/useLightbox'
 import { categories, practiceRepos, projects, type Category } from '../../data/projects'
 import plantModel from '../../assets/work/plant-model.webp'
 import distill from '../../assets/work/distill-terminal.webp'
@@ -18,16 +20,23 @@ const shownAbove = ['ced-agency', 'cedlms', 'line-follower', 'dsp-study-lab', 's
 // until I send a photo, so no card has an empty picture slot.
 const media: Record<string, { src: string; alt: string; w: number; h: number; video?: string; contain?: boolean }> = {
   pulse: { src: pulsePcb, alt: 'Render of the Pulse v4 energy-monitor circuit board', w: 866, h: 586 },
-  'tomato-scanner': { src: '/media/tomato-scanner.webp', video: '/media/tomato-scanner.mp4', alt: 'Clip of the tomato scanner: six tomatoes in their cups, then the LCD scanning each one and showing the result', w: 480, h: 854 },
-  'paper-plastic': { src: '/media/bottle-classifier.webp', video: '/media/bottle-classifier.mp4', alt: 'Clip of the model labelling a plastic bottle live from a webcam', w: 480, h: 854 },
+  'tomato-scanner': { src: '/media/tomato-scanner.webp', video: '/media/tomato-scanner.mp4', alt: 'Clip of the tomato scanner: six tomatoes in their cups, then the LCD scanning each one and showing the result', w: 576, h: 1024 },
+  'paper-plastic': { src: '/media/bottle-classifier.webp', video: '/media/bottle-classifier.mp4', alt: 'Clip of the model labelling a plastic bottle live from a webcam', w: 720, h: 1280 },
   'qwen-distill': { src: distill, alt: 'Terminal running the distillation script', w: 1400, h: 1050 },
-  'esp32-fc': { src: '/media/drone-bench-test.webp', video: '/media/drone-bench-test.mp4', alt: 'Clip of a drone bench test with the FlySky transmitter, propellers off', w: 480, h: 854 },
-  bhms: { src: '/media/bhms-rooms.webp', video: '/media/bhms-rooms.mp4', alt: 'Clip of BHMS Rooms Management with the 3D house view and each room’s beds', w: 720, h: 406 },
-  'survival-game': { src: '/media/godot-survival.webp', video: '/media/godot-survival.mp4', alt: 'Clip of the Godot survival game with hunger, stamina and thirst meters', w: 480, h: 854, contain: true },
+  'esp32-fc': { src: '/media/drone-bench-test.webp', video: '/media/drone-bench-test.mp4', alt: 'Clip of a drone bench test with the FlySky transmitter, propellers off', w: 576, h: 1024 },
+  bhms: { src: '/media/bhms-rooms.webp', video: '/media/bhms-rooms.mp4', alt: 'Clip of BHMS Rooms Management with the 3D house view and each room’s beds', w: 1280, h: 720 },
+  'survival-game': { src: '/media/godot-survival.webp', video: '/media/godot-survival.mp4', alt: 'Clip of the Godot survival game with hunger, stamina and thirst meters', w: 576, h: 1024 },
   'plant-watering': { src: plantModel, alt: '3D model of the planter: three pots with moisture sensors, pumps, a water tank, solar panels and the controller box', w: 872, h: 654 },
   'retailer-manager': { src: retailerHome, alt: 'Retailer Manager home screen with Inventory, Loans, Weekly Report, Monthly Report and Guide', w: 1200, h: 900 },
   simmer: { src: simmerScreens, alt: 'Two Simmer screens: the home screen with Add a recipe, Favorites, All recipes and Settings, and the Add a recipe form with voice dictation', w: 1200, h: 900 },
   'atina-gift': { src: atinaEnvelope, alt: 'Atina Gift opening screen: a red envelope with stamps and a ribbon, tap to open', w: 820, h: 615 }
+}
+
+const { open } = useLightbox()
+// True when the picture is close enough to 4:3 to fill the card without losing anything.
+const fits = (id: string) => {
+  const m = media[id]
+  return !!m && Math.abs(m.w / m.h - 4 / 3) < 0.06
 }
 
 const rest = projects.filter((p) => !shownAbove.includes(p.id))
@@ -77,10 +86,19 @@ const showPractice = ref(false)
           <span class="truncate">{{ p.categories.join(' · ') }}</span>
           <span v-if="p.status" class="chip is-green !py-0.5 !text-[10.5px]">{{ p.status }}</span>
         </div>
-        <div v-if="media[p.id]" class="relative aspect-[4/3] overflow-hidden border-b-2 border-ink" :class="media[p.id]!.contain ? 'bg-ink' : 'bg-paper-2'">
-          <LoopVideo v-if="media[p.id]!.video" :src="media[p.id]!.video!" :poster="media[p.id]!.src" :label="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" class="h-full w-full" :class="media[p.id]!.contain ? 'object-contain' : 'object-cover'" />
-          <img v-else :src="media[p.id]!.src" :alt="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-        </div>
+        <button
+          v-if="media[p.id]"
+          type="button"
+          class="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden border-b-2 border-ink bg-ink"
+          :aria-label="`View larger: ${media[p.id]!.alt}`"
+          @click="open({ src: media[p.id]!.src, video: media[p.id]!.video, alt: media[p.id]!.alt, caption: p.title }, $event)"
+        >
+          <!-- Pictures that are not 4:3 sit whole on a blurred copy of themselves, so nothing is cut off. -->
+          <img v-if="!fits(p.id)" :src="media[p.id]!.src" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl" />
+          <LoopVideo v-if="media[p.id]!.video" :src="media[p.id]!.video!" :poster="media[p.id]!.src" :label="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" class="relative h-full w-full" :class="fits(p.id) ? 'object-cover' : 'object-contain'" />
+          <img v-else :src="media[p.id]!.src" :alt="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" loading="lazy" decoding="async" class="relative h-full w-full" :class="fits(p.id) ? 'object-cover' : 'object-contain'" />
+          <ZoomBadge />
+        </button>
         <div class="flex flex-1 flex-col p-5">
           <p class="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-accent">{{ p.kind }}</p>
           <h3 class="display mt-1.5 text-[1.35rem] leading-tight text-ink">{{ p.title }}</h3>
