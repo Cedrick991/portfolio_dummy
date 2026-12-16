@@ -5,6 +5,7 @@ import LatestRepos from './LatestRepos.vue'
 import LoopVideo from '../media/LoopVideo.vue'
 import { categories, practiceRepos, projects, type Category } from '../../data/projects'
 import tomatoCad from '../../assets/work/tomato-cad.webp'
+import plantModel from '../../assets/work/plant-model.webp'
 import distill from '../../assets/work/distill-terminal.webp'
 import pulsePcb from '../../assets/work/pulse-pcb.webp'
 import atinaEnvelope from '../../assets/work/atina-envelope.webp'
@@ -23,6 +24,7 @@ const media: Record<string, { src: string; alt: string; w: number; h: number; vi
   'esp32-fc': { src: '/media/drone-bench-test.webp', video: '/media/drone-bench-test.mp4', alt: 'Clip of a drone bench test with the FlySky transmitter, propellers off', w: 480, h: 854 },
   bhms: { src: '/media/bhms-rooms.webp', video: '/media/bhms-rooms.mp4', alt: 'Clip of BHMS Rooms Management with the 3D house view and each room’s beds', w: 720, h: 406 },
   'survival-game': { src: '/media/godot-survival.webp', video: '/media/godot-survival.mp4', alt: 'Clip of the Godot survival game with hunger, stamina and thirst meters', w: 480, h: 854, contain: true },
+  'plant-watering': { src: plantModel, alt: '3D model of the planter: three pots with moisture sensors, pumps, a water tank, solar panels and the controller box', w: 872, h: 654 },
   'retailer-manager': { src: retailerHome, alt: 'Retailer Manager home screen with Inventory, Loans, Weekly Report, Monthly Report and Guide', w: 1200, h: 900 },
   'atina-gift': { src: atinaEnvelope, alt: 'Atina Gift opening screen: a red envelope with stamps and a ribbon, tap to open', w: 820, h: 615 }
 }

@@ -7,6 +7,10 @@ import psu from '../../assets/work/repair/psu.webp'
 import avr from '../../assets/work/repair/avr.webp'
 import headset from '../../assets/work/repair/headset.webp'
 import headsetBoard from '../../assets/work/repair/headset-board.webp'
+import buck from '../../assets/work/repair/buck.webp'
+import mouse from '../../assets/work/repair/mouse.webp'
+import labCabling from '../../assets/work/repair/lab-cabling.webp'
+import regconMedal from '../../assets/work/regcon-medal.webp'
 import machineLearningFile from '../../assets/certificates/Machine_Learning_Using_Python.pdf?url'
 import genAiLiteracyFile from '../../assets/certificates/Generative_AI_Literacy.pdf?url'
 import cyberSecurityFile from '../../assets/certificates/Cyber_Security_Webinar.pdf?url'
@@ -22,7 +26,7 @@ interface Entry {
 }
 
 const awards: Entry[] = [
-  { title: '1st Place, Line Follower', issuer: 'Saint Paul University Philippines Regional Convention', medal: 'gold', rank: '1st' },
+  { title: '1st Place, Line Follower', issuer: 'ICpEP.SE Regional Convention 2025, Saint Paul University Philippines', medal: 'gold', rank: '1st' },
   { title: '2nd Place, Logic and Circuit Design', issuer: 'Regional Convention', medal: 'silver', rank: '2nd' },
   { title: 'Silver Medal, Breadboarding', issuer: 'Regional Breadboarding Competition', medal: 'silver', rank: 'Silver' }
 ]
@@ -33,7 +37,10 @@ const repairs = [
   { src: psu, alt: 'Checking the wiring around a 24 V power supply inside a cabinet, with a multimeter on the floor', caption: 'Power supply wiring', w: 700, h: 700 },
   { src: avr, alt: 'A voltage regulator opened up, showing its transformer and control board', caption: 'Voltage regulator', w: 700, h: 700 },
   { src: headset, alt: 'A gaming headset opened up with its LED and audio boards rewired', caption: 'Headset rewiring', w: 700, h: 700 },
-  { src: headsetBoard, alt: 'Close-up of fine wires soldered onto a headset’s audio board', caption: 'Headset board solder work', w: 700, h: 700 }
+  { src: headsetBoard, alt: 'Close-up of fine wires soldered onto a headset’s audio board', caption: 'Headset board solder work', w: 700, h: 700 },
+  { src: mouse, alt: 'A wireless mouse’s circuit board taken out of its shell, with its battery still connected', caption: 'Wireless mouse board', w: 700, h: 700 },
+  { src: buck, alt: 'A buck converter wired to a pack of three 18650 cells, with multimeter probes on the bench', caption: 'Buck converter test', w: 780, h: 648 },
+  { src: labCabling, alt: 'Tidied and bundled cables behind two lab workstations', caption: 'Lab workstation cabling', w: 700, h: 700 }
 ]
 
 const certificates: Entry[] = [
@@ -67,6 +74,10 @@ const certificates: Entry[] = [
       <div class="flex flex-col gap-12 md:col-span-7">
         <section v-reveal="60" aria-labelledby="awards-title">
           <h3 id="awards-title" class="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">More podiums</h3>
+          <figure class="mt-4 flex items-center gap-4">
+            <img :src="regconMedal" alt="My ICpEP medal from the 2025 Regional Convention, held in my hand" width="800" height="800" loading="lazy" decoding="async" class="h-24 w-24 shrink-0 border-2 border-ink object-cover shadow-[3px_3px_0_#1f1a17]" />
+            <figcaption class="text-[15px] leading-relaxed text-ink-2">My medal from the ICpEP.SE Regional Convention 2025 at Saint Paul University Philippines, a year before the summit championship.</figcaption>
+          </figure>
           <ul class="mt-4 grid gap-3 sm:grid-cols-3">
             <li v-for="a in awards" :key="a.title" class="ring-glow flex flex-col rounded-2xl border-2 border-rule bg-card p-4 transition-transform hover:-translate-y-1">
               <span
@@ -98,7 +109,7 @@ const certificates: Entry[] = [
 
         <section v-reveal="160" aria-labelledby="repairs-title">
           <h3 id="repairs-title" class="border-b border-rule pb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Hands-on servicing</h3>
-          <p class="mt-3 text-[15px] leading-relaxed text-ink-2">The NC II in practice: printers, desktops, power supplies and small electronics I have opened up and worked on.</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-ink-2">The NC II in practice: printers, desktops, power supplies, lab cabling and small electronics I have opened up and worked on.</p>
           <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <li v-for="r in repairs" :key="r.caption">
               <figure>
