@@ -93,6 +93,7 @@ input:focus-visible {
   translate: none;
 }
 
+@layer components {
 /* ---------- Workbench look: prints, tape, stickers, stamps ---------- */
 
 /* A photo printed on paper and pinned to the page. --r sets its tilt. */
@@ -216,6 +217,8 @@ input:focus-visible {
   box-shadow: inset 0 0 0 1.5px #3a342c, 0 30px 60px -28px rgba(0, 0, 0, 0.7);
 }
 .phone > img, .phone > video { border-radius: 20px; display: block; width: 100%; }
+
+}
 
 @media (prefers-reduced-motion: reduce) {
   .spin-slow, .marquee-track { animation: none !important; }
