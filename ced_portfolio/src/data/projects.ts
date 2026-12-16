@@ -368,7 +368,29 @@ export const projects: Project[] = [
     highlights: [],
     categories: ['Web'],
     tech: [T.react, T.ts, T.vite],
+    demo: { label: 'Live site', href: 'https://happy-bday-teal-eight.vercel.app/' },
     repo: gh('AtinaGift_Proj')
+  },
+  {
+    id: 'bhms',
+    title: 'BHMS',
+    kind: 'Boarding house management',
+    status: 'In progress',
+    summary:
+      'A boarding house manager for rooms, beds, tenancies, invoices, charges and payments, with a 3D view of the house.',
+    highlights: ['Rooms Management shows every room in 3D next to its beds, so assigning a tenant to a vacant bed takes one click.'],
+    categories: ['Web'],
+    tech: [T.vue, T.ts, T.vite],
+    repo: gh('bhns_web')
+  },
+  {
+    id: 'survival-game',
+    title: 'Survival Game',
+    kind: 'Game in Godot',
+    summary: 'A survival game I am building in Godot, with hunger, stamina and thirst meters that drain as you play.',
+    highlights: [],
+    categories: ['Desktop'],
+    tech: [tech('Godot', 'godot')]
   }
 ]
 
@@ -392,7 +414,6 @@ export const practiceRepos: PracticeRepo[] = [
   { title: 'Python and Data Analysis', note: 'Python fundamentals and data analysis practice.', repo: 'Python-Data-Analyst-essentials-and-Python-Fundamentals', tags: ['Python'] },
   { title: 'Rust Fundamentals', note: 'Practice covering core Rust concepts.', repo: 'rust_fundamentals', tags: ['Rust'] },
   { title: 'Voice Changer', note: 'A Tauri desktop app around an RVC voice-conversion engine.', repo: 'voice_changer', tags: ['Tauri', 'Python'] },
-  { title: 'Boarding House System', note: 'Boarding house management, client and server.', repo: 'bhns_web', tags: ['Web'] },
   { title: 'AlphaCentauri', note: 'A Django backend with an accounts module.', repo: 'AlphaCentauri', tags: ['Django'] },
   { title: 'Designs', note: 'Retro UI design experiments.', repo: 'designs', tags: ['Design'] }
 ]

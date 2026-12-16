@@ -7,19 +7,22 @@ import { categories, practiceRepos, projects, type Category } from '../../data/p
 import tomatoCad from '../../assets/work/tomato-cad.webp'
 import distill from '../../assets/work/distill-terminal.webp'
 import pulsePcb from '../../assets/work/pulse-pcb.webp'
-import droneBench from '../../assets/work/drone-bench.webp'
+import atinaEnvelope from '../../assets/work/atina-envelope.webp'
 
 // The case studies above are left out of this list.
 const shownAbove = ['ced-agency', 'cedlms', 'line-follower', 'dsp-study-lab', 'sinagtala', 'drone-view']
 
 // Real pictures for the projects that have them. The rest show text only
 // until I send a photo, so no card has an empty picture slot.
-const media: Record<string, { src: string; alt: string; w: number; h: number; video?: string }> = {
+const media: Record<string, { src: string; alt: string; w: number; h: number; video?: string; contain?: boolean }> = {
   pulse: { src: pulsePcb, alt: 'Render of the Pulse v4 energy-monitor circuit board', w: 866, h: 586 },
   'tomato-scanner': { src: tomatoCad, alt: 'Exploded CAD drawing of the tomato scanner enclosure', w: 1000, h: 1189 },
   'paper-plastic': { src: '/media/bottle-classifier.webp', video: '/media/bottle-classifier.mp4', alt: 'Clip of the model labelling a plastic bottle live from a webcam', w: 480, h: 854 },
   'qwen-distill': { src: distill, alt: 'Terminal running the distillation script', w: 1400, h: 1050 },
-  'esp32-fc': { src: droneBench, alt: 'The Sinagtala drone, which flies on this firmware, on the bench', w: 576, h: 1024 }
+  'esp32-fc': { src: '/media/drone-bench-test.webp', video: '/media/drone-bench-test.mp4', alt: 'Clip of a drone bench test with the FlySky transmitter, propellers off', w: 480, h: 854 },
+  bhms: { src: '/media/bhms-rooms.webp', video: '/media/bhms-rooms.mp4', alt: 'Clip of BHMS Rooms Management with the 3D house view and each room’s beds', w: 720, h: 406 },
+  'survival-game': { src: '/media/godot-survival.webp', video: '/media/godot-survival.mp4', alt: 'Clip of the Godot survival game with hunger, stamina and thirst meters', w: 480, h: 854, contain: true },
+  'atina-gift': { src: atinaEnvelope, alt: 'Atina Gift opening screen: a red envelope with stamps and a ribbon, tap to open', w: 820, h: 615 }
 }
 
 const rest = projects.filter((p) => !shownAbove.includes(p.id))
@@ -69,8 +72,8 @@ const showPractice = ref(false)
           <span class="truncate">{{ p.categories.join(' · ') }}</span>
           <span v-if="p.status" class="chip is-green !py-0.5 !text-[10.5px]">{{ p.status }}</span>
         </div>
-        <div v-if="media[p.id]" class="relative aspect-[4/3] overflow-hidden border-b-2 border-ink bg-paper-2">
-          <LoopVideo v-if="media[p.id]!.video" :src="media[p.id]!.video!" :poster="media[p.id]!.src" :label="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" class="h-full w-full object-cover" />
+        <div v-if="media[p.id]" class="relative aspect-[4/3] overflow-hidden border-b-2 border-ink" :class="media[p.id]!.contain ? 'bg-ink' : 'bg-paper-2'">
+          <LoopVideo v-if="media[p.id]!.video" :src="media[p.id]!.video!" :poster="media[p.id]!.src" :label="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" class="h-full w-full" :class="media[p.id]!.contain ? 'object-contain' : 'object-cover'" />
           <img v-else :src="media[p.id]!.src" :alt="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
         </div>
         <div class="flex flex-1 flex-col p-5">
