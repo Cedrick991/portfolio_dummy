@@ -54,7 +54,7 @@ watch(menuOpen, (open) => {
         <a
           :href="profile.resume"
           :download="profile.resumeFileName"
-          class="hidden min-h-[40px] items-center rounded-full border border-ink px-4 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-paper sm:inline-flex"
+          class="hidden min-h-[40px] items-center rounded-lg bg-accent px-4 text-[14px] font-semibold text-white transition-colors hover:bg-accent-dark sm:inline-flex"
         >Download CV</a>
         <button
           type="button"
@@ -74,7 +74,7 @@ watch(menuOpen, (open) => {
     >
       <ul class="flex flex-col">
         <li v-for="section in sections" :key="section.id" class="border-b border-rule">
-          <a :href="`#${section.id}`" class="display flex min-h-[60px] items-center text-3xl text-ink" @click="closeMenu">{{ section.label }}</a>
+          <a :href="`#${section.id}`" class="display flex min-h-[56px] items-center text-2xl text-ink" @click="closeMenu">{{ section.label }}</a>
         </li>
       </ul>
       <div class="mt-8 flex flex-col gap-3 text-[16px]">

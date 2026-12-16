@@ -155,38 +155,39 @@ const studies: CaseStudy[] = [
 
     <!-- Ced Agency gets the most room: it is the biggest thing I've built. -->
     <article id="ced-agency" class="scroll-mt-24">
-      <figure v-reveal class="relative">
-        <div class="print" style="--r: -0.8deg">
-          <span class="tape" style="--t: -2deg"></span>
+      <figure v-reveal>
+        <div class="print">
           <img :src="agency.main.src" :alt="agency.main.alt" :width="agency.main.w" :height="agency.main.h" loading="lazy" decoding="async" />
         </div>
-        <span class="sticker is-ink absolute -left-2 -top-4 z-10 md:-left-5" style="--s: -5deg">The biggest thing I've built</span>
-        <figcaption class="mt-4 text-[14px] text-muted">{{ agency.main.caption }}</figcaption>
+        <figcaption class="mt-3 text-[14px] text-muted">{{ agency.main.caption }}</figcaption>
       </figure>
 
-      <div class="mt-14 grid gap-10 md:grid-cols-12">
+      <div class="mt-12 grid gap-10 md:grid-cols-12">
         <div v-reveal class="md:col-span-5">
-          <p class="text-[14px] font-semibold uppercase tracking-[0.08em] text-copper">{{ agency.context }}</p>
-          <h3 class="display mt-3 text-[2.6rem] leading-none text-ink md:text-[3.4rem]">{{ agency.title }}</h3>
-          <p class="mt-5 text-[17px] leading-relaxed text-ink-2">{{ agency.summary }}</p>
+          <p class="flex flex-wrap items-center gap-3">
+            <span class="text-[13px] font-semibold uppercase tracking-[0.1em] text-accent">{{ agency.context }}</span>
+            <span class="sticker">Biggest build</span>
+          </p>
+          <h3 class="display mt-3 text-[2rem] leading-[1.1] text-ink md:text-[2.5rem]">{{ agency.title }}</h3>
+          <p class="mt-4 text-[17px] leading-relaxed text-ink-2">{{ agency.summary }}</p>
           <p class="mt-6 flex flex-wrap gap-2">
-            <span v-for="t in agency.stack.split(', ')" :key="t" class="rounded-full border-[1.5px] border-ink bg-card px-3 py-1 text-[13px] font-medium text-ink">{{ t }}</span>
+            <span v-for="t in agency.stack.split(', ')" :key="t" class="rounded-md border border-rule bg-paper-2 px-2.5 py-1 text-[13px] text-ink-2">{{ t }}</span>
           </p>
         </div>
-        <ol v-reveal="80" class="flex flex-col gap-3 md:col-span-7 md:pt-2">
+        <ol v-reveal="80" class="flex flex-col gap-3 md:col-span-7 md:pt-1">
           <li v-for="(point, n) in agency.points" :key="point" class="flex gap-4 rounded-xl border border-rule bg-card p-4 text-[16px] leading-relaxed text-ink-2">
-            <span class="display shrink-0 text-[1.6rem] leading-none text-copper">{{ String(n + 1).padStart(2, '0') }}</span>
+            <span class="shrink-0 pt-0.5 text-[14px] font-semibold tabular-nums text-accent">{{ String(n + 1).padStart(2, '0') }}</span>
             <span>{{ point }}</span>
           </li>
         </ol>
       </div>
 
-      <div class="mt-14 grid gap-10 sm:grid-cols-2">
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
         <figure v-for="(shot, i) in agency.side" :key="shot.src" v-reveal="i * 80">
-          <div class="print" :style="{ '--r': i ? '1.4deg' : '-1.2deg' }">
+          <div class="print">
             <img :src="shot.src" :alt="shot.alt" :width="shot.w" :height="shot.h" loading="lazy" decoding="async" />
           </div>
-          <figcaption class="mt-4 text-[14px] text-muted">{{ shot.caption }}</figcaption>
+          <figcaption class="mt-3 text-[14px] text-muted">{{ shot.caption }}</figcaption>
         </figure>
       </div>
     </article>
@@ -195,55 +196,56 @@ const studies: CaseStudy[] = [
       v-for="(study, i) in studies"
       :id="study.id"
       :key="study.id"
-      class="relative mt-24 grid scroll-mt-24 items-start gap-10 border-t-[1.5px] border-dashed border-rule pt-16 md:mt-28 md:grid-cols-12 md:gap-12"
+      class="relative mt-20 grid scroll-mt-24 items-start gap-10 border-t border-rule pt-16 md:mt-24 md:grid-cols-12 md:gap-12"
     >
       <span v-for="a in study.anchors ?? []" :id="a" :key="a" class="absolute -top-24" aria-hidden="true"></span>
 
       <figure v-reveal class="md:col-span-7" :class="i % 2 === 1 ? 'md:order-2' : ''">
-        <div class="relative">
-          <div class="print" :style="{ '--r': i % 2 ? '1.2deg' : '-1.2deg' }">
-            <span class="tape" :style="{ '--t': i % 2 ? '3deg' : '-3deg' }"></span>
-            <img :src="study.shot.src" :alt="study.shot.alt" :width="study.shot.w" :height="study.shot.h" loading="lazy" decoding="async" />
-          </div>
-          <span v-if="study.sticker" class="sticker absolute -right-2 -top-4 z-10" style="--s: 4deg">{{ study.sticker }}</span>
+        <div class="print">
+          <img :src="study.shot.src" :alt="study.shot.alt" :width="study.shot.w" :height="study.shot.h" loading="lazy" decoding="async" />
         </div>
+        <figcaption class="mt-3 text-[14px] text-muted">{{ study.shot.caption }}</figcaption>
 
-        <!-- Smaller prints and phones tucked over the bottom edge. -->
-        <div v-if="study.extras?.length" class="relative z-10 -mt-10 flex items-end justify-end gap-3 pr-2 sm:-mt-16 sm:gap-5">
-          <div
-            v-for="(ex, n) in study.extras"
+        <div v-if="study.extras?.length" class="mt-5 flex items-start gap-4">
+          <figure
+            v-for="ex in study.extras"
             :key="ex.src"
-            :class="[ex.frame === 'phone' ? 'phone w-[27%] max-w-[170px]' : 'print w-[38%] !p-1.5', ex.frame === 'phone' && ex.w > ex.h ? '!w-[42%]' : '']"
-            :style="{ '--r': ['-4deg', '3deg', '-2deg'][n], transform: ex.frame === 'phone' ? `rotate(${['-4deg', '3deg', '-2deg'][n]})` : undefined }"
+            :class="ex.frame === 'phone' && ex.h > ex.w ? 'w-[30%] max-w-[160px] shrink-0' : 'min-w-0 flex-1'"
           >
-            <LoopVideo v-if="ex.video" :src="ex.video" :poster="ex.video.replace('.mp4', '.webp')" :label="ex.alt" :width="ex.w" :height="ex.h" class="aspect-[9/16] object-cover" />
-            <img v-else :src="ex.src" :alt="ex.alt" :width="ex.w" :height="ex.h" loading="lazy" decoding="async" />
-          </div>
+            <div :class="ex.frame === 'phone' ? 'phone' : 'print'">
+              <LoopVideo v-if="ex.video" :src="ex.video" :poster="ex.video.replace('.mp4', '.webp')" :label="ex.alt" :width="ex.w" :height="ex.h" class="aspect-[9/16] object-cover" />
+              <img v-else :src="ex.src" :alt="ex.alt" :width="ex.w" :height="ex.h" loading="lazy" decoding="async" />
+            </div>
+            <figcaption v-if="ex.caption" class="mt-2 text-[13px] leading-snug text-muted">{{ ex.caption }}</figcaption>
+          </figure>
         </div>
-        <figcaption class="mt-4 text-[14px] text-muted">{{ study.shot.caption }}</figcaption>
       </figure>
 
       <div v-reveal="80" class="md:col-span-5" :class="i % 2 === 1 ? 'md:order-1' : ''">
-        <p class="text-[14px] font-semibold uppercase tracking-[0.08em] text-copper">{{ study.context }}</p>
-        <h3 class="display mt-3 text-[2.2rem] leading-[1.02] text-ink md:text-[2.8rem]">{{ study.title }}</h3>
+        <p class="flex flex-wrap items-center gap-3">
+          <span class="text-[13px] font-semibold uppercase tracking-[0.1em] text-accent">{{ study.context }}</span>
+          <span v-if="study.sticker" class="sticker">{{ study.sticker }}</span>
+        </p>
+        <h3 class="display mt-3 text-[1.85rem] leading-[1.12] text-ink md:text-[2.25rem]">{{ study.title }}</h3>
         <p class="mt-4 text-[17px] leading-relaxed text-ink-2">{{ study.summary }}</p>
         <ul class="mt-6 flex flex-col gap-3">
-          <li v-for="point in study.points" :key="point" class="relative pl-6 text-[15.5px] leading-relaxed text-ink-2">
-            <span class="absolute left-0 top-[0.45em] h-3 w-3 rotate-45 border-[1.5px] border-ink bg-sun" aria-hidden="true"></span>
+          <li v-for="point in study.points" :key="point" class="relative pl-5 text-[15.5px] leading-relaxed text-ink-2">
+            <span class="absolute left-0 top-[0.62em] h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
             {{ point }}
           </li>
         </ul>
         <p class="mt-6 flex flex-wrap gap-2">
-          <span v-for="t in study.stack.split(', ')" :key="t" class="rounded-full border border-rule bg-card px-3 py-1 text-[13px] text-ink-2">{{ t }}</span>
+          <span v-for="t in study.stack.split(', ')" :key="t" class="rounded-md border border-rule bg-paper-2 px-2.5 py-1 text-[13px] text-ink-2">{{ t }}</span>
         </p>
         <p class="mt-6 flex flex-wrap gap-3 text-[15px]">
           <a
-            v-for="link in study.links"
+            v-for="(link, k) in study.links"
             :key="link.href"
             :href="link.href"
             :target="link.external ? '_blank' : undefined"
             :rel="link.external ? 'noopener noreferrer' : undefined"
-            class="inline-flex min-h-[44px] items-center gap-1 rounded-full border-[1.5px] border-ink bg-card px-4 font-semibold text-ink shadow-[2px_2px_0_var(--color-ink)] transition-all hover:-translate-y-0.5 hover:bg-sun"
+            class="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-4 font-semibold transition-colors"
+            :class="k === 0 ? 'bg-ink text-white hover:bg-accent' : 'border border-rule bg-card text-ink hover:border-ink'"
           >{{ link.label }}<span v-if="link.external" aria-hidden="true">&nbsp;↗</span><span v-if="link.external" class="sr-only">, opens in a new tab</span></a>
         </p>
       </div>

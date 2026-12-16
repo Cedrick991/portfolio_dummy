@@ -2,7 +2,6 @@
 import TopNav from './components/TopNav.vue'
 import Hero from './components/hero/Hero.vue'
 import Work from './components/sections/Work.vue'
-import Ticker from './components/sections/Ticker.vue'
 import Workbench from './components/sections/Workbench.vue'
 import Lab from './components/sections/Lab.vue'
 import Projects from './components/sections/Projects.vue'
@@ -26,21 +25,20 @@ const pad = 'mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28'
 
     <main id="main">
       <Hero />
-      <Ticker />
       <section id="work" class="scroll-mt-20"><div :class="pad"><Work /></div></section>
-      <section id="workbench" class="grain blueprint scroll-mt-20 border-y-[1.5px] border-ink bg-paper-2"><div :class="pad"><Workbench /></div></section>
-      <section id="lab" class="blueprint-dark scroll-mt-20 bg-night"><div :class="pad"><Lab /></div></section>
-      <section id="projects" class="scroll-mt-20"><div :class="pad"><Projects /></div></section>
       <section id="experience" class="scroll-mt-20 border-t border-rule bg-paper-2"><div :class="pad"><Experience /></div></section>
       <section id="learning" class="scroll-mt-20 bg-paper-2"><div :class="pad" class="pt-0 md:pt-0"><Learning /></div></section>
-      <section id="awards" class="scroll-mt-20 border-t border-rule"><div :class="pad"><Certificates /></div></section>
       <section id="skills" class="scroll-mt-20 border-t border-rule"><div :class="pad"><Skills /></div></section>
-      <section id="about" class="scroll-mt-20 border-t border-rule"><div :class="pad"><AboutMe /></div></section>
+      <section id="projects" class="scroll-mt-20 border-t border-rule bg-paper-2"><div :class="pad"><Projects /></div></section>
+      <section id="awards" class="scroll-mt-20 border-t border-rule"><div :class="pad"><Certificates /></div></section>
+      <section id="workbench" class="scroll-mt-20 border-t border-rule bg-paper-2"><div :class="pad"><Workbench /></div></section>
+      <section id="lab" class="scroll-mt-20 bg-night"><div :class="pad"><Lab /></div></section>
+      <section id="about" class="scroll-mt-20"><div :class="pad"><AboutMe /></div></section>
       <section id="contact" class="scroll-mt-20 bg-night"><div :class="pad"><Contact /></div></section>
     </main>
 
     <footer class="bg-night">
-      <div class="mx-auto flex max-w-6xl flex-col gap-2 border-t border-[#3a342c] px-5 py-8 text-[14px] text-[#a39a8c] sm:flex-row sm:justify-between md:px-10">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 border-t border-[#1e293b] px-5 py-8 text-[14px] text-[#94a3b8] sm:flex-row sm:justify-between md:px-10">
         <span>© {{ year }} {{ profile.name }}</span>
         <span>Built with Vue, TypeScript, Tailwind CSS and Rust compiled to WebAssembly.</span>
       </div>

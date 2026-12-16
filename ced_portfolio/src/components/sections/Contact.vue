@@ -35,24 +35,24 @@ const copy = async (label: string, text: string) => {
 <template>
   <div class="grid gap-12 md:grid-cols-12">
     <div v-reveal class="md:col-span-6">
-      <p class="text-[15px] text-[#d99a78]">Contact</p>
-      <h2 class="display mt-3 text-[2.4rem] leading-[1.05] text-paper md:text-6xl">Let's build something that works.</h2>
-      <p class="mt-5 max-w-md text-[17px] leading-relaxed text-[#b9b0a2]">{{ profile.availability }} I usually reply within a day.</p>
+      <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#93c5fd]">Contact</p>
+      <h2 class="display mt-3 text-[2.2rem] leading-[1.1] text-paper md:text-[3rem]">Let's build something that works.</h2>
+      <p class="mt-5 max-w-md text-[17px] leading-relaxed text-[#cbd5e1]">{{ profile.availability }} I usually reply within a day.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a :href="mailto('Opportunity for John Cedrick Unida')" class="inline-flex min-h-[48px] items-center rounded-full bg-copper px-6 text-[16px] text-paper transition-colors hover:bg-copper-dark">Email me</a>
-        <a :href="profile.resume" :download="profile.resumeFileName" class="inline-flex min-h-[48px] items-center rounded-full border border-[#4a4238] px-6 text-[16px] text-paper transition-colors hover:border-[#d99a78]">Download CV</a>
-        <a :href="profile.resume" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center px-2 text-[16px] text-[#b9b0a2] underline decoration-[#4a4238] underline-offset-4 hover:text-paper">View CV<span class="sr-only"> (opens in a new tab)</span></a>
+        <a :href="profile.resume" :download="profile.resumeFileName" class="inline-flex min-h-[48px] items-center rounded-full border border-[#334155] px-6 text-[16px] text-paper transition-colors hover:border-[#93c5fd]">Download CV</a>
+        <a :href="profile.resume" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center px-2 text-[16px] text-[#cbd5e1] underline decoration-[#334155] underline-offset-4 hover:text-paper">View CV<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
 
     <dl v-reveal="80" class="md:col-span-6">
-      <div v-for="item in items" :key="item.label" class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-[#3a342c] py-4 first:border-t">
-        <dt class="w-24 shrink-0 text-[15px] text-[#a39a8c]">{{ item.label }}</dt>
+      <div v-for="item in items" :key="item.label" class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-[#1e293b] py-4 first:border-t">
+        <dt class="w-24 shrink-0 text-[15px] text-[#94a3b8]">{{ item.label }}</dt>
         <dd class="min-w-0 flex-1 break-words text-[17px] text-paper">
-          <a v-if="item.href" :href="item.href" v-bind="item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}" class="underline decoration-[#4a4238] underline-offset-4 transition-colors hover:decoration-[#d99a78]">{{ item.value }}</a>
+          <a v-if="item.href" :href="item.href" v-bind="item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}" class="underline decoration-[#334155] underline-offset-4 transition-colors hover:decoration-[#93c5fd]">{{ item.value }}</a>
           <span v-else>{{ item.value }}</span>
         </dd>
-        <button v-if="item.copy" type="button" class="min-h-[32px] text-[14px] text-[#a39a8c] hover:text-paper" @click="copy(item.label, item.copy)">
+        <button v-if="item.copy" type="button" class="min-h-[32px] text-[14px] text-[#94a3b8] hover:text-paper" @click="copy(item.label, item.copy)">
           {{ copied === item.label ? 'Copied' : 'Copy' }}<span class="sr-only"> {{ item.label.toLowerCase() }}</span>
         </button>
       </div>

@@ -17,7 +17,7 @@ const PidLab = defineAsyncComponent(() => import('../lab/PidLab.vue'))
     <div v-reveal>
       <PidLab />
     </div>
-    <p v-reveal class="mt-6 max-w-2xl text-[15px] leading-relaxed text-[#b9b0a2]">
+    <p v-reveal class="mt-6 max-w-2xl text-[15px] leading-relaxed text-[#cbd5e1]">
       Too little Kd and it wobbles off the curves. Too much Kp and it overshoots. The real robot runs the same loop at 500 times a second on an ESP32.
     </p>
   </div>
