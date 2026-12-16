@@ -7,6 +7,8 @@ import cyberSecurityFile from '../../assets/certificates/Cyber_Security_Webinar.
 
 interface Entry {
   title: string
+  medal?: 'gold' | 'silver'
+  rank?: string
   issuer: string
   date?: string
   note?: string
@@ -14,9 +16,9 @@ interface Entry {
 }
 
 const awards: Entry[] = [
-  { title: '1st Place, Line Follower', issuer: 'Saint Paul University Philippines Regional Convention' },
-  { title: '2nd Place, Logic and Circuit Design', issuer: 'Regional Convention' },
-  { title: 'Silver Medal, Breadboarding', issuer: 'Regional Breadboarding Competition' }
+  { title: '1st Place, Line Follower', issuer: 'Saint Paul University Philippines Regional Convention', medal: 'gold', rank: '1st' },
+  { title: '2nd Place, Logic and Circuit Design', issuer: 'Regional Convention', medal: 'silver', rank: '2nd' },
+  { title: 'Silver Medal, Breadboarding', issuer: 'Regional Breadboarding Competition', medal: 'silver', rank: 'Silver' }
 ]
 
 const certificates: Entry[] = [
@@ -40,24 +42,30 @@ const certificates: Entry[] = [
       <figure v-reveal class="md:col-span-5">
         <img :src="lineFollowerCert" alt="Certificate for the champion autonomous line-follower, IT Convention Robotics Competition" width="675" height="430" loading="lazy" decoding="async" class="shot w-full" />
         <figcaption class="mt-4">
-          <span class="display block text-2xl text-ink">Champion, Autonomous Line-Follower</span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-[#fef3c7] px-3 py-1 text-[12.5px] font-semibold text-[#854d0e]"><span aria-hidden="true">🏆</span> Champion</span>
+          <span class="display mt-2 block text-2xl text-ink">Autonomous Line-Follower</span>
           <span class="mt-1 block text-[15px] text-muted">IT Convention Robotics Competition · August 2026</span>
         </figcaption>
       </figure>
 
       <div class="flex flex-col gap-12 md:col-span-7">
         <section v-reveal="60" aria-labelledby="awards-title">
-          <h3 id="awards-title" class="border-b border-rule pb-3 text-[15px] text-copper">More awards</h3>
-          <ul>
-            <li v-for="a in awards" :key="a.title" class="border-b border-rule py-4">
-              <p class="text-[17px] text-ink">{{ a.title }}</p>
-              <p class="text-[15px] text-muted">{{ a.issuer }}</p>
+          <h3 id="awards-title" class="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">More podiums</h3>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+            <li v-for="a in awards" :key="a.title" class="flex flex-col rounded-xl border border-rule bg-card p-4">
+              <span
+                class="grid h-12 w-12 place-items-center rounded-full text-[13px] font-bold shadow-inner ring-4"
+                :class="a.medal === 'gold' ? 'bg-[#fde68a] text-[#854d0e] ring-[#fef3c7]' : 'bg-[#e2e8f0] text-[#334155] ring-[#f1f5f9]'"
+                aria-hidden="true"
+              >{{ a.rank }}</span>
+              <p class="mt-3 text-[15.5px] font-semibold leading-snug text-ink">{{ a.title }}</p>
+              <p class="mt-1 text-[14px] leading-snug text-muted">{{ a.issuer }}</p>
             </li>
           </ul>
         </section>
 
         <section v-reveal="120" aria-labelledby="certs-title">
-          <h3 id="certs-title" class="border-b border-rule pb-3 text-[15px] text-copper">Certificates</h3>
+          <h3 id="certs-title" class="border-b border-rule pb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Certificates</h3>
           <ul>
             <li v-for="c in certificates" :key="c.title" class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-4">
               <div class="min-w-0 flex-1">

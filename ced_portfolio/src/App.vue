@@ -6,7 +6,7 @@ import Workbench from './components/sections/Workbench.vue'
 import Lab from './components/sections/Lab.vue'
 import Projects from './components/sections/Projects.vue'
 import Experience from './components/sections/Experience.vue'
-import Learning from './components/sections/Learning.vue'
+import Story from './components/sections/Story.vue'
 import Certificates from './components/sections/Certificates.vue'
 import Skills from './components/sections/Skills.vue'
 import AboutMe from './components/sections/AboutMe.vue'
@@ -25,9 +25,9 @@ const pad = 'mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-28'
 
     <main id="main">
       <Hero />
-      <section id="work" class="scroll-mt-20"><div :class="pad"><Work /></div></section>
+      <section id="story" class="scroll-mt-20 border-t border-rule bg-paper-2"><div :class="pad"><Story /></div></section>
+      <section id="work" class="scroll-mt-20 border-t border-rule"><div :class="pad"><Work /></div></section>
       <section id="experience" class="scroll-mt-20 border-t border-rule bg-paper-2"><div :class="pad"><Experience /></div></section>
-      <section id="learning" class="scroll-mt-20 bg-paper-2"><div :class="pad" class="pt-0 md:pt-0"><Learning /></div></section>
       <section id="skills" class="scroll-mt-20 border-t border-rule"><div :class="pad"><Skills /></div></section>
       <section id="projects" class="scroll-mt-20 border-t border-rule bg-paper-2"><div :class="pad"><Projects /></div></section>
       <section id="awards" class="scroll-mt-20 border-t border-rule"><div :class="pad"><Certificates /></div></section>
