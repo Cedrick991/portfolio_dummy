@@ -59,7 +59,7 @@ const builds = [
 
         <h1 class="rise mt-8" style="--d: 80ms">
           <span class="sr-only">{{ profile.name }}</span>
-          <span class="wordmark pixel grad-text block" aria-hidden="true">Ced Unida</span>
+          <span class="wordmark pixel grad-text block" aria-hidden="true">Cedrick Unida</span>
         </h1>
         <p class="rise mt-4 font-mono text-[12.5px] font-bold uppercase tracking-[0.12em] text-muted sm:text-[13px]" style="--d: 140ms">{{ profile.name }} · Computer Engineering, Cagayan State University</p>
 

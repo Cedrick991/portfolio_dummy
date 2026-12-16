@@ -49,7 +49,7 @@ watch(menuOpen, (open) => {
     <div class="absolute inset-x-0 -bottom-[2px] h-[2px] origin-left bg-accent" :style="{ transform: `scaleX(${progress})` }" aria-hidden="true"></div>
     <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3 sm:px-5 md:px-8">
       <div class="flex min-w-0 items-center gap-3">
-        <a href="#top" class="pixel flex h-9 w-9 shrink-0 items-center justify-center border-2 border-ink bg-accent text-[13px] text-card shadow-[2px_2px_0_0_#1f1a17]" aria-label="Ced Unida, back to top" @click="closeMenu">CU</a>
+        <a href="#top" class="pixel flex h-9 w-9 shrink-0 items-center justify-center border-2 border-ink bg-accent text-[13px] text-card shadow-[2px_2px_0_0_#1f1a17]" aria-label="Cedrick Unida, back to top" @click="closeMenu">CU</a>
         <nav aria-label="Sections" class="hidden lg:block">
           <ul class="flex items-center gap-1.5">
             <li v-for="section in sections" :key="section.id">
@@ -65,8 +65,8 @@ watch(menuOpen, (open) => {
       </div>
 
       <div class="flex shrink-0 items-center gap-2">
-        <p class="chip is-ink hidden !text-[11px] xl:inline-flex" aria-label="My local time in the Philippines">PHT {{ clock }}</p>
-        <span class="chip is-green hidden !text-[11px] lg:inline-flex"><span class="h-2 w-2 bg-green" aria-hidden="true"></span>Open to work</span>
+        <p class="chip is-ink !hidden !text-[11px] xl:!inline-flex" aria-label="My local time in the Philippines">PHT {{ clock }}</p>
+        <span class="chip is-green !hidden !text-[11px] lg:!inline-flex"><span class="h-2 w-2 bg-green" aria-hidden="true"></span>Open to work</span>
         <a :href="profile.resume" :download="profile.resumeFileName" class="btn-px !min-h-8 !px-3 !text-[12px]">CV ↓</a>
         <button
           type="button"

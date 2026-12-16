@@ -1,7 +1,7 @@
 // Single source for contact details and links used across the site.
 export const profile = {
   name: 'John Cedrick F. Unida',
-  shortName: 'Ced Unida',
+  shortName: 'Cedrick Unida',
   role: 'Software Engineer, AI & Automation',
   tagline: 'Computer Engineering student building AI agents, full-stack apps and robots.',
   availability: 'Open to junior AI, automation and full-stack roles. Available immediately.',
