@@ -42,7 +42,7 @@ const certificates: Entry[] = [
       <figure v-reveal class="md:col-span-5">
         <img :src="lineFollowerCert" alt="Certificate for the champion autonomous line-follower, IT Convention Robotics Competition" width="675" height="430" loading="lazy" decoding="async" class="shot w-full" />
         <figcaption class="mt-4">
-          <span class="inline-flex items-center gap-2 rounded-full bg-[#fef3c7] px-3 py-1 text-[12.5px] font-semibold text-[#854d0e]"><span aria-hidden="true">🏆</span> Champion</span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-[#2e2a22] px-3 py-1 text-[12.5px] font-semibold text-[#e0af68]"><span aria-hidden="true">🏆</span> Champion</span>
           <span class="display mt-2 block text-2xl text-ink">Autonomous Line-Follower</span>
           <span class="mt-1 block text-[15px] text-muted">IT Convention Robotics Competition · August 2026</span>
         </figcaption>
@@ -55,7 +55,7 @@ const certificates: Entry[] = [
             <li v-for="a in awards" :key="a.title" class="ring-glow flex flex-col rounded-2xl border border-rule bg-card p-4 transition-transform hover:-translate-y-1">
               <span
                 class="grid h-12 w-12 place-items-center rounded-full text-[13px] font-bold shadow-inner ring-4"
-                :class="a.medal === 'gold' ? 'bg-[#fde68a] text-[#854d0e] ring-[#fef3c7]' : 'bg-[#e2e8f0] text-[#334155] ring-[#f1f5f9]'"
+                :class="a.medal === 'gold' ? 'bg-[#e0af68] text-[#16161e] ring-[#2e2a22]' : 'bg-[#a9b1d6] text-[#16161e] ring-[#292e42]'"
                 aria-hidden="true"
               >{{ a.rank }}</span>
               <p class="mt-3 text-[15.5px] font-semibold leading-snug text-ink">{{ a.title }}</p>

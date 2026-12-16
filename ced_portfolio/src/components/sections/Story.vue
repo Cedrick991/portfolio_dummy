@@ -161,21 +161,21 @@ onBeforeUnmount(() => {
     <!-- The numbers -->
     <div class="relative overflow-hidden rounded-2xl bg-night p-1">
       <div class="bg-grid-dark absolute inset-0" aria-hidden="true"></div>
-      <div class="glow -left-20 -top-24 h-72 w-72 bg-[#2563eb]/50" aria-hidden="true"></div>
-      <div class="glow -bottom-24 right-0 h-64 w-64 bg-[#22d3ee]/25" aria-hidden="true"></div>
+      <div class="glow -left-20 -top-24 h-72 w-72 bg-[#7aa2f7]/50" aria-hidden="true"></div>
+      <div class="glow -bottom-24 right-0 h-64 w-64 bg-[#7dcfff]/25" aria-hidden="true"></div>
       <dl class="relative grid grid-cols-2 md:grid-cols-5">
-        <div v-for="(s, i) in stats" :key="s.label" class="p-5 md:p-7" :class="[i === 0 ? 'col-span-2 md:col-span-1' : '', i > 0 ? 'md:border-l md:border-white/10' : '']">
+        <div v-for="(s, i) in stats" :key="s.label" class="p-5 md:p-7" :class="[i === 0 ? 'col-span-2 md:col-span-1' : '', i > 0 ? 'md:border-l md:border-[#3b4261]' : '']">
           <dt class="sr-only">{{ s.label }}</dt>
           <dd>
             <span class="display grad-text-light block text-[2.8rem] leading-none tabular-nums md:text-[3.3rem]">{{ counts[i] }}<span v-if="i === 0">+</span></span>
-            <span class="mt-3 block text-[14px] leading-snug text-[#94a3b8]">{{ s.label }}</span>
+            <span class="mt-3 block text-[14px] leading-snug text-[#a9b1d6]">{{ s.label }}</span>
           </dd>
         </div>
       </dl>
     </div>
 
     <!-- The growth chart -->
-    <div class="mt-6 rounded-2xl border border-rule bg-card p-5 shadow-[0_30px_60px_-40px_rgba(37,99,235,0.35)] md:p-8">
+    <div class="mt-6 rounded-2xl border border-rule bg-card p-5 shadow-[0_30px_60px_-40px_rgba(122,162,247,0.35)] md:p-8">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p class="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-accent">How fast I learn</p>
@@ -194,41 +194,41 @@ onBeforeUnmount(() => {
         >
           <defs>
             <linearGradient id="growth-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+              <stop offset="0%" stop-color="#7dcfff" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#7aa2f7" stop-opacity="0" />
             </linearGradient>
             <linearGradient id="growth-stroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#2563eb" />
-              <stop offset="60%" stop-color="#0ea5e9" />
-              <stop offset="100%" stop-color="#22d3ee" />
+              <stop offset="0%" stop-color="#7aa2f7" />
+              <stop offset="60%" stop-color="#7aa2f7" />
+              <stop offset="100%" stop-color="#7dcfff" />
             </linearGradient>
           </defs>
 
           <g>
-            <line v-for="g in gridLines" :key="g.y" :x1="padX" :x2="W - padX" :y1="g.y" :y2="g.y" stroke="#e3e7ee" stroke-dasharray="3 5" />
-            <text v-for="g in gridLines" :key="'l' + g.y" :x="padX - 10" :y="g.y + 4" text-anchor="end" class="fill-[#94a3b8] text-[12px]">{{ g.label }}</text>
-            <line :x1="padX" :x2="W - padX" :y1="H - padBottom" :y2="H - padBottom" stroke="#cbd5e1" />
+            <line v-for="g in gridLines" :key="g.y" :x1="padX" :x2="W - padX" :y1="g.y" :y2="g.y" stroke="#3b4261" stroke-dasharray="3 5" />
+            <text v-for="g in gridLines" :key="'l' + g.y" :x="padX - 10" :y="g.y + 4" text-anchor="end" class="fill-[#a9b1d6] text-[12px]">{{ g.label }}</text>
+            <line :x1="padX" :x2="W - padX" :y1="H - padBottom" :y2="H - padBottom" stroke="#c0caf5" />
           </g>
 
           <path :d="areaPath" fill="url(#growth-fill)" class="growth-area" />
           <path :d="linePath" fill="none" stroke="url(#growth-stroke)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="growth-line" />
 
           <g v-for="(p, i) in points" :key="i">
-            <line v-if="selected === i" :x1="p.x" :x2="p.x" :y1="p.y" :y2="H - padBottom" stroke="#2563eb" stroke-opacity="0.35" />
+            <line v-if="selected === i" :x1="p.x" :x2="p.x" :y1="p.y" :y2="H - padBottom" stroke="#7aa2f7" stroke-opacity="0.35" />
             <text
               v-if="p.s.learned.length === biggest"
               :x="p.x"
               :y="p.y - 16"
               text-anchor="middle"
-              class="growth-note fill-[#1d4ed8] text-[13px] font-semibold"
+              class="growth-note fill-[#7aa2f7] text-[13px] font-semibold"
               :style="{ transitionDelay: `${300 + i * 90}ms` }"
             >+{{ p.s.learned.length }}</text>
             <circle
               :cx="p.x"
               :cy="p.y"
               :r="selected === i ? 8 : 5.5"
-              :fill="selected === i ? '#2563eb' : '#ffffff'"
-              stroke="#2563eb"
+              :fill="selected === i ? '#7aa2f7' : '#ffffff'"
+              stroke="#7aa2f7"
               stroke-width="2.5"
               class="growth-dot"
               :style="{ transitionDelay: `${300 + i * 90}ms` }"
@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
               :y="H - padBottom + 24"
               text-anchor="middle"
               class="pointer-events-none text-[13px]"
-              :class="selected === i ? 'fill-[#0f172a] font-semibold' : 'fill-[#64748b]'"
+              :class="selected === i ? 'fill-[#c0caf5] font-semibold' : 'fill-[#737aa2]'"
             >{{ p.s.short }}</text>
           </g>
         </svg>
@@ -286,9 +286,9 @@ onBeforeUnmount(() => {
         class="print ring-glow group flex flex-col"
       >
         <div class="relative aspect-[16/9] overflow-hidden rounded-t-[11px] bg-paper-2">
-          <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#070b16]/55 via-transparent to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#16161e]/55 via-transparent to-transparent" aria-hidden="true"></div>
           <img :src="c.img" :alt="c.alt" :width="c.w" :height="c.h" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-          <span class="absolute left-3 top-3 z-[2] rounded-full bg-white/95 px-3 py-1 text-[12.5px] font-semibold text-ink shadow-sm">
+          <span class="absolute left-3 top-3 z-[2] border-2 border-[#3b4261] bg-[#16161e] px-2.5 py-0.5 font-mono text-[12.5px] font-bold text-[#7dcfff]">
             <span class="mr-1.5 text-accent tabular-nums">0{{ i + 1 }}</span>{{ c.tag }}
           </span>
         </div>
@@ -319,7 +319,7 @@ onBeforeUnmount(() => {
 .growth.is-shown .growth-dot,
 .growth.is-shown .growth-note { opacity: 1; }
 rect[role='button']:focus { outline: none; }
-rect[role='button']:focus-visible { outline: 2px solid #2563eb; outline-offset: -4px; }
+rect[role='button']:focus-visible { outline: 2px solid #7aa2f7; outline-offset: -4px; }
 @media (prefers-reduced-motion: reduce) {
   .growth-line { transition: none; stroke-dashoffset: 0; }
   .growth-area, .growth-dot, .growth-note { opacity: 1; transition: none; }

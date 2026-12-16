@@ -160,8 +160,8 @@ const studies: CaseStudy[] = [
     <!-- Ced Agency gets the most room: it is the biggest thing I've built. -->
     <article id="ced-agency" class="scroll-mt-24">
       <figure v-reveal class="relative">
-        <div class="glow -left-10 top-10 h-64 w-1/2 bg-[#2563eb]/25" aria-hidden="true"></div>
-        <div class="glow -right-10 bottom-0 h-64 w-1/2 bg-[#22d3ee]/20" aria-hidden="true"></div>
+        <div class="glow -left-10 top-10 h-64 w-1/2 bg-[#7aa2f7]/25" aria-hidden="true"></div>
+        <div class="glow -right-10 bottom-0 h-64 w-1/2 bg-[#7dcfff]/20" aria-hidden="true"></div>
         <div class="window relative">
           <div class="window-bar"><i></i><i></i><i></i><span class="ml-3">Ced Agency · Office</span></div>
           <img :src="agency.main.src" :alt="agency.main.alt" :width="agency.main.w" :height="agency.main.h" loading="lazy" decoding="async" />
@@ -183,7 +183,7 @@ const studies: CaseStudy[] = [
         </div>
         <ol v-reveal="80" class="flex flex-col gap-3 md:col-span-7 md:pt-1">
           <li v-for="(point, n) in agency.points" :key="point" class="ring-glow flex gap-4 rounded-xl border border-rule bg-card p-4 text-[16px] leading-relaxed text-ink-2 transition-transform hover:translate-x-1">
-            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#2563eb] to-[#22d3ee] text-[12.5px] font-semibold tabular-nums text-white">{{ String(n + 1).padStart(2, '0') }}</span>
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7aa2f7] to-[#7dcfff] text-[12.5px] font-semibold tabular-nums text-[#16161e]">{{ String(n + 1).padStart(2, '0') }}</span>
             <span>{{ point }}</span>
           </li>
         </ol>
@@ -209,8 +209,8 @@ const studies: CaseStudy[] = [
       <span v-for="a in study.anchors ?? []" :id="a" :key="a" class="absolute -top-24" aria-hidden="true"></span>
 
       <figure v-reveal class="relative md:col-span-7" :class="i % 2 === 1 ? 'md:order-2' : ''">
-        <div class="glow left-1/4 top-1/4 h-1/2 w-1/2 bg-[#2563eb]/20" aria-hidden="true"></div>
-        <div :class="study.shot.app ? 'window relative' : 'print relative shadow-[0_30px_60px_-36px_rgba(15,23,42,0.5)]'">
+        <div class="glow left-1/4 top-1/4 h-1/2 w-1/2 bg-[#7aa2f7]/20" aria-hidden="true"></div>
+        <div :class="study.shot.app ? 'window relative' : 'print relative shadow-[0_30px_60px_-36px_rgba(0,0,0,0.5)]'">
           <div v-if="study.shot.app" class="window-bar"><i></i><i></i><i></i><span class="ml-3">{{ study.shot.app }}</span></div>
           <img :src="study.shot.src" :alt="study.shot.alt" :width="study.shot.w" :height="study.shot.h" loading="lazy" decoding="async" />
         </div>
@@ -255,7 +255,7 @@ const studies: CaseStudy[] = [
             :target="link.external ? '_blank' : undefined"
             :rel="link.external ? 'noopener noreferrer' : undefined"
             class="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-4 font-semibold transition-colors"
-            :class="k === 0 ? 'bg-gradient-to-r from-[#2563eb] to-[#0ea5e9] text-white shadow-[0_10px_24px_-12px_rgba(37,99,235,0.8)] hover:-translate-y-0.5' : 'border border-rule bg-card text-ink hover:border-accent'"
+            :class="k === 0 ? 'bg-gradient-to-r from-[#7aa2f7] to-[#7aa2f7] text-[#16161e] shadow-[0_10px_24px_-12px_rgba(122,162,247,0.8)] hover:-translate-y-0.5' : 'border border-rule bg-card text-ink hover:border-accent'"
           >{{ link.label }}<span v-if="link.external" aria-hidden="true">&nbsp;↗</span><span v-if="link.external" class="sr-only">, opens in a new tab</span></a>
         </p>
       </div>

@@ -51,7 +51,7 @@ const showPractice = ref(false)
         :key="o.value"
         type="button"
         class="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border px-4 text-[15px] font-medium transition-colors"
-        :class="filter === o.value ? 'border-ink bg-ink text-white' : 'border-rule bg-card text-ink-2 hover:border-ink'"
+        :class="filter === o.value ? 'border-accent bg-accent text-paper' : 'border-rule bg-card text-ink-2 hover:border-ink'"
         :aria-pressed="filter === o.value"
         @click="filter = o.value"
       >{{ o.label }} <span class="text-[13px] opacity-60">{{ o.n }}</span></button>
@@ -62,7 +62,7 @@ const showPractice = ref(false)
         v-for="p in visible"
         :id="p.id"
         :key="p.id"
-        class="ring-glow group relative flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-rule bg-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_-30px_rgba(37,99,235,0.45)]"
+        class="ring-glow group relative flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-rule bg-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_-30px_rgba(122,162,247,0.45)]"
       >
         <div v-if="media[p.id]" class="relative aspect-[4/3] overflow-hidden border-b border-rule bg-paper-2">
           <LoopVideo v-if="media[p.id]!.video" :src="media[p.id]!.video!" :poster="media[p.id]!.src" :label="media[p.id]!.alt" :width="media[p.id]!.w" :height="media[p.id]!.h" class="h-full w-full object-cover" />
@@ -70,12 +70,12 @@ const showPractice = ref(false)
         </div>
         <div v-else class="relative flex aspect-[4/3] items-end overflow-hidden border-b border-rule bg-night p-5" aria-hidden="true">
           <span class="bg-grid-dark absolute inset-0"></span>
-          <span class="glow -right-10 -top-10 h-40 w-40 bg-[#2563eb]/50 transition-transform duration-700 group-hover:scale-125"></span>
-          <span class="glow -bottom-16 left-0 h-32 w-32 bg-[#22d3ee]/30"></span>
+          <span class="glow -right-10 -top-10 h-40 w-40 bg-[#7aa2f7]/50 transition-transform duration-700 group-hover:scale-125"></span>
+          <span class="glow -bottom-16 left-0 h-32 w-32 bg-[#7dcfff]/30"></span>
           <span class="display grad-text-light relative text-[2.2rem] leading-[1]">{{ p.title }}</span>
-          <span class="absolute right-4 top-4 font-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#94a3b8]">{{ p.categories.join(' · ') }}</span>
+          <span class="absolute right-4 top-4 font-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#a9b1d6]">{{ p.categories.join(' · ') }}</span>
         </div>
-        <span v-if="p.status" class="sticker absolute left-3 top-3 !bg-white/95 shadow-sm">{{ p.status }}</span>
+        <span v-if="p.status" class="sticker absolute left-3 top-3 !bg-[#16161e] border-2 border-[#3b4261]">{{ p.status }}</span>
 
         <div class="flex flex-1 flex-col p-5">
           <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-accent">{{ p.kind }}</p>

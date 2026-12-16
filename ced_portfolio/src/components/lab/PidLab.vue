@@ -148,7 +148,7 @@ function draw() {
   g.save()
   g.translate(sx(track[0]!), sy(track[1]!))
   g.rotate(-a)
-  g.fillStyle = '#94a3b8'
+  g.fillStyle = '#a9b1d6'
   g.fillRect(-1.5, -14, 3, 28)
   g.restore()
 
@@ -187,7 +187,7 @@ function draw() {
   for (let i = 0; i < sensorCount; i++) {
     const off = (i - (sensorCount - 1) / 2) * 0.012
     const on = (mask >> i) & 1
-    g.fillStyle = on ? '#93c5fd' : '#334155'
+    g.fillStyle = on ? '#7aa2f7' : '#3b4261'
     g.beginPath()
     g.arc(0.07 * m, -off * m, Math.max(1.6, 0.0035 * m), 0, Math.PI * 2)
     g.fill()
@@ -315,55 +315,55 @@ const sliders = [
 </script>
 
 <template>
-  <div ref="root" class="grid grid-cols-1 gap-px border border-[#1e293b] bg-[#1e293b] rounded-xl overflow-hidden lg:grid-cols-[1.5fr_1fr]">
+  <div ref="root" class="grid grid-cols-1 gap-px border border-[#292e42] bg-[#292e42] rounded-xl overflow-hidden lg:grid-cols-[1.5fr_1fr]">
     <!-- Track -->
     <div class="relative flex flex-col bg-night">
-      <div class="flex items-center justify-between gap-3 border-b border-[#1e293b] px-4 py-3">
-        <span class="text-[13px] text-[#cbd5e1]">
+      <div class="flex items-center justify-between gap-3 border-b border-[#292e42] px-4 py-3">
+        <span class="text-[13px] text-[#c0caf5]">
           line_follower.wasm · 500 Hz · Rust
         </span>
         <span
           class="inline-flex items-center gap-1.5 text-[13px]"
-          :class="stats.lost ? 'text-red-400' : 'text-[#93c5fd]'"
+          :class="stats.lost ? 'text-[#f7768e]' : 'text-[#7aa2f7]'"
           aria-live="polite"
         >
-          <span class="h-1.5 w-1.5 rounded-full" :class="stats.lost ? 'bg-red-400' : 'bg-[#93c5fd]'"></span>
+          <span class="h-1.5 w-1.5 rounded-full" :class="stats.lost ? 'bg-[#f7768e]' : 'bg-[#7aa2f7]'"></span>
           {{ stats.lost ? 'Line lost' : 'On line' }}
         </span>
       </div>
       <div class="relative aspect-[16/10] w-full lg:aspect-auto lg:min-h-[22rem] lg:flex-1">
         <canvas ref="canvas" class="absolute inset-0 h-full w-full" role="img" aria-label="Top-down view of the robot following a figure-eight track"></canvas>
-        <div v-if="status !== 'ready'" class="absolute inset-0 flex items-center justify-center text-[13px] text-[#94a3b8]">
+        <div v-if="status !== 'ready'" class="absolute inset-0 flex items-center justify-center text-[13px] text-[#a9b1d6]">
           {{ status === 'error' ? 'The simulator could not load in this browser.' : 'Loading the Rust simulator…' }}
         </div>
       </div>
       <!-- Sensor bar, as the robot sees the line -->
-      <div class="flex items-center gap-3 border-t border-[#1e293b] px-4 py-3">
-        <span class="text-[13px] text-[#94a3b8]">IR</span>
+      <div class="flex items-center gap-3 border-t border-[#292e42] px-4 py-3">
+        <span class="text-[13px] text-[#a9b1d6]">IR</span>
         <div class="flex gap-1" aria-hidden="true">
           <span
             v-for="i in sensorCount"
             :key="i"
             class="h-3 w-5 transition-colors duration-75"
-            :class="(stats.mask >> (sensorCount - i)) & 1 ? 'bg-[#93c5fd]' : 'bg-[#1e293b]'"
+            :class="(stats.mask >> (sensorCount - i)) & 1 ? 'bg-[#7aa2f7]' : 'bg-[#292e42]'"
           ></span>
         </div>
         <canvas ref="spark" class="h-8 flex-1" aria-hidden="true"></canvas>
-        <span class="text-[13px] text-[#94a3b8]">error</span>
+        <span class="text-[13px] text-[#a9b1d6]">error</span>
       </div>
     </div>
 
     <!-- Controls -->
     <div class="flex flex-col gap-6 bg-night p-5 md:p-6">
       <div class="flex flex-col gap-3">
-        <span class="text-[13px] text-[#94a3b8]">Try a tune</span>
+        <span class="text-[13px] text-[#a9b1d6]">Try a tune</span>
         <div class="grid grid-cols-2 gap-2">
           <button
             v-for="p in presets"
             :key="p.id"
             type="button"
             class="min-h-[44px] border px-3 text-[13px] transition-colors duration-200"
-            :class="presetId === p.id ? 'border-[#93c5fd] bg-[#93c5fd] text-night' : 'border-[#334155] text-[#e2e8f0] hover:border-[#93c5fd]'"
+            :class="presetId === p.id ? 'border-[#7aa2f7] bg-[#7aa2f7] text-night' : 'border-[#3b4261] text-[#c0caf5] hover:border-[#7aa2f7]'"
             :aria-pressed="presetId === p.id"
             :disabled="status !== 'ready'"
             @click="choose(p)"
@@ -371,7 +371,7 @@ const sliders = [
             {{ p.label }}
           </button>
         </div>
-        <p class="min-h-[2.6em] text-[13px] leading-snug text-[#cbd5e1]">
+        <p class="min-h-[2.6em] text-[13px] leading-snug text-[#c0caf5]">
           {{ preset ? preset.note : 'Your own tune. Press Reset to count from a clean lap.' }}
         </p>
       </div>
@@ -379,9 +379,9 @@ const sliders = [
       <div class="flex flex-col gap-4">
         <label v-for="s in sliders" :key="s.key" class="flex flex-col gap-1.5">
           <span class="flex items-baseline justify-between gap-3">
-            <span class="font-mono text-[12px] text-paper">{{ s.label }}</span>
-            <span class="text-[11px] text-[#94a3b8]">{{ s.hint }}</span>
-            <span class="ml-auto font-mono text-[12px] tabular-nums text-paper">{{ gains[s.key].toFixed(s.step < 1 ? 2 : 0) }}</span>
+            <span class="font-mono text-[12px] text-[#c0caf5]">{{ s.label }}</span>
+            <span class="text-[11px] text-[#a9b1d6]">{{ s.hint }}</span>
+            <span class="ml-auto font-mono text-[12px] tabular-nums text-[#c0caf5]">{{ gains[s.key].toFixed(s.step < 1 ? 2 : 0) }}</span>
           </span>
           <input
             v-model.number="gains[s.key]"
@@ -395,29 +395,29 @@ const sliders = [
         </label>
       </div>
 
-      <dl class="grid grid-cols-2 gap-px border border-[#1e293b] bg-[#1e293b] rounded-xl overflow-hidden">
+      <dl class="grid grid-cols-2 gap-px border border-[#292e42] bg-[#292e42] rounded-xl overflow-hidden">
         <div class="bg-night px-3 py-2.5">
-          <dt class="text-[13px] text-[#94a3b8]">Best lap</dt>
-          <dd class="font-mono text-lg tabular-nums text-paper">{{ fmt(stats.best) }}</dd>
+          <dt class="text-[13px] text-[#a9b1d6]">Best lap</dt>
+          <dd class="font-mono text-lg tabular-nums text-[#c0caf5]">{{ fmt(stats.best) }}</dd>
         </div>
         <div class="bg-night px-3 py-2.5">
-          <dt class="text-[13px] text-[#94a3b8]">This lap</dt>
-          <dd class="font-mono text-lg tabular-nums text-paper">{{ fmt(stats.lap) }}</dd>
+          <dt class="text-[13px] text-[#a9b1d6]">This lap</dt>
+          <dd class="font-mono text-lg tabular-nums text-[#c0caf5]">{{ fmt(stats.lap) }}</dd>
         </div>
         <div class="bg-night px-3 py-2.5">
-          <dt class="text-[13px] text-[#94a3b8]">Laps</dt>
-          <dd class="font-mono text-lg tabular-nums text-paper">{{ stats.laps }}</dd>
+          <dt class="text-[13px] text-[#a9b1d6]">Laps</dt>
+          <dd class="font-mono text-lg tabular-nums text-[#c0caf5]">{{ stats.laps }}</dd>
         </div>
         <div class="bg-night px-3 py-2.5">
-          <dt class="text-[13px] text-[#94a3b8]">Lost the line</dt>
-          <dd class="font-mono text-lg tabular-nums" :class="stats.off ? 'text-red-400' : 'text-paper'">{{ stats.off }}×</dd>
+          <dt class="text-[13px] text-[#a9b1d6]">Lost the line</dt>
+          <dd class="font-mono text-lg tabular-nums" :class="stats.off ? 'text-[#f7768e]' : 'text-[#c0caf5]'">{{ stats.off }}×</dd>
         </div>
       </dl>
 
       <div class="flex gap-2">
         <button
           type="button"
-          class="min-h-[44px] flex-1 bg-paper px-4 text-[13px] text-night transition-colors hover:bg-[#e2e8f0] disabled:opacity-40"
+          class="min-h-[44px] flex-1 bg-paper px-4 text-[13px] text-night transition-colors hover:bg-[#292e42] disabled:opacity-40"
           :disabled="status !== 'ready'"
           @click="toggle"
         >
@@ -425,7 +425,7 @@ const sliders = [
         </button>
         <button
           type="button"
-          class="min-h-[44px] flex-1 border border-[#334155] px-4 text-[13px] text-paper transition-colors hover:border-[#93c5fd] disabled:opacity-40"
+          class="min-h-[44px] flex-1 border border-[#3b4261] px-4 text-[13px] text-[#c0caf5] transition-colors hover:border-[#7aa2f7] disabled:opacity-40"
           :disabled="status !== 'ready'"
           @click="resetRun"
         >
@@ -446,31 +446,31 @@ const sliders = [
 }
 .lab-range::-webkit-slider-runnable-track {
   height: 2px;
-  background: #334155;
+  background: #3b4261;
 }
 .lab-range::-moz-range-track {
   height: 2px;
-  background: #334155;
+  background: #3b4261;
 }
 .lab-range::-webkit-slider-thumb {
   appearance: none;
   width: 16px;
   height: 16px;
   margin-top: -7px;
-  background: #93c5fd;
+  background: #7aa2f7;
   border-radius: 999px;
   border: 0;
 }
 .lab-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  background: #93c5fd;
+  background: #7aa2f7;
   border-radius: 999px;
   border: 0;
   border-radius: 999px;
 }
 .lab-range:focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid #7aa2f7;
   outline-offset: 2px;
 }
 </style>
