@@ -328,6 +328,21 @@ export const projects: Project[] = [
     tech: [T.cpp, T.esp32, T.platformio]
   },
   {
+    id: 'bsq',
+    title: 'B.S.Q. Beautique Studio',
+    kind: 'Nail and makeup studio website',
+    status: 'Commissioned build',
+    summary:
+      'A website I built on commission for a nail and makeup studio in Alcala, with its services, a lookbook of the artist’s real work and a booking calendar.',
+    highlights: [
+      'Clients pick a date and time and fill a short form, and the site writes up the request so they can send it to the studio by Facebook, Instagram or TikTok message.',
+      'A lookbook of 30 real photos filtered by nails, makeup and certifications, with a full-screen viewer.'
+    ],
+    categories: ['Web'],
+    tech: [T.html, tech('Tailwind CSS', 'tailwindcss'), T.js, T.vercel],
+    demo: { label: 'Live site', href: 'https://bsq-woad.vercel.app' }
+  },
+  {
     id: 'pretty-little-baby',
     title: 'My Pretty Little Baby',
     kind: 'Client project',

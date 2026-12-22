@@ -32,7 +32,11 @@ const roles: Role[] = [
     title: 'Freelance Web Developer',
     org: 'Self-employed',
     summary: 'Paid client projects delivered end to end, from the brief to a live deployment.',
-    points: ['A veterinary platform with a Stripe store.', 'Custom interactive gift sites built to each client’s spec and hosted on Vercel.'],
+    points: [
+      'A veterinary platform with a Stripe store.',
+      'A website for a nail and makeup studio, with a booking calendar and a lookbook of the artist’s work.',
+      'Custom interactive gift sites built to each client’s spec and hosted on Vercel.'
+    ],
     stack: 'HTML, CSS, JavaScript, Stripe, Vercel'
   }
 ]
