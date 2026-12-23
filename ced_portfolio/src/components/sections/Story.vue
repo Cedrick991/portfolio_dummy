@@ -12,7 +12,7 @@ const stats = [
   { value: totalLearned, label: 'languages, tools and skills picked up, stage by stage' },
   { value: projects.length, label: 'projects built, from AI apps to drones' },
   { value: 4, label: 'podium finishes in robotics and circuit contests' },
-  { value: 5, label: 'certificates, including TESDA NC II' },
+  { value: 6, label: 'certificates, including TESDA NC II' },
   { value: 240, label: 'OJT hours building CedLMS on my own' }
 ]
 

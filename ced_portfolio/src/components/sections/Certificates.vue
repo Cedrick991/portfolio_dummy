@@ -53,6 +53,12 @@ const certificates: Entry[] = [
     note: 'Install and configure computer systems, set up networks and servers, and maintain and repair them.'
   },
   {
+    title: 'Introduction to Large Language Models',
+    issuer: 'Google Cloud, Google Skills',
+    date: '22 December 2026',
+    note: 'Course completion: what LLMs are, pre-training and fine-tuning, prompt design, instruction and dialog tuning, and parameter-efficient tuning.'
+  },
+  {
     title: 'Introduction to Generative AI',
     issuer: 'Google Cloud, Google Skills',
     date: '22 December 2026',
@@ -68,7 +74,7 @@ const { open } = useLightbox()
 
 <template>
   <div>
-    <SectionHeading kicker="Awards and certificates" title="Four podiums and five certificates." highlight="Four podiums" :index="6" />
+    <SectionHeading kicker="Awards and certificates" title="Four podiums and six certificates." highlight="Four podiums" :index="6" />
 
     <div class="grid gap-10 md:grid-cols-12">
       <figure v-reveal class="md:col-span-5">
