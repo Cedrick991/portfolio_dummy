@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { profile } from '../../data/profile'
-import LatestRepos from '../sections/LatestRepos.vue'
 
 // My GitHub contribution calendar, one square per day for the last year.
 // The data comes from /api/github-contributions (a small Vercel function),
@@ -89,10 +88,6 @@ onMounted(async () => {
         <span v-for="c in levelClass" :key="c" class="h-[10px] w-[10px] rounded-[2px]" :class="c"></span>
         More
       </div>
-    </div>
-
-    <div class="mt-10">
-      <LatestRepos compact />
     </div>
   </div>
 </template>
