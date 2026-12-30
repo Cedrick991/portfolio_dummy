@@ -77,7 +77,7 @@ const onKey = (e: KeyboardEvent) => {
 <template>
   <div>
     <div
-      class="fan relative mx-auto h-[430px] select-none sm:h-[480px] lg:h-[560px]"
+      class="fan relative mx-auto h-[350px] select-none sm:h-[440px] lg:h-[540px]"
       role="region"
       aria-roledescription="carousel"
       :aria-label="`Pictures, ${n} in all. Swipe or use the arrow keys.`"
