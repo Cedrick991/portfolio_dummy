@@ -113,19 +113,22 @@ onBeforeUnmount(() => io?.disconnect())
         <div class="mt-10 space-y-14 sm:space-y-20">
           <div v-for="(p, i) in featured" :key="p.id" ref="slots" :data-i="i" class="focus-slot" :class="{ 'is-dim': focused !== i }">
             <article :id="p.id" v-reveal :style="tilt(i)" class="deck-card scroll-mt-24 p-4 sm:p-6">
-              <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
-                <div class="lg:col-span-7">
-                  <FanGallery :items="[{ src: p.image.src, alt: p.image.alt }, ...p.proof]" />
-                </div>
-                <div class="lg:col-span-5">
-                  <div class="flex items-center justify-between gap-3">
-                    <p class="text-[13px] text-muted">{{ p.kind }}</p>
-                    <span class="shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent">{{ String(i + 1).padStart(2, '0') }} / {{ String(featured.length).padStart(2, '0') }}</span>
-                  </div>
-                  <h3 class="mt-1 text-[22px] font-semibold text-ink">{{ p.title }}</h3>
-                  <p class="mt-3 text-[15px] leading-relaxed text-ink-2">{{ p.what }}</p>
-                  <p class="mt-3 rounded-lg bg-paper-2 px-3.5 py-2.5 text-[15px] leading-relaxed text-ink"><span class="font-semibold">Result:</span> {{ p.result }}</p>
+              <!-- The fan of pictures on top, the project's short story under it. -->
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-[13px] text-muted">{{ p.kind }}</p>
+                <span class="shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent">{{ String(i + 1).padStart(2, '0') }} / {{ String(featured.length).padStart(2, '0') }}</span>
+              </div>
+              <h3 class="mt-1 text-[22px] font-semibold text-ink sm:text-[24px]">{{ p.title }}</h3>
+              <div class="mt-4 overflow-hidden">
+                <FanGallery :items="[{ src: p.image.src, alt: p.image.alt }, ...p.proof]" />
+              </div>
+              <div class="mt-6 grid gap-4 border-t border-rule pt-5 lg:grid-cols-2 lg:gap-8">
+                <div>
+                  <p class="text-[15px] leading-relaxed text-ink-2">{{ p.what }}</p>
                   <p class="mt-3 text-[13.5px] text-muted">{{ p.stack }}</p>
+                </div>
+                <div>
+                  <p class="rounded-lg bg-paper-2 px-3.5 py-2.5 text-[15px] leading-relaxed text-ink"><span class="font-semibold">Result:</span> {{ p.result }}</p>
                   <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
                     <a v-if="p.live" :href="p.live" target="_blank" rel="noopener noreferrer" class="btn !min-h-9 !px-3.5 !text-[14px]">Open live site ↗<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
                     <a v-for="l in p.links" :key="l.href" :href="l.href" target="_blank" rel="noopener noreferrer" class="link font-medium text-accent">{{ l.label }}<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>

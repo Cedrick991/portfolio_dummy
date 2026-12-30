@@ -51,7 +51,7 @@ const onUp = (e: PointerEvent) => {
 
 <template>
   <div>
-    <div class="fan relative mx-auto h-[300px] select-none sm:h-[380px]" @pointerdown="onDown" @pointerup="onUp">
+    <div class="fan relative mx-auto h-[290px] select-none sm:h-[400px] lg:h-[440px]" @pointerdown="onDown" @pointerup="onUp">
       <div
         v-for="(m, i) in items"
         :key="m.src + i"
@@ -86,7 +86,7 @@ const onUp = (e: PointerEvent) => {
     </div>
 
     <!-- The small description of the picture being viewed. -->
-    <div class="mt-4 flex items-center justify-center gap-3">
+    <div class="mt-2 flex items-center justify-center gap-3">
       <button v-if="n > 1" type="button" class="nav-btn" aria-label="Previous picture" @click="go(-1)">‹</button>
       <p class="min-h-[2.6em] max-w-[34ch] text-center text-[13.5px] leading-snug text-ink-2" aria-live="polite">
         <span class="font-semibold text-ink">{{ index + 1 }} / {{ n }}</span>
@@ -102,7 +102,7 @@ const onUp = (e: PointerEvent) => {
   position: absolute;
   left: 50%;
   top: 24px;
-  width: min(58%, 380px);
+  width: min(62%, 420px);
   height: calc(100% - 44px);
   padding: 6px;
   border-radius: 16px;
