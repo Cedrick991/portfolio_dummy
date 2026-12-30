@@ -25,7 +25,7 @@ const shownIds = new Set(['cedlms', 'ced-agency', 'sinagtala', 'drone-view', 'li
 const others: Project[] = projects.filter((p) => !shownIds.has(p.id))
 const linksOf = (p: Project) => [p.demo, p.repo].filter((l): l is NonNullable<typeof l> => !!l)
 
-const section = 'mx-auto max-w-4xl scroll-mt-20 px-5 py-14 sm:py-16'
+const section = 'mx-auto max-w-4xl scroll-mt-20 px-5 py-12 sm:py-14'
 const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
 </script>
 
@@ -47,16 +47,16 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
 
     <main id="main">
       <!-- Who I am, in the first screen. -->
-      <section id="top" class="mx-auto max-w-4xl px-5 pb-12 pt-12 sm:pt-16">
+      <section id="top" class="mx-auto max-w-4xl px-5 pb-6 pt-10 sm:pt-14">
         <div class="flex flex-col gap-8 sm:flex-row sm:items-start">
-          <img :src="portrait" alt="Portrait of John Cedrick Unida" width="640" height="800" fetchpriority="high" class="h-28 w-28 shrink-0 rounded-full object-cover object-[50%_22%] sm:h-36 sm:w-36" />
+          <img :src="portrait" alt="Portrait of John Cedrick Unida" width="640" height="800" fetchpriority="high" class="h-28 w-28 shrink-0 rounded-full bg-paper-2 object-cover object-[50%_22%] ring-1 ring-rule sm:h-36 sm:w-36" />
           <div>
             <h1 class="display text-[2.2rem] text-ink sm:text-[2.75rem]">John Cedrick Unida</h1>
             <p class="mt-1 text-[18px] font-medium text-accent">Junior AI and Full-Stack Engineer</p>
             <p class="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-2">
               I build AI agents, full-stack web apps and the hardware they run on. I'm finishing a B.S. in Computer Engineering at Cagayan State University and graduate in April 2027.
             </p>
-            <dl class="mt-6 grid max-w-2xl gap-x-8 gap-y-3 text-[15px] sm:grid-cols-2">
+            <dl class="mt-6 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-3 text-[15px] sm:gap-x-8">
               <div><dt class="text-muted">Looking for</dt><dd class="font-medium text-ink">Junior AI, automation or full-stack role</dd></div>
               <div><dt class="text-muted">Graduating</dt><dd class="font-medium text-ink">April 2027, B.S. Computer Engineering</dd></div>
               <div><dt class="text-muted">Available</dt><dd class="font-medium text-ink">Immediately</dd></div>

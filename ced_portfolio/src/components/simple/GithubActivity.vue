@@ -92,7 +92,7 @@ onMounted(async () => {
     </div>
 
     <div class="mt-10">
-      <LatestRepos />
+      <LatestRepos compact />
     </div>
   </div>
 </template>

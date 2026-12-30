@@ -9,6 +9,9 @@ import { profile } from '../../data/profile'
 // live link too. Results are cached for an hour to stay inside GitHub's
 // limit of 60 unauthenticated requests per hour per visitor.
 
+// compact: a smaller heading, for when this sits under another section title.
+defineProps<{ compact?: boolean }>()
+
 const USER = 'Cedrick991'
 const MAX = 6
 const CACHE_KEY = 'latest-repos-v1'
@@ -139,7 +142,7 @@ onBeforeUnmount(() => io?.disconnect())
 <template>
   <section ref="root" aria-labelledby="latest-title">
     <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4">
-      <h3 id="latest-title" class="display text-2xl text-ink md:text-3xl">Latest on GitHub</h3>
+      <h3 id="latest-title" class="display text-ink" :class="compact ? 'text-[19px]' : 'text-2xl md:text-3xl'">Latest on GitHub</h3>
       <p class="text-[14px] text-muted">Updates on its own whenever I push a new public repo.</p>
     </div>
 
