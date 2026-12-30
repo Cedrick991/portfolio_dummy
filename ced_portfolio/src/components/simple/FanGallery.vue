@@ -16,13 +16,18 @@ const n = computed(() => props.items.length)
 const current = computed(() => props.items[index.value] ?? props.items[0]!)
 const go = (step: number) => { index.value = (index.value + step + n.value) % n.value }
 
-// Where each card sits in the fan, measured from the middle one.
+// Where each card sits in the fan, measured from the middle one. The others
+// wrap around so the fan always spreads evenly to both sides.
+const offsetOf = (i: number) => {
+  const half = Math.floor(n.value / 2)
+  return ((i - index.value + n.value + half) % n.value) - half
+}
 const cardStyle = (i: number) => {
-  const off = i - index.value
+  const off = offsetOf(i)
   const d = Math.abs(off)
   if (off === 0) return { transform: 'translate(-50%, -14px) rotate(0deg) scale(1)', zIndex: 50 }
   return {
-    transform: `translate(calc(-50% + ${off * 17}%), ${d * 10}px) rotate(${off * 7}deg) scale(${1 - Math.min(d, 3) * 0.07})`,
+    transform: `translate(calc(-50% + ${off * 22}%), ${d * 12}px) rotate(${off * 8}deg) scale(${1 - Math.min(d, 3) * 0.08})`,
     zIndex: 50 - d,
     opacity: d > 3 ? 0 : 1,
     pointerEvents: d > 3 ? ('none' as const) : undefined
@@ -97,7 +102,7 @@ const onUp = (e: PointerEvent) => {
   position: absolute;
   left: 50%;
   top: 24px;
-  width: min(68%, 420px);
+  width: min(58%, 380px);
   height: calc(100% - 44px);
   padding: 6px;
   border-radius: 16px;
