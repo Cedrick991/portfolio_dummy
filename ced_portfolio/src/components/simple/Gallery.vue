@@ -46,7 +46,7 @@ const go = (step: number) => {
       <template v-if="items.length > 1">
         <button type="button" class="nav-btn left-2" aria-label="Previous picture" @click="go(-1)">‹</button>
         <button type="button" class="nav-btn right-2" aria-label="Next picture" @click="go(1)">›</button>
-        <span class="absolute bottom-2 right-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[12px] font-medium text-white">{{ index + 1 }} / {{ items.length }}</span>
+        <span class="absolute right-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[12px] font-medium text-white">{{ index + 1 }} / {{ items.length }}</span>
       </template>
     </div>
 
