@@ -35,10 +35,12 @@ const linksOf = (p: Project) => [p.demo, p.repo].filter((l): l is NonNullable<ty
 
 const inner = 'mx-auto max-w-5xl px-5 py-14 sm:py-20'
 const tilt = (i: number) => ({ '--deal-tilt': `${i % 2 ? 2 : -2}deg` })
+const chips = (stack: string) => stack.split(', ')
 const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
 
 // The project card crossing the middle of the screen is in focus; the others
 // stay blurred until you scroll to them.
+const menuOpen = ref(false)
 const focused = ref(0)
 const slots = ref<HTMLElement[]>([])
 let io: IntersectionObserver | undefined
@@ -60,21 +62,38 @@ onBeforeUnmount(() => io?.disconnect())
 
     <header class="sticky top-0 z-40 border-b border-rule bg-white/95 backdrop-blur-sm">
       <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5">
-        <a href="#top" class="text-[15px] font-semibold text-ink">Cedrick Unida</a>
+        <a href="#top" class="text-[15px] font-semibold text-ink" @click="menuOpen = false">Cedrick Unida</a>
         <nav aria-label="Sections" class="hidden md:block">
           <ul class="flex items-center gap-6 text-[14px] text-ink-2">
             <li v-for="n in nav" :key="n.id"><a :href="`#${n.id}`" class="hover:text-accent">{{ n.label }}</a></li>
           </ul>
         </nav>
-        <a :href="profile.resume" :download="profile.resumeFileName" class="btn !min-h-9 !px-3.5 !text-[14px]">Download CV</a>
+        <a :href="profile.resume" :download="profile.resumeFileName" class="btn !hidden !min-h-9 !px-3.5 !text-[14px] md:!inline-flex">Download CV</a>
+        <button
+          type="button"
+          class="burger md:hidden"
+          :class="{ 'is-open': menuOpen }"
+          :aria-expanded="menuOpen"
+          aria-controls="mobile-menu"
+          :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
+          @click="menuOpen = !menuOpen"
+        ><span></span><span></span><span></span></button>
       </div>
+      <Transition name="menu">
+        <nav v-if="menuOpen" id="mobile-menu" aria-label="Sections" class="border-t border-rule bg-white md:hidden">
+          <ul class="mx-auto max-w-5xl px-5 py-3">
+            <li v-for="n in nav" :key="n.id"><a :href="`#${n.id}`" class="block border-b border-rule py-3.5 text-[17px] font-medium text-ink last:border-0" @click="menuOpen = false">{{ n.label }}</a></li>
+          </ul>
+          <div class="mx-auto max-w-5xl px-5 pb-5"><a :href="profile.resume" :download="profile.resumeFileName" class="btn w-full" @click="menuOpen = false">Download CV</a></div>
+        </nav>
+      </Transition>
     </header>
 
     <main id="main">
       <!-- Who I am, in the first screen. -->
       <section id="top" class="mx-auto max-w-5xl px-5 pb-6 pt-10 sm:pt-14">
         <div class="flex flex-col gap-8 sm:flex-row sm:items-start">
-          <img :src="portrait" alt="Portrait of John Cedrick Unida" width="640" height="800" fetchpriority="high" class="h-28 w-28 shrink-0 rounded-full bg-paper-2 object-cover object-[50%_22%] ring-1 ring-rule sm:h-36 sm:w-36" />
+          <img :src="portrait" alt="Portrait of John Cedrick Unida" width="640" height="800" fetchpriority="high" class="portrait-blend h-48 w-[9.6rem] shrink-0 object-cover object-top sm:h-60 sm:w-48" />
           <div>
             <h1 class="display text-[2.2rem] text-ink sm:text-[2.75rem]">John Cedrick Unida</h1>
             <p class="mt-1 text-[18px] font-medium text-accent">Junior AI and Full-Stack Engineer</p>
@@ -109,30 +128,34 @@ onBeforeUnmount(() => io?.disconnect())
       <!-- Four projects, one picture and two lines each. -->
       <section id="projects" class="scroll-mt-14 border-t border-rule bg-paper-2"><div :class="inner">
         <h2 v-reveal :class="heading">Selected projects</h2>
-        <p v-reveal class="mt-2 text-[15px] text-ink-2">Tap a card in the fan to pull it to the front, and tap the front card to see it full size.</p>
+        <p v-reveal class="mt-2 text-[15px] text-ink-2">Swipe through each hand of pictures, and tap the front one to see it full size.</p>
         <div class="mt-10 space-y-14 sm:space-y-20">
           <div v-for="(p, i) in featured" :key="p.id" ref="slots" :data-i="i" class="focus-slot" :class="{ 'is-dim': focused !== i }">
-            <article :id="p.id" v-reveal :style="tilt(i)" class="deck-card scroll-mt-24 p-4 sm:p-6">
-              <!-- The fan of pictures on top, the project's short story under it. -->
-              <div class="flex items-center justify-between gap-3">
-                <p class="text-[13px] text-muted">{{ p.kind }}</p>
-                <span class="shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent">{{ String(i + 1).padStart(2, '0') }} / {{ String(featured.length).padStart(2, '0') }}</span>
+            <article :id="p.id" v-reveal :style="tilt(i)" class="showcase scroll-mt-24">
+              <span class="showcase-num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+              <div class="relative px-5 pt-6 sm:px-8 sm:pt-8">
+                <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] font-medium text-white/80">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#7aa2ff]" aria-hidden="true"></span>{{ p.kind }}
+                </p>
+                <h3 class="mt-3 max-w-[18ch] text-[28px] font-semibold leading-[1.1] tracking-[-0.01em] text-white sm:text-[38px]">{{ p.title }}</h3>
+                <p class="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-white/70">{{ p.what }}</p>
               </div>
-              <h3 class="mt-1 text-[22px] font-semibold text-ink sm:text-[24px]">{{ p.title }}</h3>
-              <div class="mt-4 overflow-hidden">
+              <div class="relative mt-2 overflow-hidden px-1 sm:px-4">
                 <FanGallery :items="[{ src: p.image.src, alt: p.image.alt }, ...p.proof]" />
               </div>
-              <div class="mt-6 grid gap-4 border-t border-rule pt-5 lg:grid-cols-2 lg:gap-8">
-                <div>
-                  <p class="text-[15px] leading-relaxed text-ink-2">{{ p.what }}</p>
-                  <p class="mt-3 text-[13.5px] text-muted">{{ p.stack }}</p>
+              <div class="relative grid gap-5 px-5 pb-6 pt-6 sm:px-8 sm:pb-8 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
+                <div class="result-box">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7aa2ff]">Result</p>
+                  <p class="mt-1.5 text-[16px] leading-relaxed text-white">{{ p.result }}</p>
                 </div>
                 <div>
-                  <p class="rounded-lg bg-paper-2 px-3.5 py-2.5 text-[15px] leading-relaxed text-ink"><span class="font-semibold">Result:</span> {{ p.result }}</p>
-                  <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
-                    <a v-if="p.live" :href="p.live" target="_blank" rel="noopener noreferrer" class="btn !min-h-9 !px-3.5 !text-[14px]">Open live site ↗<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
-                    <a v-for="l in p.links" :key="l.href" :href="l.href" target="_blank" rel="noopener noreferrer" class="link font-medium text-accent">{{ l.label }}<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
-                    <span v-if="p.note" class="text-muted">{{ p.note }}</span>
+                  <ul class="flex flex-wrap gap-2" aria-label="Built with">
+                    <li v-for="t in chips(p.stack)" :key="t" class="rounded-md border border-white/12 bg-white/[0.06] px-2.5 py-1 text-[12.5px] text-white/80">{{ t }}</li>
+                  </ul>
+                  <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-[14px]">
+                    <a v-if="p.live" :href="p.live" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center rounded-full bg-white px-4 font-semibold text-[#0b0d12] transition hover:bg-[#dbe5ff]">Open live site ↗<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
+                    <a v-for="l in p.links" :key="l.href" :href="l.href" target="_blank" rel="noopener noreferrer" class="font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">{{ l.label }} ↗<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
+                    <span v-if="p.note" class="text-white/50">{{ p.note }}</span>
                   </p>
                 </div>
               </div>
