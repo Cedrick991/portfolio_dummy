@@ -7,6 +7,31 @@ import championStage from '../assets/work/lf-champion-stage.webp'
 import machineLearningFile from '../assets/certificates/Machine_Learning_Using_Python.pdf?url'
 import genAiLiteracyFile from '../assets/certificates/Generative_AI_Literacy.pdf?url'
 import cyberSecurityFile from '../assets/certificates/Cyber_Security_Webinar.pdf?url'
+import aiLab from '../assets/work/agency-ailab.webp'
+import pcbStudio from '../assets/work/agency-pcb.webp'
+import cedai from '../assets/work/cedlms-cedai.webp'
+import thermal from '../assets/work/droneview-thermal.webp'
+import connect from '../assets/work/droneview-connect.webp'
+import lineCert from '../assets/work/line-follower-cert.webp'
+import championPost from '../assets/work/lf-champion-post.webp'
+import nanoRouting from '../assets/work/lf-nano-routing.webp'
+import track from '../assets/work/lf-track.webp'
+import dsp from '../assets/work/dsp.webp'
+import bsq from '../assets/work/bsq-desktop-phone.webp'
+import atina from '../assets/work/atina-envelope.webp'
+import regconMedal from '../assets/work/regcon-medal.webp'
+import plantModel from '../assets/work/plant-model.webp'
+import distill from '../assets/work/distill-terminal.webp'
+import pulsePcb from '../assets/work/pulse-pcb.webp'
+import retailerHome from '../assets/work/retailer-home.webp'
+import simmerScreens from '../assets/work/simmer-screens.webp'
+import printer from '../assets/work/repair/printer.webp'
+import desktop from '../assets/work/repair/desktop.webp'
+import psu from '../assets/work/repair/psu.webp'
+import headsetBoard from '../assets/work/repair/headset-board.webp'
+import buck from '../assets/work/repair/buck.webp'
+import labCabling from '../assets/work/repair/lab-cabling.webp'
+import type { Media } from '../components/simple/Thumb.vue'
 
 export interface Link {
   label: string
@@ -22,6 +47,8 @@ export interface Featured {
   stack: string
   image: { src: string; alt: string; w: number; h: number }
   links: Link[]
+  live?: string
+  proof: Media[]
   note?: string
 }
 
@@ -34,7 +61,9 @@ export const featured: Featured[] = [
     result: 'Used by real students on a zero hosting budget. It grades handwritten exams by reading the scans with OCR and vision models.',
     stack: 'React, TypeScript, Express, MongoDB, OpenCV, Vercel, Render',
     image: { src: cedlms, alt: 'CedLMS sign-in page', w: 1389, h: 868 },
-    links: [{ label: 'Live site', href: 'https://ced-lms.vercel.app' }]
+    links: [],
+    live: 'https://ced-lms.vercel.app',
+    proof: [{ src: cedai, alt: 'CedAI, the study assistant inside CedLMS, on a phone', caption: 'CedAI, the study assistant students chat with inside CedLMS' }]
   },
   {
     id: 'ced-agency',
@@ -45,6 +74,10 @@ export const featured: Featured[] = [
     stack: 'Python, FastAPI, LangGraph, Docker, Ollama',
     image: { src: office, alt: 'Ced Agency office view with agents at their desks and a jobs panel', w: 1440, h: 862 },
     links: [],
+    proof: [
+      { src: aiLab, alt: 'Ced Agency AI Lab screen with model cards, training settings and a loss curve', caption: 'AI Lab: fine-tune a small model and check it fits a 6 GB GPU.' },
+      { src: pcbStudio, alt: 'Ced Agency PCB studio showing an ESP32 sensor board layout and design-rule checks', caption: 'PCB studio: an ESP32 sensor board laid out and checked in KiCad.' }
+    ],
     note: 'Private repository'
   },
   {
@@ -55,7 +88,13 @@ export const featured: Featured[] = [
     result: 'Streams camera and thermal video over the drone’s own Wi-Fi and flags a person in thermal view, so responders need no internet.',
     stack: 'ESP32, FreeRTOS, Raspberry Pi, Flask, React Native',
     image: { src: droneNight, alt: 'Sinagtala rescue drone at night with blue and red lights', w: 1600, h: 720 },
-    links: [{ label: 'Flight-controller code', href: 'https://github.com/Cedrick991/esp_32_flight_old' }]
+    links: [{ label: 'Flight-controller code', href: 'https://github.com/Cedrick991/esp_32_flight_old' }],
+    proof: [
+      { src: '/media/drone-motor-test.webp', video: '/media/drone-motor-test.mp4', alt: 'Clip of the drone motors and propellers spinning on the floor', caption: 'Motor test' },
+      { src: thermal, alt: 'Drone View thermal view with a person detected badge', caption: 'Drone View flags a person in the thermal feed.' },
+      { src: connect, alt: 'Drone View screen for joining the drone’s own Wi-Fi network', caption: 'Joining the drone’s own Wi-Fi, no internet needed.' },
+      { src: '/media/drone-bench-test.webp', video: '/media/drone-bench-test.mp4', alt: 'Clip of a drone bench test with the FlySky transmitter, propellers off', caption: 'Bench test of my ESP32 flight controller, propellers off' }
+    ]
   },
   {
     id: 'line-follower',
@@ -65,8 +104,54 @@ export const featured: Featured[] = [
     result: 'Champion, Robotics Line Follower, ITE Regional Summit 2026, with Joseph Aspa and Jerome Pagaran.',
     stack: 'C++, Arduino, Teensy 4.0, PID control, PCB design',
     image: { src: championStage, alt: 'Our team on stage at the ITE Regional Summit 2026 with the champion trophy', w: 1200, h: 930 },
-    links: [{ label: 'Code', href: 'https://github.com/Cedrick991/line_follower_code' }]
+    links: [{ label: 'Code', href: 'https://github.com/Cedrick991/line_follower_code' }],
+    proof: [
+      { src: lineCert, alt: 'Certificate naming John Cedrick Unida champion of the autonomous line-follower competition', caption: 'Champion certificate, 22 July 2026' },
+      { src: championPost, alt: 'ICpEP.SE CSU chapter post congratulating Joseph Aspa, Jerome Pagaran and John Cedrick Unida as Robotics Line Follower champions', caption: 'Our chapter’s champion post, with Joseph Aspa and Jerome Pagaran' },
+      { src: nanoRouting, alt: 'KiCad routing of a line-follower board for an Arduino Nano', caption: 'My Nano board, routed in KiCad' },
+      { src: track, alt: 'A black-line practice track on a tiled floor', caption: 'Practice track' }
+    ]
   }
+]
+
+// Sites anyone can open right now.
+export const liveSites: { title: string; what: string; href: string; host: string; image: Media }[] = [
+  { title: 'CedLMS', what: 'Learning management system, built during OJT', href: 'https://ced-lms.vercel.app', host: 'ced-lms.vercel.app', image: { src: cedlms, alt: 'CedLMS sign-in page' } },
+  { title: 'B.S.Q. Beautique Studio', what: 'Client site with a booking calendar', href: 'https://bsq-woad.vercel.app', host: 'bsq-woad.vercel.app', image: { src: bsq, alt: 'B.S.Q. Beautique Studio on desktop and phone' } },
+  { title: 'DSP Study Lab', what: '175-question reviewer for my DSP class', href: 'https://dsp-study-lab.vercel.app', host: 'dsp-study-lab.vercel.app', image: { src: dsp, alt: 'DSP Study Lab home screen with lesson list and quiz builder' } },
+  { title: 'Atina Gift', what: 'Interactive birthday site in React', href: 'https://happy-bday-teal-eight.vercel.app/', host: 'happy-bday-teal-eight.vercel.app', image: { src: atina, alt: 'Atina Gift opening screen: a red envelope with a ribbon' } }
+]
+
+// Pictures and clips for projects in the longer list, by project id.
+export const projectMedia: Record<string, Media> = {
+  'tomato-scanner': { src: '/media/tomato-scanner.webp', video: '/media/tomato-scanner.mp4', alt: 'Clip of the tomato scanner checking six tomatoes and showing the result on its LCD', caption: 'Tomato Pesticide Residue Scanner' },
+  'paper-plastic': { src: '/media/bottle-classifier.webp', video: '/media/bottle-classifier.mp4', alt: 'Clip of the model labelling a plastic bottle live from a webcam', caption: 'Paper and Plastic Vision Model, live from a webcam' },
+  bhms: { src: '/media/bhms-rooms.webp', video: '/media/bhms-rooms.mp4', alt: 'Clip of BHMS Rooms Management with the 3D house view', caption: 'BHMS rooms in 3D' },
+  'survival-game': { src: '/media/godot-survival.webp', video: '/media/godot-survival.mp4', alt: 'Clip of the Godot survival game with hunger, stamina and thirst meters', caption: 'Survival game in Godot' },
+  pulse: { src: pulsePcb, alt: 'Render of the Pulse v4 energy-monitor circuit board', caption: 'Pulse energy-monitor board' },
+  'qwen-distill': { src: distill, alt: 'Terminal running the distillation script', caption: 'Code LLM distillation run' },
+  'plant-watering': { src: plantModel, alt: '3D model of the planter with moisture sensors, pumps, tank and solar panels', caption: 'Automated plant watering model' },
+  'retailer-manager': { src: retailerHome, alt: 'Retailer Manager home screen', caption: 'Retailer Manager' },
+  simmer: { src: simmerScreens, alt: 'Simmer home screen and Add a recipe form', caption: 'Simmer' },
+  bsq: { src: bsq, alt: 'B.S.Q. Beautique Studio on desktop and phone', caption: 'B.S.Q. Beautique Studio' },
+  'dsp-study-lab': { src: dsp, alt: 'DSP Study Lab home screen', caption: 'DSP Study Lab' },
+  'atina-gift': { src: atina, alt: 'Atina Gift opening screen', caption: 'Atina Gift' }
+}
+
+export const awardProof: Media[] = [
+  { src: championStage, alt: 'Our team on stage at the ITE Regional Summit 2026 with the champion trophy', caption: 'Champions, ITE Regional Summit 2026' },
+  { src: lineCert, alt: 'Champion certificate for the autonomous line-follower competition', caption: 'Champion certificate, 22 July 2026' },
+  { src: regconMedal, alt: 'Medal from the ICpEP.SE Regional Convention 2025', caption: 'Medal, ICpEP.SE Regional Convention 2025' }
+]
+
+// The NC II in practice.
+export const servicing: Media[] = [
+  { src: printer, alt: 'An Epson L3210 printer taken apart on a workbench', caption: 'Epson L3210 printer' },
+  { src: desktop, alt: 'An Acer desktop with its side panel off', caption: 'Acer desktop' },
+  { src: psu, alt: 'Checking the wiring around a 24 V power supply with a multimeter', caption: 'Power supply wiring' },
+  { src: headsetBoard, alt: 'Fine wires soldered onto a headset’s audio board', caption: 'Headset board solder work' },
+  { src: buck, alt: 'A buck converter wired to 18650 cells with multimeter probes', caption: 'Buck converter test' },
+  { src: labCabling, alt: 'Tidied and bundled cables behind two lab workstations', caption: 'Lab workstation cabling' }
 ]
 
 export interface Job {

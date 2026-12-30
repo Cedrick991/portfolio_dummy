@@ -5,16 +5,18 @@
 import portrait from './assets/portrait.webp'
 import Lightbox from './components/media/Lightbox.vue'
 import GithubActivity from './components/simple/GithubActivity.vue'
+import Thumb from './components/simple/Thumb.vue'
 import { useLightbox } from './composables/useLightbox'
 import { mailto, profile } from './data/profile'
 import { projects, type Project } from './data/projects'
-import { awards, certificates, featured, jobs, skills } from './data/simple'
+import { awardProof, awards, certificates, featured, jobs, liveSites, projectMedia, servicing, skills } from './data/simple'
 
 const { open } = useLightbox()
 const year = new Date().getFullYear()
 
 const nav = [
   { id: 'projects', label: 'Projects' },
+  { id: 'live', label: 'Live sites' },
   { id: 'experience', label: 'Experience' },
   { id: 'awards', label: 'Awards' },
   { id: 'github', label: 'GitHub' },
@@ -23,6 +25,9 @@ const nav = [
 
 const shownIds = new Set(['cedlms', 'ced-agency', 'sinagtala', 'drone-view', 'line-follower', 'esp32-fc'])
 const others: Project[] = projects.filter((p) => !shownIds.has(p.id))
+// Projects with a picture or clip get a card; the rest sit in the fold-out list.
+const withMedia = others.filter((p) => p.id in projectMedia)
+const textOnly = others.filter((p) => !(p.id in projectMedia))
 const linksOf = (p: Project) => [p.demo, p.repo].filter((l): l is NonNullable<typeof l> => !!l)
 
 const section = 'mx-auto max-w-4xl scroll-mt-20 px-5 py-12 sm:py-14'
@@ -94,20 +99,37 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
             <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{{ p.what }}</p>
             <p class="mt-2 text-[15px] leading-relaxed text-ink"><span class="font-semibold">Result:</span> {{ p.result }}</p>
             <p class="mt-2 text-[13.5px] text-muted">{{ p.stack }}</p>
-            <p class="mt-2 flex flex-wrap gap-x-4 text-[14px]">
+            <div v-if="p.proof.length" class="mt-3 grid grid-cols-4 gap-2">
+              <Thumb v-for="m in p.proof" :key="m.src" :item="m" ratio="aspect-square" />
+            </div>
+            <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
+              <a v-if="p.live" :href="p.live" target="_blank" rel="noopener noreferrer" class="btn !min-h-9 !px-3.5 !text-[14px]">Open live site ↗<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
               <a v-for="l in p.links" :key="l.href" :href="l.href" target="_blank" rel="noopener noreferrer" class="link font-medium text-accent">{{ l.label }}<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
               <span v-if="p.note" class="text-muted">{{ p.note }}</span>
             </p>
           </article>
         </div>
 
-        <details class="group mt-12 rounded-xl border border-rule">
+        <h3 class="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">More projects</h3>
+        <ul class="mt-4 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <li v-for="p in withMedia" :key="p.id">
+            <Thumb :item="projectMedia[p.id]!" />
+            <p class="mt-3 font-medium text-ink">{{ p.title }}</p>
+            <p class="text-[13px] text-muted">{{ p.kind }}</p>
+            <p class="mt-1 text-[14.5px] leading-relaxed text-ink-2">{{ p.summary }}</p>
+            <p class="mt-1 flex flex-wrap gap-x-4 text-[13.5px]">
+              <a v-for="l in linksOf(p)" :key="l.href" :href="l.href" target="_blank" rel="noopener noreferrer" class="link text-accent">{{ l.label }}<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
+            </p>
+          </li>
+        </ul>
+
+        <details class="group mt-10 rounded-xl border border-rule">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-medium text-ink [&::-webkit-details-marker]:hidden">
-            See {{ others.length }} more projects
+            See {{ textOnly.length }} more projects
             <span class="text-muted transition-transform group-open:rotate-180" aria-hidden="true">⌄</span>
           </summary>
           <ul class="border-t border-rule px-5">
-            <li v-for="p in others" :key="p.id" class="flex flex-col gap-1 border-b border-rule py-4 last:border-b-0 sm:flex-row sm:items-baseline sm:gap-6">
+            <li v-for="p in textOnly" :key="p.id" class="flex flex-col gap-1 border-b border-rule py-4 last:border-b-0 sm:flex-row sm:items-baseline sm:gap-6">
               <div class="sm:w-56 sm:shrink-0">
                 <p class="font-medium text-ink">{{ p.title }}</p>
                 <p class="text-[13px] text-muted">{{ p.kind }}</p>
@@ -122,6 +144,31 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
             </li>
           </ul>
         </details>
+      </section>
+
+      <!-- Sites anyone can click into right now. -->
+      <section id="live" :class="section">
+        <h2 :class="heading">Live sites you can try</h2>
+        <p class="mt-2 text-[15px] text-ink-2">Deployed and running. Each opens in a new tab.</p>
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2">
+          <li v-for="site in liveSites" :key="site.href">
+            <a :href="site.href" target="_blank" rel="noopener noreferrer" class="group block overflow-hidden rounded-xl border border-rule transition-shadow hover:shadow-md">
+              <div class="flex items-center gap-2 border-b border-rule bg-paper-2 px-3 py-2 text-[12.5px] text-muted">
+                <span class="flex gap-1" aria-hidden="true"><span class="h-2 w-2 rounded-full bg-[#d0d5dd]"></span><span class="h-2 w-2 rounded-full bg-[#d0d5dd]"></span><span class="h-2 w-2 rounded-full bg-[#d0d5dd]"></span></span>
+                <span class="truncate">{{ site.host }}</span>
+              </div>
+              <img :src="site.image.src" :alt="site.image.alt" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover object-top" />
+              <div class="flex items-center justify-between gap-3 px-4 py-3">
+                <div>
+                  <p class="font-medium text-ink">{{ site.title }}</p>
+                  <p class="text-[13.5px] text-muted">{{ site.what }}</p>
+                </div>
+                <span class="shrink-0 text-[14px] font-medium text-accent group-hover:underline">Open ↗</span>
+              </div>
+              <span class="sr-only">, opens in a new tab</span>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <section id="experience" :class="section">
@@ -152,6 +199,9 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
                 <p class="text-[14px] text-muted">{{ a.detail }}</p>
               </li>
             </ul>
+            <div class="mt-5 grid grid-cols-3 gap-2">
+              <Thumb v-for="m in awardProof" :key="m.src" :item="m" ratio="aspect-square" />
+            </div>
           </div>
           <div>
             <h3 class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Certifications</h3>
@@ -165,6 +215,11 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
               </li>
             </ul>
           </div>
+        </div>
+
+        <h3 class="mt-12 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Hands-on servicing (TESDA NC II)</h3>
+        <div class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+          <Thumb v-for="m in servicing" :key="m.src" :item="m" ratio="aspect-square" />
         </div>
 
         <h3 class="mt-12 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Skills</h3>
