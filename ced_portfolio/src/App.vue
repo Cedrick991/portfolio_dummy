@@ -7,7 +7,8 @@ import portrait from './assets/portrait.webp'
 import Lightbox from './components/media/Lightbox.vue'
 import GithubActivity from './components/simple/GithubActivity.vue'
 import Thumb from './components/simple/Thumb.vue'
-import Gallery from './components/simple/Gallery.vue'
+import FanGallery from './components/simple/FanGallery.vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLightbox } from './composables/useLightbox'
 import { mailto, profile } from './data/profile'
 import { projects, type Project } from './data/projects'
@@ -35,6 +36,22 @@ const linksOf = (p: Project) => [p.demo, p.repo].filter((l): l is NonNullable<ty
 const inner = 'mx-auto max-w-5xl px-5 py-14 sm:py-20'
 const tilt = (i: number) => ({ '--deal-tilt': `${i % 2 ? 2 : -2}deg` })
 const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
+
+// The project card crossing the middle of the screen is in focus; the others
+// stay blurred until you scroll to them.
+const focused = ref(0)
+const slots = ref<HTMLElement[]>([])
+let io: IntersectionObserver | undefined
+onMounted(() => {
+  io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) focused.value = Number((e.target as HTMLElement).dataset.i)
+    },
+    { rootMargin: '-45% 0px -45% 0px' }
+  )
+  slots.value.forEach((el) => io!.observe(el))
+})
+onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <template>
@@ -92,13 +109,13 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
       <!-- Four projects, one picture and two lines each. -->
       <section id="projects" class="scroll-mt-14 border-t border-rule bg-paper-2"><div :class="inner">
         <h2 v-reveal :class="heading">Selected projects</h2>
-        <p v-reveal class="mt-2 text-[15px] text-ink-2">Tap a picture to see it full size, or use the arrows to flip through.</p>
-        <div class="deck-stack mt-10">
-          <div v-for="(p, i) in featured" :key="p.id" class="deck-slot" :style="{ '--i': i }">
+        <p v-reveal class="mt-2 text-[15px] text-ink-2">Tap a card in the fan to pull it to the front, and tap the front card to see it full size.</p>
+        <div class="mt-10 space-y-14 sm:space-y-20">
+          <div v-for="(p, i) in featured" :key="p.id" ref="slots" :data-i="i" class="focus-slot" :class="{ 'is-dim': focused !== i }">
             <article :id="p.id" v-reveal :style="tilt(i)" class="deck-card scroll-mt-24 p-4 sm:p-6">
               <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
                 <div class="lg:col-span-7">
-                  <Gallery :items="[{ src: p.image.src, alt: p.image.alt }, ...p.proof]" />
+                  <FanGallery :items="[{ src: p.image.src, alt: p.image.alt }, ...p.proof]" />
                 </div>
                 <div class="lg:col-span-5">
                   <div class="flex items-center justify-between gap-3">
