@@ -132,11 +132,10 @@ summary:focus-visible {
 
 /* Featured projects: the card in the middle of the screen is sharp, the rest
    are blurred and faded until they scroll into focus. */
-.focus-slot { transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease; }
-.focus-slot.is-dim { filter: blur(5px); opacity: 0.45; transform: scale(0.97); }
+.focus-slot { transition: opacity 0.4s ease; }
+.focus-slot.is-dim { opacity: 0.32; }
 @media (prefers-reduced-motion: reduce) {
   .focus-slot { transition: none; }
-  .focus-slot.is-dim { transform: none; }
 }
 
 /* Portrait: no frame, the white photo background melts into the page. */
@@ -164,12 +163,7 @@ summary:focus-visible {
   position: relative;
   overflow: hidden;
   border-radius: 28px;
-  background:
-    radial-gradient(120% 60% at 85% 0%, rgb(77 124 255 / 0.28), transparent 60%),
-    radial-gradient(90% 50% at 0% 100%, rgb(122 162 255 / 0.14), transparent 60%),
-    linear-gradient(180deg, #12151d 0%, #0b0d12 100%);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  box-shadow: 0 30px 60px -20px rgb(11 13 18 / 0.55);
+  background: radial-gradient(90% 55% at 80% 0%, rgb(77 124 255 / 0.16), transparent 70%);
   color: #fff;
 }
 .showcase::before {
@@ -200,4 +194,25 @@ summary:focus-visible {
   border: 1px solid rgb(122 162 255 / 0.25);
   background: linear-gradient(135deg, rgb(77 124 255 / 0.16), rgb(255 255 255 / 0.03));
   padding: 14px 16px;
+}
+
+
+/* Projects sit on one dark band, so the cards melt into it instead of
+   floating on a light page. It fades in from white and back out to white. */
+.dark-band {
+  position: relative;
+  color: #fff;
+  background:
+    linear-gradient(180deg, var(--color-paper) 0, #0b0d12 140px, #0b0d12 calc(100% - 140px), var(--color-paper) 100%);
+}
+.dark-band > div { padding-top: 140px !important; padding-bottom: 160px !important; }
+.dark-band .text-ink { color: #fff; }
+.dark-band .text-ink-2 { color: rgb(255 255 255 / 0.72); }
+.dark-band .text-muted { color: rgb(255 255 255 / 0.5); }
+.dark-band .text-accent { color: #9db8ff; }
+.dark-band .border-rule { border-color: rgb(255 255 255 / 0.1); }
+.dark-band .deck-card {
+  background: rgb(255 255 255 / 0.04);
+  border-color: rgb(255 255 255 / 0.09);
+  box-shadow: none;
 }

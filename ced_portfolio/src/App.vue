@@ -60,7 +60,7 @@ onBeforeUnmount(() => io?.disconnect())
   <div class="min-h-screen bg-paper text-ink">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 
-    <header class="sticky top-0 z-40 border-b border-rule bg-white/95 backdrop-blur-sm">
+    <header class="sticky top-0 z-40 border-b border-rule bg-white">
       <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5">
         <a href="#top" class="text-[15px] font-semibold text-ink" @click="menuOpen = false">Cedrick Unida</a>
         <nav aria-label="Sections" class="hidden md:block">
@@ -126,7 +126,7 @@ onBeforeUnmount(() => io?.disconnect())
       </section>
 
       <!-- Four projects, one picture and two lines each. -->
-      <section id="projects" class="scroll-mt-14 border-t border-rule bg-paper-2"><div :class="inner">
+      <section id="projects" class="dark-band scroll-mt-14"><div :class="inner">
         <h2 v-reveal :class="heading">Selected projects</h2>
         <p v-reveal class="mt-2 text-[15px] text-ink-2">Swipe through each hand of pictures, and tap the front one to see it full size.</p>
         <div class="mt-10 space-y-14 sm:space-y-20">

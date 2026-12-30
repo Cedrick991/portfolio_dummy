@@ -43,14 +43,20 @@ let startY = 0
 let dragging = false
 let moved = false
 const onDown = (e: PointerEvent) => { startX = e.clientX; startY = e.clientY; dragging = true; moved = false }
+let frame = 0
 const onMove = (e: PointerEvent) => {
   if (!dragging) return
   const dx = e.clientX - startX
-  if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - startY)) { moved = true; drag.value = dx }
+  if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - startY)) {
+    moved = true
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(() => { drag.value = dx })
+  }
 }
 const onUp = (e: PointerEvent) => {
   if (!dragging) return
   dragging = false
+  cancelAnimationFrame(frame)
   const dx = e.clientX - startX
   drag.value = 0
   if (moved && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1)
@@ -95,7 +101,7 @@ const onKey = (e: KeyboardEvent) => {
           :src="m.video"
           :poster="m.src"
           :aria-label="m.alt"
-          class="h-full w-full rounded-[12px] bg-black object-contain"
+          class="h-full w-full rounded-[12px] bg-[#10131a] object-contain"
           controls
           muted
           loop
@@ -105,7 +111,7 @@ const onKey = (e: KeyboardEvent) => {
         <button
           v-else
           type="button"
-          class="relative block h-full w-full overflow-hidden rounded-[12px] bg-black"
+          class="relative block h-full w-full overflow-hidden rounded-[12px] bg-[#10131a]"
           :class="i === index ? 'cursor-zoom-in' : 'cursor-pointer'"
           :aria-label="i === index ? `View full size: ${m.alt}` : `Show picture: ${m.alt}`"
           :tabindex="i === index ? 0 : -1"
@@ -129,27 +135,41 @@ const onKey = (e: KeyboardEvent) => {
 </template>
 
 <style scoped>
-.fan { touch-action: pan-y; outline: none; }
+.fan { touch-action: pan-y; outline: none; contain: layout paint; }
 .fan:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 6px; border-radius: 16px; }
+/* Glass cards that blend into the dark band. Only transform and opacity
+   animate, which phones can do smoothly; the side cards are dimmed by a
+   plain overlay rather than a blur filter. */
 .card {
   position: absolute;
   left: 50%;
   top: 22px;
   width: min(84%, 560px);
   height: calc(100% - 60px);
-  padding: 7px;
+  padding: 6px;
   border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  background: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.12);
   transform-origin: 50% 115%;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s, filter 0.4s, box-shadow 0.4s;
-  filter: blur(3px) brightness(0.55) saturate(0.8);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+  will-change: transform;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #0b0d12;
+  opacity: 0.62;
+  transition: opacity 0.3s;
+  pointer-events: none;
 }
 .card.is-up {
-  filter: none;
-  box-shadow: 0 30px 70px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.6), 0 0 60px rgb(77 124 255 / 0.35);
+  border-color: rgb(157 184 255 / 0.45);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55), 0 0 50px rgb(77 124 255 / 0.22);
 }
-.card.is-dragging { transition: opacity 0.35s, filter 0.4s; }
+.card.is-up::after { opacity: 0; }
+.card.is-dragging { transition: opacity 0.3s; }
 @media (min-width: 1024px) { .card { width: min(64%, 600px); } }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .card::after { transition: none; } }
 </style>
