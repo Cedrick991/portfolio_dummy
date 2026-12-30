@@ -1,11 +1,13 @@
 <script setup lang="ts">
-// A short, plain page for recruiters: who I am, what I want, four projects,
-// experience, awards, GitHub activity and how to reach me. Every other project
-// sits in a fold-out list. The full portfolio is kept in AppFull.vue.
+// A plain page for recruiters: who I am, what I want, my main projects as
+// cards with their photos and clips, live sites, experience, awards, GitHub
+// activity and how to reach me. Each project is its own card, dealt in as it
+// scrolls into view. The full portfolio is kept in AppFull.vue.
 import portrait from './assets/portrait.webp'
 import Lightbox from './components/media/Lightbox.vue'
 import GithubActivity from './components/simple/GithubActivity.vue'
 import Thumb from './components/simple/Thumb.vue'
+import Gallery from './components/simple/Gallery.vue'
 import { useLightbox } from './composables/useLightbox'
 import { mailto, profile } from './data/profile'
 import { projects, type Project } from './data/projects'
@@ -30,7 +32,8 @@ const withMedia = others.filter((p) => p.id in projectMedia)
 const textOnly = others.filter((p) => !(p.id in projectMedia))
 const linksOf = (p: Project) => [p.demo, p.repo].filter((l): l is NonNullable<typeof l> => !!l)
 
-const section = 'mx-auto max-w-4xl scroll-mt-20 px-5 py-12 sm:py-14'
+const inner = 'mx-auto max-w-5xl px-5 py-14 sm:py-20'
+const tilt = (i: number) => ({ '--deal-tilt': `${i % 2 ? 2 : -2}deg` })
 const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
 </script>
 
@@ -39,7 +42,7 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 
     <header class="sticky top-0 z-40 border-b border-rule bg-white/95 backdrop-blur-sm">
-      <div class="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-5">
+      <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5">
         <a href="#top" class="text-[15px] font-semibold text-ink">Cedrick Unida</a>
         <nav aria-label="Sections" class="hidden md:block">
           <ul class="flex items-center gap-6 text-[14px] text-ink-2">
@@ -52,7 +55,7 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
 
     <main id="main">
       <!-- Who I am, in the first screen. -->
-      <section id="top" class="mx-auto max-w-4xl px-5 pb-6 pt-10 sm:pt-14">
+      <section id="top" class="mx-auto max-w-5xl px-5 pb-6 pt-10 sm:pt-14">
         <div class="flex flex-col gap-8 sm:flex-row sm:items-start">
           <img :src="portrait" alt="Portrait of John Cedrick Unida" width="640" height="800" fetchpriority="high" class="h-28 w-28 shrink-0 rounded-full bg-paper-2 object-cover object-[50%_22%] ring-1 ring-rule sm:h-36 sm:w-36" />
           <div>
@@ -87,43 +90,50 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
       </section>
 
       <!-- Four projects, one picture and two lines each. -->
-      <section id="projects" :class="section">
-        <h2 :class="heading">Selected projects</h2>
-        <div class="mt-8 grid gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12">
-          <article v-for="p in featured" :id="p.id" :key="p.id" class="scroll-mt-20">
-            <button type="button" class="zoom-btn overflow-hidden rounded-lg border border-rule bg-paper-2" :aria-label="`View larger: ${p.image.alt}`" @click="open({ src: p.image.src, alt: p.image.alt }, $event)">
-              <img :src="p.image.src" :alt="p.image.alt" :width="p.image.w" :height="p.image.h" loading="lazy" decoding="async" class="aspect-[16/10] object-cover" />
-            </button>
-            <p class="mt-4 text-[13px] text-muted">{{ p.kind }}</p>
-            <h3 class="mt-0.5 text-[19px] font-semibold text-ink">{{ p.title }}</h3>
-            <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{{ p.what }}</p>
-            <p class="mt-2 text-[15px] leading-relaxed text-ink"><span class="font-semibold">Result:</span> {{ p.result }}</p>
-            <p class="mt-2 text-[13.5px] text-muted">{{ p.stack }}</p>
-            <div v-if="p.proof.length" class="mt-3 grid grid-cols-4 gap-2">
-              <Thumb v-for="m in p.proof" :key="m.src" :item="m" ratio="aspect-square" />
-            </div>
-            <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
-              <a v-if="p.live" :href="p.live" target="_blank" rel="noopener noreferrer" class="btn !min-h-9 !px-3.5 !text-[14px]">Open live site ↗<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
-              <a v-for="l in p.links" :key="l.href" :href="l.href" target="_blank" rel="noopener noreferrer" class="link font-medium text-accent">{{ l.label }}<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
-              <span v-if="p.note" class="text-muted">{{ p.note }}</span>
-            </p>
-          </article>
+      <section id="projects" class="scroll-mt-14 border-t border-rule bg-paper-2"><div :class="inner">
+        <h2 v-reveal :class="heading">Selected projects</h2>
+        <p v-reveal class="mt-2 text-[15px] text-ink-2">Tap a picture to see it full size, or use the arrows to flip through.</p>
+        <div class="deck-stack mt-10">
+          <div v-for="(p, i) in featured" :key="p.id" class="deck-slot" :style="{ '--i': i }">
+            <article :id="p.id" v-reveal :style="tilt(i)" class="deck-card scroll-mt-24 p-4 sm:p-6">
+              <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
+                <div class="lg:col-span-7">
+                  <Gallery :items="[{ src: p.image.src, alt: p.image.alt }, ...p.proof]" />
+                </div>
+                <div class="lg:col-span-5">
+                  <div class="flex items-center justify-between gap-3">
+                    <p class="text-[13px] text-muted">{{ p.kind }}</p>
+                    <span class="shrink-0 rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent">{{ String(i + 1).padStart(2, '0') }} / {{ String(featured.length).padStart(2, '0') }}</span>
+                  </div>
+                  <h3 class="mt-1 text-[22px] font-semibold text-ink">{{ p.title }}</h3>
+                  <p class="mt-3 text-[15px] leading-relaxed text-ink-2">{{ p.what }}</p>
+                  <p class="mt-3 rounded-lg bg-paper-2 px-3.5 py-2.5 text-[15px] leading-relaxed text-ink"><span class="font-semibold">Result:</span> {{ p.result }}</p>
+                  <p class="mt-3 text-[13.5px] text-muted">{{ p.stack }}</p>
+                  <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
+                    <a v-if="p.live" :href="p.live" target="_blank" rel="noopener noreferrer" class="btn !min-h-9 !px-3.5 !text-[14px]">Open live site ↗<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
+                    <a v-for="l in p.links" :key="l.href" :href="l.href" target="_blank" rel="noopener noreferrer" class="link font-medium text-accent">{{ l.label }}<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
+                    <span v-if="p.note" class="text-muted">{{ p.note }}</span>
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
 
-        <h3 class="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">More projects</h3>
+        <h3 v-reveal class="mt-20 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">More projects</h3>
         <ul class="mt-4 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          <li v-for="p in withMedia" :key="p.id">
-            <Thumb :item="projectMedia[p.id]!" />
-            <p class="mt-3 font-medium text-ink">{{ p.title }}</p>
+          <li v-for="(p, i) in withMedia" :key="p.id" v-reveal="(i % 3) * 90" :style="tilt(i)" class="deck-card flex flex-col p-3">
+            <Thumb :item="projectMedia[p.id]!" fit="contain" ratio="aspect-[4/3] !bg-[#0f1115]" />
+            <div class="px-1 pb-1"><p class="mt-3 font-medium text-ink">{{ p.title }}</p>
             <p class="text-[13px] text-muted">{{ p.kind }}</p>
             <p class="mt-1 text-[14.5px] leading-relaxed text-ink-2">{{ p.summary }}</p>
             <p class="mt-1 flex flex-wrap gap-x-4 text-[13.5px]">
               <a v-for="l in linksOf(p)" :key="l.href" :href="l.href" target="_blank" rel="noopener noreferrer" class="link text-accent">{{ l.label }}<span class="sr-only">: {{ p.title }}, opens in a new tab</span></a>
-            </p>
+            </p></div>
           </li>
         </ul>
 
-        <details class="group mt-10 rounded-xl border border-rule">
+        <details v-reveal class="deck-card group mt-10">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-medium text-ink [&::-webkit-details-marker]:hidden">
             See {{ textOnly.length }} more projects
             <span class="text-muted transition-transform group-open:rotate-180" aria-hidden="true">⌄</span>
@@ -144,15 +154,15 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
             </li>
           </ul>
         </details>
-      </section>
+      </div></section>
 
       <!-- Sites anyone can click into right now. -->
-      <section id="live" :class="section">
-        <h2 :class="heading">Live sites you can try</h2>
+      <section id="live" class="scroll-mt-14 border-t border-rule bg-paper"><div :class="inner">
+        <h2 v-reveal :class="heading">Live sites you can try</h2>
         <p class="mt-2 text-[15px] text-ink-2">Deployed and running. Each opens in a new tab.</p>
         <ul class="mt-8 grid gap-6 sm:grid-cols-2">
-          <li v-for="site in liveSites" :key="site.href">
-            <a :href="site.href" target="_blank" rel="noopener noreferrer" class="group block overflow-hidden rounded-xl border border-rule transition-shadow hover:shadow-md">
+          <li v-for="(site, i) in liveSites" :key="site.href" v-reveal="(i % 2) * 90" :style="tilt(i)">
+            <a :href="site.href" target="_blank" rel="noopener noreferrer" class="deck-card group block overflow-hidden transition-transform hover:-translate-y-1">
               <div class="flex items-center gap-2 border-b border-rule bg-paper-2 px-3 py-2 text-[12.5px] text-muted">
                 <span class="flex gap-1" aria-hidden="true"><span class="h-2 w-2 rounded-full bg-[#d0d5dd]"></span><span class="h-2 w-2 rounded-full bg-[#d0d5dd]"></span><span class="h-2 w-2 rounded-full bg-[#d0d5dd]"></span></span>
                 <span class="truncate">{{ site.host }}</span>
@@ -169,12 +179,12 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
             </a>
           </li>
         </ul>
-      </section>
+      </div></section>
 
-      <section id="experience" :class="section">
-        <h2 :class="heading">Experience</h2>
-        <ol class="mt-8 space-y-10">
-          <li v-for="j in jobs" :key="j.role" class="grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-8">
+      <section id="experience" class="scroll-mt-14 border-t border-rule bg-paper-2"><div :class="inner">
+        <h2 v-reveal :class="heading">Experience</h2>
+        <ol class="mt-8 space-y-6">
+          <li v-for="(j, i) in jobs" :key="j.role" v-reveal :style="tilt(i)" class="deck-card grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-8 sm:p-7">
             <p class="text-[14px] text-muted">{{ j.when }}</p>
             <div>
               <h3 class="text-[18px] font-semibold text-ink">{{ j.role }}</h3>
@@ -186,12 +196,12 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
             </div>
           </li>
         </ol>
-      </section>
+      </div></section>
 
-      <section id="awards" :class="section">
-        <h2 :class="heading">Awards and certifications</h2>
-        <div class="mt-8 grid gap-10 sm:grid-cols-2">
-          <div>
+      <section id="awards" class="scroll-mt-14 border-t border-rule bg-paper"><div :class="inner">
+        <h2 v-reveal :class="heading">Awards and certifications</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <div v-reveal :style="tilt(0)" class="deck-card p-5 sm:p-6">
             <h3 class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Awards</h3>
             <ul class="mt-3 space-y-4">
               <li v-for="a in awards" :key="a.title">
@@ -203,7 +213,7 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
               <Thumb v-for="m in awardProof" :key="m.src" :item="m" ratio="aspect-square" />
             </div>
           </div>
-          <div>
+          <div v-reveal="90" :style="tilt(1)" class="deck-card p-5 sm:p-6">
             <h3 class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Certifications</h3>
             <ul class="mt-3 space-y-4">
               <li v-for="c in certificates" :key="c.title">
@@ -218,28 +228,28 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
         </div>
 
         <h3 class="mt-12 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Hands-on servicing (TESDA NC II)</h3>
-        <div class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+        <div v-reveal class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
           <Thumb v-for="m in servicing" :key="m.src" :item="m" ratio="aspect-square" />
         </div>
 
         <h3 class="mt-12 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Skills</h3>
-        <dl class="mt-3 divide-y divide-rule border-y border-rule">
+        <dl v-reveal class="deck-card mt-3 divide-y divide-rule px-5">
           <div v-for="s in skills" :key="s.title" class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-8">
             <dt class="font-medium text-ink">{{ s.title }}</dt>
             <dd class="text-[15px] text-ink-2">{{ s.items }}</dd>
           </div>
         </dl>
-      </section>
+      </div></section>
 
-      <section id="github" :class="section">
-        <h2 :class="heading">GitHub activity</h2>
+      <section id="github" class="scroll-mt-14 border-t border-rule bg-paper-2"><div :class="inner">
+        <h2 v-reveal :class="heading">GitHub activity</h2>
         <p class="mt-2 text-[15px] text-ink-2">What I've been pushing over the last year.</p>
-        <div class="mt-6"><GithubActivity /></div>
-      </section>
+        <div v-reveal class="mt-6"><GithubActivity /></div>
+      </div></section>
 
-      <section id="contact" :class="section">
-        <div class="rounded-2xl bg-paper-2 px-6 py-10 sm:px-10">
-          <h2 :class="heading">Let's talk</h2>
+      <section id="contact" class="scroll-mt-14 border-t border-rule bg-paper"><div :class="inner">
+        <div v-reveal class="deck-card px-6 py-10 sm:px-10">
+          <h2 v-reveal :class="heading">Let's talk</h2>
           <p class="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-2">I'm open to junior AI, automation and full-stack roles and can start right away. Email is the quickest way to reach me.</p>
           <div class="mt-6 flex flex-wrap gap-3">
             <a :href="mailto('Opportunity for John Cedrick Unida')" class="btn">Email me</a>
@@ -252,13 +262,13 @@ const heading = 'display text-[1.6rem] text-ink sm:text-[1.85rem]'
             <div><dt class="text-muted">LinkedIn</dt><dd><a :href="profile.linkedin" target="_blank" rel="noopener noreferrer" class="link break-all text-ink">{{ profile.linkedinLabel }}</a></dd></div>
           </dl>
         </div>
-      </section>
+      </div></section>
     </main>
 
     <Lightbox />
 
     <footer class="border-t border-rule">
-      <p class="mx-auto max-w-4xl px-5 py-6 text-[13px] text-muted">© {{ year }} {{ profile.name }}</p>
+      <p class="mx-auto max-w-5xl px-5 py-6 text-[13px] text-muted">© {{ year }} {{ profile.name }}</p>
     </footer>
   </div>
 </template>

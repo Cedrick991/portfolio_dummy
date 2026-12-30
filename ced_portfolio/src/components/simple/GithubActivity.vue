@@ -55,7 +55,7 @@ onMounted(async () => {
 
 <template>
   <div>
-    <div class="rounded-xl border border-rule p-4 sm:p-6">
+    <div class="deck-card p-4 sm:p-6">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <p class="text-[15px] font-semibold text-ink">
           <template v-if="state === 'ready' && total !== null">{{ total.toLocaleString('en-US') }} contributions in the last year</template>
