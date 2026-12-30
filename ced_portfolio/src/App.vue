@@ -140,7 +140,7 @@ onBeforeUnmount(() => io?.disconnect())
                 <h3 class="mt-3 max-w-[18ch] text-[28px] font-semibold leading-[1.1] tracking-[-0.01em] text-white sm:text-[38px]">{{ p.title }}</h3>
                 <p class="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-white/70">{{ p.what }}</p>
               </div>
-              <div class="relative mt-2 overflow-hidden px-1 sm:px-4">
+              <div class="fan-edge relative mt-2 overflow-hidden px-1 sm:px-4">
                 <FanGallery :items="[{ src: p.image.src, alt: p.image.alt }, ...p.proof]" />
               </div>
               <div class="relative grid gap-5 px-5 pb-6 pt-6 sm:px-8 sm:pb-8 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
