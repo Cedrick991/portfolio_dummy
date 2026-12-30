@@ -103,7 +103,7 @@ const onUp = (e: PointerEvent) => {
   left: 50%;
   top: 24px;
   width: min(62%, 420px);
-  height: calc(100% - 44px);
+  height: calc(100% - 76px);
   padding: 6px;
   border-radius: 16px;
   background: #fff;
