@@ -102,7 +102,7 @@ onBeforeUnmount(() => io?.disconnect())
             </p>
             <dl class="mt-6 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-3 text-[15px] sm:gap-x-8">
               <div><dt class="text-muted">Looking for</dt><dd class="font-medium text-ink">Junior AI, automation or full-stack role</dd></div>
-              <div><dt class="text-muted">Education</dt><dd class="font-medium text-ink">B.S. Computer Engineering, Cagayan State University</dd></div>
+              <div><dt class="text-muted">Education</dt><dd class="font-medium text-ink">Computer Engineering, Cagayan State University</dd></div>
               <div><dt class="text-muted">Available</dt><dd class="font-medium text-ink">Full time, starting now</dd></div>
               <div><dt class="text-muted">Based in</dt><dd class="font-medium text-ink">Cagayan, Philippines</dd></div>
             </dl>

@@ -92,7 +92,7 @@ const builds = [
           <div class="window-bar justify-between"><span>1. Profile</span><span class="chip is-green !py-0.5 !text-[10.5px]">Available</span></div>
           <img :src="portrait" alt="Portrait of John Cedrick Unida" width="640" height="800" fetchpriority="high" class="aspect-square w-full object-cover object-[50%_22%] lg:aspect-auto lg:h-0 lg:min-h-[380px] lg:flex-1" />
           <figcaption class="border-t-2 border-ink px-4 py-3 font-mono text-[13px] leading-relaxed text-ink-2">
-            B.S. Computer Engineering, available full time.
+            Computer Engineering, available full time.
           </figcaption>
         </figure>
 
