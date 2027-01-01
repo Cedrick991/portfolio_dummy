@@ -23,7 +23,7 @@ const coursework = ['Digital Signal Processing', 'Computer Organization and Arch
         <div class="mt-4 border-t border-rule pt-6">
           <p class="text-[15px] chip is-blue">Education</p>
           <p class="display mt-2 text-2xl text-ink">B.S. Computer Engineering</p>
-          <p class="text-[15px] text-muted">Cagayan State University, Carig Campus, Tuguegarao City · 4th year, graduating 2027</p>
+          <p class="text-[15px] text-muted">Cagayan State University, Carig Campus, Tuguegarao City</p>
           <p class="mt-3 text-[15px] leading-relaxed text-ink-2"><span class="text-ink">Coursework:</span> {{ coursework.join(', ') }}</p>
         </div>
       </div>

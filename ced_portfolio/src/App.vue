@@ -98,12 +98,12 @@ onBeforeUnmount(() => io?.disconnect())
             <h1 class="display text-[2.2rem] text-ink sm:text-[2.75rem]">John Cedrick Unida</h1>
             <p class="mt-1 text-[18px] font-medium text-accent">Junior AI and Full-Stack Engineer</p>
             <p class="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-2">
-              I build AI agents, full-stack web apps and the hardware they run on. I'm finishing a B.S. in Computer Engineering at Cagayan State University and graduate in April 2027.
+              I build AI agents, full-stack web apps and the hardware they run on. My background is Computer Engineering at Cagayan State University, and I can devote my full time to the role.
             </p>
             <dl class="mt-6 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-3 text-[15px] sm:gap-x-8">
               <div><dt class="text-muted">Looking for</dt><dd class="font-medium text-ink">Junior AI, automation or full-stack role</dd></div>
-              <div><dt class="text-muted">Graduating</dt><dd class="font-medium text-ink">April 2027, B.S. Computer Engineering</dd></div>
-              <div><dt class="text-muted">Available</dt><dd class="font-medium text-ink">Immediately</dd></div>
+              <div><dt class="text-muted">Education</dt><dd class="font-medium text-ink">B.S. Computer Engineering, Cagayan State University</dd></div>
+              <div><dt class="text-muted">Available</dt><dd class="font-medium text-ink">Full time, starting now</dd></div>
               <div><dt class="text-muted">Based in</dt><dd class="font-medium text-ink">Cagayan, Philippines</dd></div>
             </dl>
             <div class="mt-7 flex flex-wrap gap-3">
